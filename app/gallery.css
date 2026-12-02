@@ -1194,6 +1194,18 @@ footer {
 }
 
 @media (max-width: 760px) {
+  .hero-copy .button {
+    min-height: 38px;
+    padding: 7px 5px;
+    gap: 4px;
+    font-size: clamp(10px, 2.7vw, 10.5px);
+    white-space: nowrap;
+  }
+
+  .hero-copy .button svg:last-child {
+    display: none;
+  }
+
   .home-opening .hero-image {
     background-image:
       linear-gradient(

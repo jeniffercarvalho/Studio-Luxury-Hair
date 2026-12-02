@@ -87,6 +87,11 @@ summary:focus-visible {
   font-weight: 600;
   white-space: nowrap;
 }
+.brand-name strong {
+  font-family: 'DM Sans', sans-serif;
+  font-weight: 500;
+  letter-spacing: 0.025em;
+}
 .brand-name small,
 .footer-brand small {
   display: block;
