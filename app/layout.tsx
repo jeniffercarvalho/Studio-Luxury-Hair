@@ -2,6 +2,8 @@ import type { Metadata, Viewport } from 'next'
 import { Analytics } from '@vercel/analytics/next'
 import {
   description,
+  facebookUrl,
+  instagramUrl,
   isPreview,
   shareImage,
   siteUrl,
@@ -54,6 +56,13 @@ const studioSchema = {
   url: siteUrl.href,
   description,
   telephone: '+55 21 97511-4572',
+  address: {
+    '@type': 'PostalAddress',
+    addressLocality: 'Duque de Caxias',
+    addressRegion: 'RJ',
+    addressCountry: 'BR',
+  },
+  sameAs: [instagramUrl, facebookUrl],
   image: new URL(shareImage, siteUrl).href,
 }
 

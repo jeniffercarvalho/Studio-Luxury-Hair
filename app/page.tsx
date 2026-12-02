@@ -1,3 +1,4 @@
+import { facebookUrl, instagramUrl } from '@/lib/site'
 import { whatsappLink } from '@/lib/whatsapp'
 import { ArrowDown, ArrowRight, Gem, Heart, MessageCircle } from 'lucide-react'
 import { Header } from '@/components/site-header'
@@ -320,26 +321,28 @@ export default function Page() {
             role="group"
             aria-label="Redes sociais"
           >
-            <span
-              role="img"
-              title="Instagram: perfil ainda não informado"
-              aria-label="Instagram: perfil ainda não informado"
+            <a
+              href={instagramUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              aria-label="Studio Michelle Fonseca no Instagram"
             >
               <img
                 src="https://cdn.jsdelivr.net/gh/glincker/thesvg@main/public/icons/instagram/mono.svg"
                 alt=""
               />
-            </span>
-            <span
-              role="img"
-              title="Facebook: perfil ainda não informado"
-              aria-label="Facebook: perfil ainda não informado"
+            </a>
+            <a
+              href={facebookUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              aria-label="Studio Michelle Fonseca no Facebook"
             >
               <img
                 src="https://cdn.jsdelivr.net/gh/glincker/thesvg@main/public/icons/facebook/mono.svg"
                 alt=""
               />
-            </span>
+            </a>
             <a
               href={whatsappLink('general')}
               target="_blank"

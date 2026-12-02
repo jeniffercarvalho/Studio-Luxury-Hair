@@ -27,7 +27,7 @@ Acesse `http://localhost:3000`. A compilação de produção também verifica os
 
 Para adicionar um resultado, salve a comparação em WebP na pasta de imagens e acrescente um `figure` à galeria em `app/page.tsx`. Use a mesma proporção das imagens atuais, informe as dimensões e descreva o conteúdo em `alt`. O carrossel calcula os indicadores e os limites de navegação a partir da quantidade de itens. Valide a procedência e a autorização da profissional e das pessoas retratadas. Identifique imagens ilustrativas como tal.
 
-Os ícones de Instagram e Facebook exibem o estado atual de perfil não informado. Só transforme esses ícones em links após confirmar as URLs com a cliente. Antes de alterar o WhatsApp, confirme o número em formato internacional e teste a mensagem sem enviá-la.
+Os perfis oficiais do Instagram e do Facebook estão em `lib/site.ts`. A cidade informada para SEO local é Duque de Caxias, RJ. Antes de alterar o WhatsApp, confirme o número em formato internacional e teste a mensagem sem enviá-la.
 
 ## Publicação e domínio na Vercel
 
