@@ -12,6 +12,7 @@ const messages = {
     'Olá, Michelle! Vi os resultados de antes e depois no seu site e gostaria de saber qual técnica pode me ajudar a conseguir um resultado parecido.',
   courses:
     'Olá, Michelle! Vi o Curso de Mega Hair no site e gostaria de consultar os valores e saber sobre as próximas turmas.',
+  hours: 'Olá, Michelle! Qual é o horário de atendimento do Studio?',
   contact:
     'Olá, Michelle! Vim pela seção de contato do site e gostaria de tirar algumas dúvidas sobre mega hair e como funciona o atendimento.',
 }

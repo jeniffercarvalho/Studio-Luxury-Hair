@@ -1,3 +1,5 @@
+import { Menu } from 'lucide-react'
+import { instagramUrl } from '@/lib/site'
 import { whatsappLink } from '@/lib/whatsapp'
 
 const links = [
@@ -44,6 +46,55 @@ export function Header() {
             height={22}
           />
         </a>
+        <details className="mobile-menu">
+          <summary aria-label="Menu de contato">
+            <Menu size={24} aria-hidden="true" />
+          </summary>
+          <nav className="mobile-menu-panel" aria-label="Contato no celular">
+            <a
+              href={whatsappLink('contact')}
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              Fale conosco
+            </a>
+            <a
+              href={whatsappLink('hours')}
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              Horário de atendimento
+            </a>
+            <div className="mobile-menu-social">
+              <a
+                href={whatsappLink('general')}
+                target="_blank"
+                rel="noopener noreferrer"
+                aria-label="WhatsApp do Studio"
+              >
+                <img
+                  src="https://cdn.jsdelivr.net/gh/glincker/thesvg@main/public/icons/whatsapp/mono.svg"
+                  width={20}
+                  height={20}
+                  alt=""
+                />
+              </a>
+              <a
+                href={instagramUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                aria-label="Instagram do Studio"
+              >
+                <img
+                  src="https://cdn.jsdelivr.net/gh/glincker/thesvg@main/public/icons/instagram/mono.svg"
+                  width={20}
+                  height={20}
+                  alt=""
+                />
+              </a>
+            </div>
+          </nav>
+        </details>
       </div>
     </header>
   )
