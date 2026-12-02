@@ -278,11 +278,13 @@ footer {
     display: flex;
   }
 }
+:root {
+  --section-brown: #281207;
+}
+
 .results,
 footer {
-  background:
-    radial-gradient(ellipse at 0% 100%, #724427 0%, transparent 45%),
-    radial-gradient(ellipse at 100% 35%, #62381f 0%, transparent 48%), #3d210f;
+  background: var(--section-brown);
 }
 .footer-signature > span {
   color: #f1ded0;
@@ -1158,13 +1160,13 @@ footer {
 }
 
 .home-opening .hero {
-  background-color: #281207;
+  background-color: var(--section-brown);
   color: #fff5ea;
 }
 
 .home-opening .hero-image {
   background-image:
-    linear-gradient(90deg, #281207 0%, #281207bb 26%, transparent 54%),
+    linear-gradient(90deg, var(--section-brown) 0%, #281207bb 26%, transparent 54%),
     url('/images/hero-chocolate-desktop.webp');
   background-size: cover;
   background-position:
