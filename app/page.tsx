@@ -314,7 +314,17 @@ export default function Page() {
             </span>
           </div>
           <p className="footer-credit">
-            Desenvolvido por <strong>SD Soluções Digitais</strong>
+            Desenvolvido por{' '}
+            <strong>
+              <a
+                href="https://www.instagram.com/sd.solucoesdigitais26/"
+                target="_blank"
+                rel="noopener noreferrer"
+                aria-label="SD Soluções Digitais no Instagram"
+              >
+                SD Soluções Digitais
+              </a>
+            </strong>
           </p>
           <div
             className="footer-social"
