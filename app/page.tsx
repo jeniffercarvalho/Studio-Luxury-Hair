@@ -72,7 +72,9 @@ export default function Page() {
             <div className="container hero-content">
               <div className="hero-copy">
                 <div className="hero-kicker">ESPECIALISTA EM</div>
-                <h1>Mega Hair</h1>
+                <h1>
+                  Mega <em>Hair</em>
+                </h1>
                 <span className="gold-stroke" aria-hidden="true" />
                 <p>
                   Alongamento, volume e transformação com resultado natural e

@@ -66,7 +66,7 @@ export default function RootLayout({
         <link
           rel="preload"
           as="image"
-          href="/images/hero-editorial-mobile-natural.jpg"
+          href="/images/hero-chocolate-mobile.webp"
           media="(max-width: 760px)"
         />
         <link

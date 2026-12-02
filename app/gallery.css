@@ -1157,20 +1157,38 @@ footer {
   }
 }
 
+.home-opening .hero {
+  background-color: #281207;
+  color: #fff5ea;
+}
+
 .home-opening .hero-image {
   background-image:
-    linear-gradient(
-      90deg,
-      #faebe1 0%,
-      #faebe1ef 21%,
-      #faebe178 37%,
-      transparent 58%
-    ),
-    url('/images/hero-editorial-desktop.jpg');
+    linear-gradient(90deg, #281207 0%, #281207bb 26%, transparent 54%),
+    url('/images/hero-chocolate-desktop.webp');
+  background-size: cover;
   background-position:
     center,
-    center top;
-  background-size: cover;
+    60% center;
+}
+
+.hero .hero-kicker,
+.hero .hero-discover,
+.hero .button {
+  color: inherit;
+}
+
+.hero h1 em {
+  color: #efbd79;
+  font-weight: inherit;
+}
+
+.hero .button {
+  border-color: #efbd79;
+}
+
+.hero .button:hover {
+  background: #efbd7924;
 }
 
 @media (max-width: 760px) {
@@ -1178,49 +1196,18 @@ footer {
     background-image:
       linear-gradient(
         90deg,
-        #faebe1fa 0%,
-        #faebe1e5 27%,
-        #faebe16b 49%,
-        #faebe118 61%,
-        transparent 70%
+        #281207f2 0%,
+        #281207d9 35%,
+        #2812075c 62%,
+        transparent 78%
       ),
-      url('/images/hero-editorial-mobile-natural.jpg');
+      url('/images/hero-chocolate-mobile.webp');
     background-position:
       center,
-      80% center;
+      77% center;
   }
 }
-@media (min-width: 761px) {
-  .home-opening .hero {
-    background-color: #faebe1;
-  }
 
-  .home-opening .hero-image {
-    --photo-edge: max(0%, calc(100% - var(--hero-viewport-height) * 1.777));
-    background-image:
-      linear-gradient(
-        90deg,
-        #faebe1 var(--photo-edge),
-        #faebe100 calc(var(--photo-edge) + 15%)
-      ),
-      linear-gradient(
-        90deg,
-        #faebe1 0%,
-        #faebe1ef 21%,
-        #faebe178 37%,
-        transparent 58%
-      ),
-      url('/images/hero-editorial-desktop.jpg');
-    background-position:
-      center,
-      center,
-      right center;
-    background-size:
-      100% 100%,
-      100% 100%,
-      auto 100%;
-  }
-}
 .services .services-cta {
   width: fit-content;
   max-width: 100%;
@@ -1278,4 +1265,10 @@ footer {
 :where(a, button):focus-visible {
   outline: 2px solid currentColor;
   outline-offset: 3px;
+}
+
+.footer-signature > a {
+  font-family: inherit;
+  font-size: 11px;
+  font-weight: 700;
 }
