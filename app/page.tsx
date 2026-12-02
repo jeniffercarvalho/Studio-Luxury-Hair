@@ -5,6 +5,7 @@ import { Header } from '@/components/site-header'
 import { SectionReveal } from '@/components/section-reveal'
 import { ImageCarousel } from '@/components/image-carousel'
 
+// SERVIÇOS: edite aqui o nome, a descrição e a foto de cada técnica.
 const services = [
   {
     title: 'Mega Hair',
@@ -186,6 +187,7 @@ export default function Page() {
           </div>
         </section>
 
+        {/* RESULTADOS: cada figure dentro do carrossel é um item de antes e depois. */}
         <section id="resultados" className="results section-pad">
           <div className="container">
             <div className="section-heading results-heading">
@@ -244,6 +246,7 @@ export default function Page() {
           </div>
         </section>
 
+        {/* CURSOS: atualize a descrição e a lista de técnicas deste bloco. */}
         <section
           id="cursos"
           className="courses"

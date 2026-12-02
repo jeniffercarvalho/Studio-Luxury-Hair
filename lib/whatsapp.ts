@@ -1,5 +1,6 @@
 const number = '5521975114572'
 
+// Cada chave identifica o botão ou a seção que preenche a mensagem.
 const messages = {
   general:
     'Olá, Michelle! Visitei o site do Studio e gostaria de saber mais sobre os atendimentos de mega hair.',

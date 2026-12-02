@@ -17,6 +17,21 @@ pnpm audit --prod
 
 Acesse `http://localhost:3000`. A compilação de produção também verifica os tipos. O site não exige banco de dados, chave de API ou variável de ambiente para funcionar localmente.
 
+## Onde editar nos ajustes mensais
+
+| O que mudar | Arquivo | Procure por |
+|---|---|---|
+| Fotos de antes e depois | `app/page.tsx` e `public/images/` | `id="resultados"` |
+| Técnicas e descrições de serviços | `app/page.tsx` | `const services` |
+| Descrição e técnicas do curso | `app/page.tsx` | `id="cursos"` |
+| Número comercial e mensagens de cada botão | `lib/whatsapp.ts` | `const number` e `const messages` |
+| Instagram, Facebook e descrição para buscadores | `lib/site.ts` | `instagramUrl`, `facebookUrl` e `description` |
+| Cidade nos dados estruturados | `app/layout.tsx` | `addressLocality` |
+| Foto do banner para desktop e celular | `app/gallery.css` e `public/images/` | `hero-chocolate-desktop.webp` e `hero-chocolate-mobile.webp`. Antes de trocar o nome dos arquivos, atualize também os preloads em `app/layout.tsx` e a imagem de compartilhamento em `lib/site.ts`. |
+| Rodapé | `app/page.tsx` e `app/gallery.css` | `<footer>`, `.footer-inner` e `.footer-signature` |
+
+Antes de publicar um ajuste mensal, rode `pnpm dev` para conferir no celular e no desktop, depois `pnpm build`.
+
 ## Estrutura e manutenção
 
 - `app/page.tsx` contém os serviços, a galeria, cursos e contato. `app/globals.css` e `app/gallery.css` contêm os estilos.
