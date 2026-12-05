@@ -1037,6 +1037,82 @@ footer {
   --hero-viewport-height: calc(100dvh - var(--opening-header-height));
 }
 
+.services .service-card {
+  padding: 3px 3px 14px;
+  border: 1px solid #b88a48;
+  border-radius: 20px;
+  background: #fff6ee;
+  box-shadow: 0 4px 8px #75482e14;
+}
+
+.services .service-card .service-image {
+  border-radius: 16px;
+  box-shadow: none;
+}
+
+.services .service-card h3 {
+  margin: 10px 8px 0;
+}
+
+.services .service-card p {
+  margin: 0 auto;
+  padding-inline: 10px;
+  max-width: 34ch;
+}
+
+.services .service-card p::before {
+  content: '';
+  display: block;
+  width: 42px;
+  height: 2px;
+  margin: 6px auto 9px;
+  border-radius: 999px;
+  background: #b88a48;
+}
+
+@media (max-width: 760px) {
+  .services .image-carousel--services {
+    --service-arrow-space: 17px;
+    max-width: 440px;
+    margin-inline: auto;
+  }
+
+  .services .service-card {
+    padding-bottom: 43px;
+  }
+
+  .services .service-card h3 {
+    min-block-size: 0;
+  }
+
+  .services .image-carousel--services .carousel-controls button {
+    width: 34px;
+    height: 34px;
+    border: 1px solid #fff1dc;
+    border-radius: 50%;
+    background: var(--section-brown);
+    color: #fff6ee;
+  }
+
+  .services .image-carousel--services .carousel-controls button:hover:not(:disabled) {
+    background: var(--brown);
+    color: #fff6ee;
+  }
+
+  .services .image-carousel--services .carousel-dots {
+    position: absolute;
+    inset-inline: 0;
+    bottom: 14px;
+    gap: 5px;
+    margin: 0 auto;
+  }
+
+  .services .image-carousel--services .carousel-dots button span {
+    height: 4px;
+    border-radius: 999px;
+  }
+}
+
 .home-opening .hero {
   display: grid;
   height: auto;
