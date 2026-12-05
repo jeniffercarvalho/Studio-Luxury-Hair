@@ -1447,6 +1447,12 @@ footer .footer-credit {
   grid-area: credit;
 }
 
+@media (min-width: 761px) {
+  footer .footer-credit {
+    white-space: nowrap;
+  }
+}
+
 footer .footer-social {
   grid-area: social;
   justify-self: end;
@@ -1454,9 +1460,15 @@ footer .footer-social {
 
 @media (max-width: 760px) {
   footer .footer-inner {
-    grid-template-columns: minmax(0, 1fr) auto;
-    grid-template-areas: 'signature signature' 'credit social';
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-areas: 'signature' 'credit' 'social';
+    justify-items: center;
+    gap: 4px;
     text-align: center;
+  }
+
+  footer .footer-social {
+    justify-self: center;
   }
 }
 
