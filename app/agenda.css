@@ -656,6 +656,11 @@
 }
 
 @media (max-width: 760px) {
+  .agenda-public .booking-main {
+    width: 100%;
+    padding-block: 0;
+  }
+
   .booking-footer {
     padding-block: 5px 9px;
   }
@@ -675,12 +680,60 @@
 
   .agenda-public .agenda-booking {
     grid-template-columns: minmax(0, 1fr);
+    gap: 12px;
   }
+
   .agenda-public .agenda-intro {
     --booking-photo-size: auto 100%;
+    min-height: clamp(225px, 63vw, 320px);
+    padding: 16px 18px;
   }
+
   .agenda-public .agenda-intro::before {
-    mask-image: linear-gradient(90deg, #000 95%, transparent);
+    mask-image: none;
+  }
+
+  .agenda-public .agenda-intro h1 {
+    font-size: clamp(1.65rem, 7.4vw, 2.55rem);
+  }
+
+  .agenda-public .agenda-intro h1 + .booking-gold-rule + p {
+    max-width: min(28ch, 62%);
+    font-size: 0.875rem;
+    line-height: 1.45;
+  }
+
+  .booking-gold-rule {
+    margin-block: 10px;
+  }
+
+  .booking-reservation {
+    width: min(100% - 28px, 520px);
+    margin-inline: auto;
+  }
+
+  .agenda-public .agenda-card h2 {
+    font-size: clamp(1.5rem, 6.2vw, 2rem);
+  }
+
+  .agenda-public .agenda-card-heading > svg {
+    width: 25px;
+    height: 25px;
+  }
+
+  .booking-service-grid {
+    grid-auto-rows: 1fr;
+  }
+
+  .booking-choice:has(:checked) {
+    padding-inline-end: 12px;
+  }
+
+  .booking-choice:has(:checked)::after {
+    inset-inline-end: 8px;
+    top: 9px;
+    width: 7px;
+    height: 4px;
   }
   .booking-nav-links {
     display: none;
