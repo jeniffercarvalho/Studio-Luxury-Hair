@@ -918,6 +918,17 @@
   }
 }
 
+@container (max-height: 290px) {
+  .booking-step-title:has(+ .booking-service-grid) {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    margin: 0;
+    overflow: hidden;
+    clip-path: inset(50%);
+  }
+}
+
 @media (max-width: 420px) {
   .booking-choice {
     padding: 9px;
