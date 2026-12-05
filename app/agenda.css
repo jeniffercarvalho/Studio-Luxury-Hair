@@ -690,7 +690,10 @@
   }
 
   .agenda-public .agenda-intro::before {
-    mask-image: none;
+    mask-image:
+      linear-gradient(to right, #000 calc(100% - 34px), transparent),
+      linear-gradient(to bottom, #000 calc(100% - 8px), transparent);
+    mask-composite: intersect;
   }
 
   .agenda-public .agenda-intro h1 {
