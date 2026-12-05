@@ -1038,7 +1038,7 @@ footer {
 }
 
 .services .service-card {
-  padding: 3px 3px 14px;
+  padding: 0 0 14px;
   border: 1px solid #b88a48;
   border-radius: 20px;
   background: #fff6ee;
@@ -1046,8 +1046,15 @@ footer {
 }
 
 .services .service-card .service-image {
-  border-radius: 16px;
+  height: auto;
+  aspect-ratio: auto;
+  border-radius: 19px 19px 16px 16px;
   box-shadow: none;
+}
+
+.services .service-card .service-image img {
+  height: auto;
+  transform: none;
 }
 
 .services .service-card h3 {
@@ -1079,6 +1086,15 @@ footer {
 
   .services .service-card {
     padding-bottom: 43px;
+  }
+
+  .services .image-carousel--services .carousel-track {
+    align-items: flex-start;
+    height: var(--service-track-height, auto);
+  }
+
+  .services .image-carousel--services .carousel-controls {
+    top: var(--service-arrow-top, 50%);
   }
 
   .services .service-card h3 {

@@ -15,7 +15,8 @@ const services = [
       'Alongamento e volume com resultado natural, valorizando a beleza dos seus fios.',
     image: '/images/services-hair.webp',
     alt: 'Cabelo longo e ondulado com alongamento',
-    position: 'center 44%',
+    width: 768,
+    height: 1376,
   },
   {
     title: 'Fita Adesiva',
@@ -23,7 +24,8 @@ const services = [
       'Praticidade, conforto e acabamento discreto, com fixação segura e duradoura.',
     image: '/images/tape-extensions.webp',
     alt: 'Fita adesiva aplicada a uma mecha de cabelo',
-    position: 'center',
+    width: 1376,
+    height: 768,
   },
   {
     title: 'Ponto Americano',
@@ -31,7 +33,8 @@ const services = [
       'Uma técnica versátil que proporciona volume e comprimento com segurança.',
     image: '/images/american-extensions.webp',
     alt: 'Fileira de extensões na técnica de ponto americano',
-    position: 'center',
+    width: 1376,
+    height: 768,
   },
   {
     title: 'Tecim​​ento Próprio Exclusivo',
@@ -39,7 +42,8 @@ const services = [
       'Método personalizado, com acabamento natural e integração aos seus fios.',
     image: '/images/details-hair.webp',
     alt: 'Detalhe da fixação de uma extensão capilar',
-    position: 'right center',
+    width: 1376,
+    height: 768,
   },
 ]
 
@@ -172,7 +176,8 @@ export default function Page() {
                       alt={service.alt}
                       loading="lazy"
                       decoding="async"
-                      style={{ objectPosition: service.position }}
+                      width={service.width}
+                      height={service.height}
                     />
                   </div>
                   <h3>{service.title}</h3>
