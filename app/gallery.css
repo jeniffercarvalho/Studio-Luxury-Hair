@@ -1519,29 +1519,23 @@ footer .footer-social {
 
 @media (max-width: 760px) {
   .home-opening .hero-image {
-    --photo-height: 90.16vw;
     background-image:
       linear-gradient(
-        to bottom,
-        var(--section-brown) calc(100% - var(--photo-height)),
-        transparent calc(100% - var(--photo-height) + 3.5rem)
-      ),
-      linear-gradient(
         90deg,
-        #281207fa 0%,
-        #281207d9 28%,
-        #2812074d 56%,
-        transparent 76%
+        #281207f5 0%,
+        #281207da 23%,
+        #2812077d 49%,
+        #28120724 71%,
+        transparent 90%
       ),
       var(--slide-image, url('/images/hero-luxury-enviado.webp'));
     background-size:
       100% 100%,
-      100% 100%,
-      160% auto;
+      cover;
     background-position:
       center,
-      center,
-      90% bottom;
+      78% center;
+    background-repeat: no-repeat;
   }
 }
 .hero-slides {
