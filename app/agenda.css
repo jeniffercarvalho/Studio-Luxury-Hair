@@ -273,7 +273,7 @@
 }
 
 .agenda-public .agenda-nav {
-  background: linear-gradient(110deg, #3b210f, var(--section-brown));
+  background: var(--section-brown);
 }
 
 .agenda-public .agenda-nav img {
@@ -324,22 +324,37 @@
 }
 
 .agenda-public .agenda-intro {
+  --booking-photo-size: auto 115%;
+  --booking-photo-position: right center;
+  position: relative;
+  isolation: isolate;
   align-self: stretch;
   display: flex;
   flex-direction: column;
   justify-content: center;
   padding: clamp(20px, 3.2vw, 46px);
-  background-color: #281508;
+  background: none;
+  border-radius: 0;
+}
+
+.agenda-public .agenda-intro::before {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  inset: 0;
+  background-color: var(--section-brown);
   background-image:
-    linear-gradient(90deg, #241106 26%, #281508ed 48%, #28150840 90%),
+    linear-gradient(
+      90deg,
+      var(--section-brown) 34%,
+      color-mix(in srgb, var(--section-brown) 86%, transparent) 54%,
+      color-mix(in srgb, var(--section-brown) 12%, transparent) 95%
+    ),
     url("/images/services-hair.webp");
-  background-size:
-    cover,
-    auto 115%;
-  background-position:
-    center,
-    right center;
+  background-size: cover, var(--booking-photo-size);
+  background-position: center, var(--booking-photo-position);
   background-repeat: no-repeat;
+  mask-image: linear-gradient(90deg, #000 85%, transparent 100%);
 }
 
 .agenda-public .agenda-intro h1 {
@@ -490,7 +505,7 @@
 }
 
 .booking-choice:has(:checked) {
-  background: linear-gradient(145deg, #815025, #3b210f);
+  background: var(--section-brown);
   color: #fff8ee;
   padding-inline-end: 34px;
 }
@@ -628,24 +643,10 @@
   }
 
   .agenda-public .agenda-intro {
+    --booking-photo-size: auto 128%;
+    --booking-photo-position: right 42%;
     min-height: clamp(500px, 62svh, 740px);
     padding-inline: clamp(32px, 6vw, 120px) 24px;
-    border-radius: 0;
-    background-image:
-      linear-gradient(
-        90deg,
-        #241106f5 8%,
-        #281508 45%,
-        #28150870 76%,
-        #28150816 100%
-      ),
-      url("/images/services-hair.webp");
-    background-size:
-      cover,
-      auto 128%;
-    background-position:
-      center,
-      right 42%;
   }
 
   .agenda-public .agenda-booking > .agenda-card {
@@ -683,9 +684,7 @@
     grid-template-columns: minmax(0, 1fr);
   }
   .agenda-public .agenda-intro {
-    background-size:
-      cover,
-      auto 145%;
+    --booking-photo-size: auto 145%;
   }
   .booking-nav-links {
     display: none;
