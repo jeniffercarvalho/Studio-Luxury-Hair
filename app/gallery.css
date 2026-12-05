@@ -1454,7 +1454,8 @@ footer .footer-social {
 
 @media (max-width: 760px) {
   footer .footer-inner {
-    grid-template-areas: '. signature social' 'credit credit credit';
+    grid-template-columns: minmax(0, 1fr) auto;
+    grid-template-areas: 'signature signature' 'credit social';
     text-align: center;
   }
 }
@@ -1521,29 +1522,19 @@ footer .footer-social {
   .home-opening .hero-image {
     background-image:
       linear-gradient(
-        to bottom,
-        var(--section-brown) 6.5%,
-        transparent 14%,
-        transparent 86%,
-        var(--section-brown) 93.5%
-      ),
-      linear-gradient(
         90deg,
-        #281207f5 0%,
-        #281207da 23%,
-        #2812077d 49%,
-        #28120724 71%,
-        transparent 90%
+        #281207b5 0%,
+        #28120787 33%,
+        #28120732 55%,
+        transparent 73%
       ),
-      var(--slide-image, url('/images/hero-luxury-enviado.webp'));
+      var(--slide-portrait, url('/images/hero-luxury-enviado-portrait.webp'));
     background-size:
       100% 100%,
-      100% 100%,
-      auto 87%;
+      cover;
     background-position:
       center,
-      center,
-      94% center;
+      82% center;
     background-repeat: no-repeat;
   }
 }

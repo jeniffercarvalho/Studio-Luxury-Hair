@@ -1,3 +1,4 @@
+import { developerInstagramUrl } from '@/lib/site'
 import { HeroCarousel } from '@/components/hero-carousel'
 import { whatsappLink } from '@/lib/whatsapp'
 import { ArrowDown, ArrowRight, Gem, Heart, MessageCircle } from 'lucide-react'
@@ -324,7 +325,7 @@ export default function Page() {
             Desenvolvido por{' '}
             <strong>
               <a
-                href="https://www.instagram.com/sd.solucoesdigitais26/"
+                href={developerInstagramUrl}
                 target="_blank"
                 rel="noopener noreferrer"
                 aria-label="SD Soluções Digitais no Instagram"
@@ -338,6 +339,23 @@ export default function Page() {
             role="group"
             aria-label="Redes sociais"
           >
+            <a
+              href={developerInstagramUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              aria-label="Instagram da SD Soluções Digitais"
+            >
+              <img
+                src="https://cdn.jsdelivr.net/gh/glincker/thesvg@main/public/icons/instagram/mono.svg"
+                alt=""
+              />
+            </a>
+            <span role="img" aria-label="Facebook, perfil não informado">
+              <img
+                src="https://cdn.jsdelivr.net/gh/glincker/thesvg@main/public/icons/facebook/mono.svg"
+                alt=""
+              />
+            </span>
             <a
               href={whatsappLink('general')}
               target="_blank"

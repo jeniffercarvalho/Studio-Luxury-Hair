@@ -52,7 +52,18 @@ export default function RootLayout({
   return (
     <html lang="pt-BR">
       <head>
-        <link rel="preload" as="image" href={shareImage} />
+        <link
+          rel="preload"
+          as="image"
+          href="/images/hero-luxury-enviado-portrait.webp"
+          media="(max-width: 760px)"
+        />
+        <link
+          rel="preload"
+          as="image"
+          href={shareImage}
+          media="(min-width: 761px)"
+        />
       </head>
       <body>
         {children}

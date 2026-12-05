@@ -53,6 +53,7 @@ export function HeroCarousel() {
             style={
               {
                 '--slide-image': `url('/images/${slide.image}')`,
+                '--slide-portrait': `url('/images/${slide.image.replace('.webp', '-portrait.webp')}')`,
               } as CSSProperties
             }
           />
