@@ -606,7 +606,7 @@ footer {
 
 .image-carousel--results .comparison {
   border-width: 1px;
-  aspect-ratio: 1456 / 720;
+  aspect-ratio: 2 / 1;
 }
 
 .image-carousel--results .comparison img {
@@ -621,6 +621,22 @@ footer {
   width: 19px;
   height: 4px;
   border-radius: 999px;
+}
+
+.image-carousel--results .comparison-label {
+  bottom: 8px;
+  padding: 5px 12px;
+}
+
+.image-carousel--results .carousel-dots .carousel-autoplay {
+  width: 36px;
+  color: #efbd79;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .image-carousel--results .carousel-dots .carousel-autoplay {
+    display: none;
+  }
 }
 
 @media (min-width: 761px) {

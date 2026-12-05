@@ -198,7 +198,9 @@ export default function Page() {
               <p>
                 Veja a diferença que o alongamento pode fazer no seu cabelo.
               </p>
-              <p className="results-disclosure">Imagens ilustrativas.</p>
+              <p className="results-disclosure">
+                Transformações ilustrativas geradas por IA.
+              </p>
             </div>
             <div className="results-layout">
               <ImageCarousel label="Antes e depois" variant="results">
@@ -206,9 +208,9 @@ export default function Page() {
                   <img
                     loading="lazy"
                     decoding="async"
-                    width={1456}
+                    width={1440}
                     height={720}
-                    src="/images/before-after-caramel.webp"
+                    src="/images/resultado-loiro-mel.webp"
                     alt="Comparação ilustrativa de cabelo na altura dos ombros e cabelo longo com ondas em tons de mel"
                   />
                   <span className="comparison-label before">Antes</span>
@@ -218,10 +220,22 @@ export default function Page() {
                   <img
                     loading="lazy"
                     decoding="async"
-                    width={1456}
+                    width={1440}
                     height={720}
-                    src="/images/before-after-brunette.webp"
+                    src="/images/resultado-castanho.webp"
                     alt="Comparação ilustrativa de cabelo castanho na altura dos ombros e cabelo longo e ondulado"
+                  />
+                  <span className="comparison-label before">Antes</span>
+                  <span className="comparison-label after">Depois</span>
+                </figure>
+                <figure className="comparison">
+                  <img
+                    loading="lazy"
+                    decoding="async"
+                    width={1440}
+                    height={720}
+                    src="/images/resultado-cacheado.webp"
+                    alt="Comparação ilustrativa de cachos na altura dos ombros e cachos mais longos e volumosos"
                   />
                   <span className="comparison-label before">Antes</span>
                   <span className="comparison-label after">Depois</span>
@@ -240,7 +254,7 @@ export default function Page() {
                   className="button results-contact"
                   interest="results"
                 >
-                  <MessageCircle size={16} /> Quero esse resultado{' '}
+                  <MessageCircle size={16} /> Quero esse resultado{" "}
                   <ArrowRight size={15} />
                 </ContactLink>
               </div>

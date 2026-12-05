@@ -1,19 +1,20 @@
-'use client'
+"use client";
 
 import {
   Children,
+  useEffect,
   useId,
   useRef,
   useState,
   type KeyboardEvent,
   type ReactNode,
-} from 'react'
-import { ChevronLeft, ChevronRight } from 'lucide-react'
+} from "react";
+import { ChevronLeft, ChevronRight, Pause, Play } from "lucide-react";
 
 interface ImageCarouselProps {
-  children: ReactNode
-  label: string
-  variant: 'services' | 'results'
+  children: ReactNode;
+  label: string;
+  variant: "services" | "results";
 }
 
 export function ImageCarousel({
@@ -21,60 +22,106 @@ export function ImageCarousel({
   label,
   variant,
 }: ImageCarouselProps) {
-  const trackId = useId()
-  const trackRef = useRef<HTMLDivElement>(null)
-  const [activeIndex, setActiveIndex] = useState(0)
-  const count = Children.count(children)
+  const trackId = useId();
+  const trackRef = useRef<HTMLDivElement>(null);
+  const carouselRef = useRef<HTMLDivElement>(null);
+  const [activeIndex, setActiveIndex] = useState(0);
+  const [paused, setPaused] = useState(false);
+  const count = Children.count(children);
+  const autoplay = variant === "results" && count > 1;
 
   function getStep(track: HTMLDivElement) {
-    const first = track.firstElementChild as HTMLElement | null
+    const first = track.firstElementChild as HTMLElement | null;
     return (
       (first?.getBoundingClientRect().width ?? track.clientWidth) +
       (Number.parseFloat(getComputedStyle(track).columnGap) || 0)
-    )
+    );
   }
 
   function goTo(index: number) {
-    const track = trackRef.current
-    if (!track || count === 0) return
-    const target = Math.max(0, Math.min(index, count - 1))
+    const track = trackRef.current;
+    if (!track || count === 0) return;
+    const target = Math.max(0, Math.min(index, count - 1));
     const reducedMotion = window.matchMedia(
-      '(prefers-reduced-motion: reduce)',
-    ).matches
+      "(prefers-reduced-motion: reduce)",
+    ).matches;
     track.scrollTo({
       left: target * getStep(track),
-      behavior: reducedMotion ? 'instant' : 'smooth',
-    })
+      behavior: reducedMotion ? "instant" : "smooth",
+    });
   }
 
   function updateActiveIndex() {
-    const track = trackRef.current
-    if (!track || count === 0) return
-    const step = getStep(track)
+    const track = trackRef.current;
+    if (!track || count === 0) return;
+    const step = getStep(track);
     if (step > 0)
       setActiveIndex(
         Math.max(0, Math.min(count - 1, Math.round(track.scrollLeft / step))),
-      )
+      );
   }
 
   function handleKeys(event: KeyboardEvent<HTMLDivElement>) {
     if (
       event.target !== event.currentTarget ||
-      !['ArrowLeft', 'ArrowRight', 'Home', 'End'].includes(event.key)
+      !["ArrowLeft", "ArrowRight", "Home", "End"].includes(event.key)
     )
-      return
-    event.preventDefault()
+      return;
+    event.preventDefault();
     const index = {
       ArrowLeft: activeIndex - 1,
       ArrowRight: activeIndex + 1,
       Home: 0,
       End: count - 1,
-    }[event.key]
-    if (index !== undefined) goTo(index)
+    }[event.key];
+    if (index !== undefined) goTo(index);
   }
 
+  useEffect(() => {
+    const carousel = carouselRef.current;
+    const track = trackRef.current;
+    if (!autoplay || paused || !carousel || !track) return;
+
+    const motion = window.matchMedia("(prefers-reduced-motion: reduce)");
+    let visible = false;
+    const observer = new IntersectionObserver(
+      ([entry]) => {
+        visible = entry.intersectionRatio >= 0.5;
+      },
+      { threshold: 0.5 },
+    );
+    observer.observe(track);
+
+    // Advance only while the photos are visible and nobody is using the controls.
+    const timer = window.setInterval(() => {
+      if (
+        !visible ||
+        document.hidden ||
+        motion.matches ||
+        carousel.matches(":hover, :focus-within")
+      )
+        return;
+
+      const step = getStep(track);
+      if (!step) return;
+      const current = Math.round(track.scrollLeft / step);
+      track.scrollTo({
+        left: ((current + 1) % count) * step,
+        behavior: current >= count - 1 ? "instant" : "smooth",
+      });
+    }, 6000);
+
+    return () => {
+      observer.disconnect();
+      window.clearInterval(timer);
+    };
+  }, [autoplay, count, paused]);
+
   return (
-    <div className={`image-carousel image-carousel--${variant}`}>
+    <div
+      ref={carouselRef}
+      className={`image-carousel image-carousel--${variant}`}
+    >
       <div
         id={trackId}
         className="carousel-track"
@@ -122,15 +169,34 @@ export function ImageCarousel({
                 type="button"
                 aria-label={`Mostrar imagem ${index + 1} de ${count}: ${label}`}
                 aria-controls={trackId}
-                aria-current={activeIndex === index ? 'true' : undefined}
+                aria-current={activeIndex === index ? "true" : undefined}
                 onClick={() => goTo(index)}
               >
                 <span />
               </button>
             ))}
+            {autoplay && (
+              <button
+                className="carousel-autoplay"
+                type="button"
+                aria-label={
+                  paused
+                    ? "Retomar troca automática"
+                    : "Pausar troca automática"
+                }
+                aria-controls={trackId}
+                onClick={() => setPaused(!paused)}
+              >
+                {paused ? (
+                  <Play size={14} aria-hidden="true" />
+                ) : (
+                  <Pause size={14} aria-hidden="true" />
+                )}
+              </button>
+            )}
           </div>
         </>
       )}
     </div>
-  )
+  );
 }
