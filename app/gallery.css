@@ -1327,10 +1327,15 @@ footer {
   }
 }
 
-.results-heading .results-disclosure {
-  margin-top: 3px;
-  font-family: inherit;
-  font-size: 0.75rem;
+.results .results-heading h2 {
+  font-size: clamp(24px, 3vw, 32px);
+}
+
+.results-disclosure {
+  margin: 12px 0 0;
+  text-align: center;
+  color: #e4cbb9;
+  font-size: 11px;
 }
 
 :where(a, button):focus-visible {

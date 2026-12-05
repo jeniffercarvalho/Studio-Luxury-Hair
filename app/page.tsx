@@ -193,14 +193,7 @@ export default function Page() {
         <section id="resultados" className="results section-pad">
           <div className="container">
             <div className="section-heading results-heading">
-              <span className="eyebrow">CADA DETALHE FAZ A DIFERENÇA</span>
               <h2>Resultados que Transformam</h2>
-              <p>
-                Veja a diferença que o alongamento pode fazer no seu cabelo.
-              </p>
-              <p className="results-disclosure">
-                Transformações ilustrativas geradas por IA.
-              </p>
             </div>
             <div className="results-layout">
               <ImageCarousel label="Antes e depois" variant="results">
@@ -259,6 +252,7 @@ export default function Page() {
                 </ContactLink>
               </div>
             </div>
+            <p className="results-disclosure">Imagens ilustrativas.</p>
           </div>
         </section>
 

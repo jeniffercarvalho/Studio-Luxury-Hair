@@ -136,28 +136,30 @@ export function ImageCarousel({
       </div>
       {count > 1 && (
         <>
-          <div className="carousel-controls">
-            <div>
-              <button
-                type="button"
-                onClick={() => goTo(activeIndex - 1)}
-                disabled={activeIndex === 0}
-                aria-label={`Anterior: ${label}`}
-                aria-controls={trackId}
-              >
-                <ChevronLeft size={22} aria-hidden="true" />
-              </button>
-              <button
-                type="button"
-                onClick={() => goTo(activeIndex + 1)}
-                disabled={activeIndex >= count - 1}
-                aria-label={`Próximo: ${label}`}
-                aria-controls={trackId}
-              >
-                <ChevronRight size={22} aria-hidden="true" />
-              </button>
+          {variant === "services" && (
+            <div className="carousel-controls">
+              <div>
+                <button
+                  type="button"
+                  onClick={() => goTo(activeIndex - 1)}
+                  disabled={activeIndex === 0}
+                  aria-label={`Anterior: ${label}`}
+                  aria-controls={trackId}
+                >
+                  <ChevronLeft size={22} aria-hidden="true" />
+                </button>
+                <button
+                  type="button"
+                  onClick={() => goTo(activeIndex + 1)}
+                  disabled={activeIndex >= count - 1}
+                  aria-label={`Próximo: ${label}`}
+                  aria-controls={trackId}
+                >
+                  <ChevronRight size={22} aria-hidden="true" />
+                </button>
+              </div>
             </div>
-          </div>
+          )}
           <div
             className="carousel-dots"
             role="group"
