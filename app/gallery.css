@@ -1737,6 +1737,21 @@ footer .footer-social {
   line-height: 1.45;
 }
 
+@media (min-width: 761px) {
+  .contact .contact-with-form {
+    max-width: 880px;
+    column-gap: clamp(20px, 2.5vw, 32px);
+  }
+
+  .contact .contact-copy h2 {
+    font-size: clamp(30px, 3vw, 36px);
+  }
+
+  .contact-copy p {
+    font-size: 16px;
+  }
+}
+
 @media (max-width: 760px) {
   .contact .contact-with-form,
   .contact-form-fields {
