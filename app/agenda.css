@@ -286,6 +286,10 @@
   gap: clamp(10px, 2vw, 28px);
 }
 
+.booking-mobile-menu {
+  display: none;
+}
+
 .agenda-public .agenda-nav a {
   color: var(--ink);
 }
@@ -696,6 +700,25 @@
     mask-composite: intersect;
   }
 
+  .agenda-public .agenda-intro {
+    overflow: hidden;
+  }
+
+  .agenda-public .agenda-intro::after {
+    content: "";
+    position: absolute;
+    z-index: -1;
+    inset-inline-start: -9%;
+    bottom: 8px;
+    width: 70%;
+    height: 56px;
+    border-bottom: 2px solid #d8a362;
+    border-radius: 50%;
+    transform: rotate(-6deg);
+    mask-image: linear-gradient(90deg, #000 72%, transparent);
+    pointer-events: none;
+  }
+
   .agenda-public .agenda-intro h1 {
     font-size: clamp(1.5rem, 6.6vw, 2.25rem);
   }
@@ -738,8 +761,8 @@
   }
 
   .booking-service-grid {
-    grid-auto-rows: 1fr;
-    gap: 7px;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 5px;
   }
 
   .booking-steps {
@@ -767,7 +790,12 @@
   }
 
   .booking-choice {
-    min-height: 55px;
+    min-height: 44px;
+  }
+
+  .booking-choice > span {
+    padding-inline-start: 10px;
+    border-inline-start: 1px solid #bc916761;
   }
 
   .booking-choice small {
@@ -789,6 +817,10 @@
     margin-top: 9px;
   }
 
+  .booking-actions .agenda-primary {
+    flex: 1;
+  }
+
   .booking-time {
     min-height: 44px;
     padding: 8px;
@@ -806,6 +838,60 @@
   }
   .booking-nav-links {
     display: none;
+  }
+
+  .agenda-public .agenda-nav-inner {
+    gap: 5px;
+  }
+
+  .agenda-public .agenda-nav img {
+    width: clamp(107px, 34vw, 165px);
+  }
+
+  .agenda-public .booking-nav-contact {
+    margin-inline-start: auto;
+    padding-inline: 9px;
+    background: var(--section-brown);
+    color: #fff3e9;
+    font-size: 0.75rem;
+  }
+
+  .booking-mobile-menu {
+    display: block;
+    position: relative;
+  }
+
+  .booking-mobile-menu summary {
+    display: grid;
+    width: 44px;
+    height: 44px;
+    place-items: center;
+    cursor: pointer;
+  }
+
+  .booking-mobile-menu summary::-webkit-details-marker {
+    display: none;
+  }
+
+  .booking-mobile-menu nav {
+    position: absolute;
+    z-index: 3;
+    inset-inline-end: 0;
+    top: 100%;
+    display: grid;
+    min-width: 174px;
+    padding: 5px;
+    border: 1px solid #d4ba9f;
+    border-radius: 10px;
+    background: var(--header-background);
+  }
+
+  .booking-mobile-menu nav a {
+    display: flex;
+    align-items: center;
+    min-height: 44px;
+    padding-inline: 9px;
+    font-size: 0.875rem;
   }
 
   .booking-benefits {

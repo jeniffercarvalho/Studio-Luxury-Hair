@@ -1,7 +1,27 @@
 import Link from "next/link";
 import type { ReactNode } from "react";
-import { MessageCircle } from "lucide-react";
+import { Menu, MessageCircle } from "lucide-react";
 import { whatsappLink } from "@/lib/whatsapp";
+
+const bookingLinks = [
+  { href: "/", label: "Início" },
+  { href: "/#servicos", label: "Serviços" },
+  { href: "/agendamento", label: "Agendamento" },
+  { href: "/#resultados", label: "Galeria" },
+  { href: "/#contato", label: "Contato" },
+];
+
+function BookingNavLinks() {
+  return bookingLinks.map(({ href, label }) => (
+    <Link
+      key={href}
+      href={href}
+      aria-current={href === "/agendamento" ? "page" : undefined}
+    >
+      {label}
+    </Link>
+  ));
+}
 
 export function AgendaShell({
   children,
@@ -30,13 +50,7 @@ export function AgendaShell({
                 className="booking-nav-links"
                 aria-label="Navegação principal"
               >
-                <Link href="/">Início</Link>
-                <Link href="/#servicos">Serviços</Link>
-                <Link href="/agendamento" aria-current="page">
-                  Agendamento
-                </Link>
-                <Link href="/#resultados">Galeria</Link>
-                <Link href="/#contato">Contato</Link>
+                <BookingNavLinks />
               </nav>
               <a
                 className="booking-nav-contact"
@@ -47,6 +61,14 @@ export function AgendaShell({
                 <MessageCircle size={17} aria-hidden="true" />{" "}
                 <span>Fale no WhatsApp</span>
               </a>
+              <details className="booking-mobile-menu">
+                <summary aria-label="Abrir menu da agenda">
+                  <Menu size={22} aria-hidden="true" />
+                </summary>
+                <nav aria-label="Navegação principal">
+                  <BookingNavLinks />
+                </nav>
+              </details>
             </>
           )}
         </div>
