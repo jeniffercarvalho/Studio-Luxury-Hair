@@ -5,6 +5,7 @@ import { AgendaNotice, AgendaShell } from "@/components/agenda-shell";
 import { BookingWizard } from "@/components/booking-wizard";
 import { servicesForBooking, slotLabel, upcomingSlots } from "@/lib/agenda";
 import { developerInstagramUrl } from "@/lib/site";
+import { whatsappLink } from "@/lib/whatsapp";
 import "../agenda.css";
 
 export const metadata: Metadata = {
@@ -94,20 +95,36 @@ export default async function BookingPage({
           <p>
             Desenvolvido por <strong>SD Soluções Digitais</strong>
           </p>
-          <a
-            className="booking-footer-social"
-            href={developerInstagramUrl}
-            target="_blank"
-            rel="noopener noreferrer"
-            aria-label="Instagram da SD Soluções Digitais"
-          >
-            <img
-              src="https://cdn.jsdelivr.net/gh/glincker/thesvg@main/public/icons/instagram/mono.svg"
-              width={19}
-              height={19}
-              alt=""
-            />
-          </a>
+          <div className="booking-footer-links">
+            <a
+              className="booking-footer-social"
+              href={developerInstagramUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              aria-label="Instagram da SD Soluções Digitais"
+            >
+              <img
+                src="https://cdn.jsdelivr.net/gh/glincker/thesvg@main/public/icons/instagram/mono.svg"
+                width={19}
+                height={19}
+                alt=""
+              />
+            </a>
+            <a
+              className="booking-footer-social"
+              href={whatsappLink("booking")}
+              target="_blank"
+              rel="noopener noreferrer"
+              aria-label="WhatsApp para agendamento"
+            >
+              <img
+                src="https://cdn.jsdelivr.net/gh/glincker/thesvg@main/public/icons/whatsapp/mono.svg"
+                width={19}
+                height={19}
+                alt=""
+              />
+            </a>
+          </div>
         </div>
       </footer>
     </AgendaShell>

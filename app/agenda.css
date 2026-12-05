@@ -595,6 +595,10 @@
     hue-rotate(334deg);
 }
 
+.booking-footer-links {
+  display: flex;
+}
+
 .booking-footer-social {
   display: grid;
   width: 44px;
