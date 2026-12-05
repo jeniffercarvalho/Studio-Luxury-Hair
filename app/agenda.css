@@ -699,20 +699,24 @@
   }
 
   .agenda-public .agenda-intro {
-    --booking-photo-size: auto 100%;
     min-height: clamp(160px, 26svh, 225px);
     padding: 11px 18px;
+    overflow: hidden;
+    background:
+      linear-gradient(0deg, #88583733, transparent 28px),
+      linear-gradient(90deg, var(--section-brown) 67%, transparent);
   }
 
   .agenda-public .agenda-intro::before {
+    inset: 0 0 auto auto;
+    height: 100%;
+    max-width: 100%;
+    aspect-ratio: 768 / 1376;
+    background: url("/images/services-hair.webp") right center / contain no-repeat;
     mask-image:
-      linear-gradient(to right, #000 calc(100% - 34px), transparent),
+      linear-gradient(to right, transparent, #000 37%, #000 89%, transparent),
       linear-gradient(to bottom, #000 calc(100% - 8px), transparent);
     mask-composite: intersect;
-  }
-
-  .agenda-public .agenda-intro {
-    overflow: hidden;
   }
 
   .agenda-public .agenda-intro::after {
