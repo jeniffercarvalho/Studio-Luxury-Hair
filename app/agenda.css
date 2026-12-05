@@ -735,7 +735,8 @@
     height: 100%;
     max-width: 100%;
     aspect-ratio: 768 / 1376;
-    background: url("/images/services-hair.webp") right center / contain no-repeat;
+    background: url("/images/services-hair.webp") right center / contain
+      no-repeat;
     mask-image:
       linear-gradient(to right, transparent, #000 30%, #000 89%, transparent),
       linear-gradient(to bottom, #000 calc(100% - 8px), transparent);
@@ -972,11 +973,39 @@
   width: min(100%, 460px);
 }
 
-.studio-login-brand img {
-  width: clamp(195px, 50vw, 265px);
-  height: auto;
-  filter: brightness(0) saturate(100%) invert(85%) sepia(27%) saturate(752%)
-    hue-rotate(334deg);
+.studio-login-brand {
+  display: grid;
+  justify-items: center;
+  gap: 3px;
+  color: #ffe0a6;
+  text-align: center;
+  text-transform: uppercase;
+}
+
+.studio-login-brand::after {
+  content: "";
+  width: 76px;
+  height: 1px;
+  margin-top: 8px;
+  background: linear-gradient(90deg, transparent, #efbd79, transparent);
+}
+
+.studio-login-monogram {
+  width: clamp(68px, 20vw, 93px);
+  aspect-ratio: 1.5;
+  background: url("/images/studio-luxury-hair-logo-transparente.webp") left
+    center / 321% auto no-repeat;
+}
+
+.studio-login-brand-label,
+.studio-login-brand-tagline {
+  font-size: 0.625rem;
+  letter-spacing: 0.2em;
+}
+
+.studio-login-brand-name {
+  font: 600 clamp(1.5rem, 6vw, 2.1rem)/1 var(--heading-font);
+  letter-spacing: 0.08em;
 }
 
 .studio-login-card {
@@ -984,7 +1013,8 @@
   text-align: center;
   padding: clamp(17px, 5vw, 34px);
   border-color: #c69550;
-  background: linear-gradient(155deg, #fff7ed, #f8e9d8);
+  border-radius: 22px;
+  background: linear-gradient(155deg, #fff8ee, #f8e9d8);
   box-shadow: 0 14px 45px #1e0c0859;
 }
 
@@ -995,6 +1025,7 @@
 
 .studio-login-card h1 {
   font-size: clamp(2rem, 7vw, 2.85rem);
+  font-family: var(--heading-font);
 }
 
 .studio-login-form {
@@ -1061,6 +1092,7 @@
   gap: 10px;
   min-height: 46px;
   background: var(--section-brown);
+  border-radius: 12px;
 }
 
 .studio-login-form .agenda-primary:disabled {

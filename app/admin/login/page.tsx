@@ -20,12 +20,12 @@ export default async function LoginPage({
           className="studio-login-brand"
           aria-label="Studio Luxury Hair, início"
         >
-          <img
-            src="/images/studio-luxury-hair-logo-transparente.webp"
-            alt="Studio Luxury Hair"
-            width={1600}
-            height={533}
-          />
+          <span className="studio-login-monogram" aria-hidden="true" />
+          <span className="studio-login-brand-label">Studio</span>
+          <span className="studio-login-brand-name">Luxury Hair</span>
+          <span className="studio-login-brand-tagline">
+            Especialistas em Mega Hair
+          </span>
         </Link>
         <section
           className="agenda-card studio-login-card"
