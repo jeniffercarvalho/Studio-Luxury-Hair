@@ -1,0 +1,136 @@
+'use client'
+
+import {
+  Children,
+  useId,
+  useRef,
+  useState,
+  type KeyboardEvent,
+  type ReactNode,
+} from 'react'
+import { ChevronLeft, ChevronRight } from 'lucide-react'
+
+interface ImageCarouselProps {
+  children: ReactNode
+  label: string
+  variant: 'services' | 'results'
+}
+
+export function ImageCarousel({
+  children,
+  label,
+  variant,
+}: ImageCarouselProps) {
+  const trackId = useId()
+  const trackRef = useRef<HTMLDivElement>(null)
+  const [activeIndex, setActiveIndex] = useState(0)
+  const count = Children.count(children)
+
+  function getStep(track: HTMLDivElement) {
+    const first = track.firstElementChild as HTMLElement | null
+    return (
+      (first?.getBoundingClientRect().width ?? track.clientWidth) +
+      (Number.parseFloat(getComputedStyle(track).columnGap) || 0)
+    )
+  }
+
+  function goTo(index: number) {
+    const track = trackRef.current
+    if (!track || count === 0) return
+    const target = Math.max(0, Math.min(index, count - 1))
+    const reducedMotion = window.matchMedia(
+      '(prefers-reduced-motion: reduce)',
+    ).matches
+    track.scrollTo({
+      left: target * getStep(track),
+      behavior: reducedMotion ? 'instant' : 'smooth',
+    })
+  }
+
+  function updateActiveIndex() {
+    const track = trackRef.current
+    if (!track || count === 0) return
+    const step = getStep(track)
+    if (step > 0)
+      setActiveIndex(
+        Math.max(0, Math.min(count - 1, Math.round(track.scrollLeft / step))),
+      )
+  }
+
+  function handleKeys(event: KeyboardEvent<HTMLDivElement>) {
+    if (
+      event.target !== event.currentTarget ||
+      !['ArrowLeft', 'ArrowRight', 'Home', 'End'].includes(event.key)
+    )
+      return
+    event.preventDefault()
+    const index = {
+      ArrowLeft: activeIndex - 1,
+      ArrowRight: activeIndex + 1,
+      Home: 0,
+      End: count - 1,
+    }[event.key]
+    if (index !== undefined) goTo(index)
+  }
+
+  return (
+    <div className={`image-carousel image-carousel--${variant}`}>
+      <div
+        id={trackId}
+        className="carousel-track"
+        ref={trackRef}
+        role="region"
+        aria-label={label}
+        tabIndex={0}
+        onScroll={updateActiveIndex}
+        onKeyDown={handleKeys}
+      >
+        {children}
+      </div>
+      {count > 1 && (
+        <>
+          <div className="carousel-controls">
+            <div>
+              <button
+                type="button"
+                onClick={() => goTo(activeIndex - 1)}
+                disabled={activeIndex === 0}
+                aria-label={`Anterior: ${label}`}
+                aria-controls={trackId}
+              >
+                <ChevronLeft size={22} aria-hidden="true" />
+              </button>
+              <button
+                type="button"
+                onClick={() => goTo(activeIndex + 1)}
+                disabled={activeIndex >= count - 1}
+                aria-label={`Próximo: ${label}`}
+                aria-controls={trackId}
+              >
+                <ChevronRight size={22} aria-hidden="true" />
+              </button>
+            </div>
+          </div>
+          <div
+            className="carousel-dots"
+            role="group"
+            aria-label={`Navegação: ${label}`}
+          >
+            {Array.from({ length: count }, (_, index) => (
+              <button
+                key={index}
+                type="button"
+                aria-label={`Mostrar imagem ${index + 1} de ${count}: ${label}`}
+                aria-controls={trackId}
+                aria-current={activeIndex === index ? 'true' : undefined}
+                onClick={() => goTo(index)}
+              >
+                <span />
+              </button>
+            ))}
+          </div>
+        </>
+      )}
+    </div>
+  )
+}
