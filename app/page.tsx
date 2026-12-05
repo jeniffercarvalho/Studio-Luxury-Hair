@@ -1,8 +1,9 @@
 import { ContactForm } from '@/components/contact-form'
+import Link from 'next/link'
 import { developerInstagramUrl } from '@/lib/site'
 import { HeroCarousel } from '@/components/hero-carousel'
 import { whatsappLink } from '@/lib/whatsapp'
-import { ArrowDown, ArrowRight, Gem, Heart, MessageCircle } from 'lucide-react'
+import { ArrowDown, ArrowRight, CalendarDays, Gem, Heart, MessageCircle } from 'lucide-react'
 import { Header } from '@/components/site-header'
 import { SectionReveal } from '@/components/section-reveal'
 import { ImageCarousel } from '@/components/image-carousel'
@@ -88,10 +89,10 @@ export default function Page() {
                   Alongamento, volume e transformação com resultado natural e
                   elegante.
                 </p>
-                <ContactLink className="button" interest="booking">
-                  <MessageCircle size={20} /> Agende seu atendimento{' '}
+                <Link className="button" href="/agendamento">
+                  <CalendarDays size={20} aria-hidden="true" /> Agende seu atendimento{' '}
                   <ArrowRight size={17} />
-                </ContactLink>
+                </Link>
                 <a className="hero-discover" href="#servicos">
                   Conheça nossas técnicas <ArrowDown size={15} />
                 </a>

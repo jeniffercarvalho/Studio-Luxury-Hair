@@ -46,6 +46,7 @@ export function Header() {
             <Menu size={24} aria-hidden="true" />
           </summary>
           <nav className="mobile-menu-panel" aria-label="Contato no celular">
+            <a href="/agendamento">Agendar atendimento</a>
             <a
               href={whatsappLink('contact')}
               target="_blank"
