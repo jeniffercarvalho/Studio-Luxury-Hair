@@ -796,8 +796,25 @@
   .booking-nav-links {
     display: none;
   }
+
+  .booking-benefits {
+    gap: 5px 6px;
+    margin-top: 7px;
+    padding-block: 7px;
+  }
+
   .booking-benefits li {
     justify-content: flex-start;
+    gap: 5px;
+    padding-inline: 4px;
+    font-size: 0.75rem;
+    line-height: 1.25;
+    text-wrap: wrap;
+  }
+
+  .booking-benefits svg {
+    width: 17px;
+    height: 17px;
   }
 }
 
