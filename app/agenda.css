@@ -1116,7 +1116,7 @@
   }
 }
 
-@media (max-width: 760px) and (max-height: 540px) {
+@media (max-width: 760px) and (max-height: 600px) {
   .agenda-public .agenda-intro {
     min-height: 114px;
   }
@@ -1127,6 +1127,11 @@
 
   .booking-steps {
     margin-block: 6px;
+  }
+
+  .booking-choice {
+    min-height: 44px;
+    padding-block: 5px;
   }
 
   .booking-actions {
