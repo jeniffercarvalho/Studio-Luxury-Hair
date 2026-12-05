@@ -937,41 +937,10 @@ footer {
   }
 
   .results .image-carousel--results {
-    width: 100%;
-    padding-inline: clamp(16px, 5vw, 28px);
-    container-type: inline-size;
-  }
-
-  .image-carousel--results .carousel-controls {
-    position: absolute;
-    display: block;
-    inset-inline: 0;
-    top: calc(4px + 24.725cqw);
-    margin: 0;
-    transform: translateY(-50%);
-    pointer-events: none;
-  }
-
-  .image-carousel--results .carousel-controls > div {
-    justify-content: space-between;
-  }
-
-  .image-carousel--results .carousel-controls button {
-    width: 34px;
-    height: 34px;
-    border-color: #d8a362;
-    border-radius: 50%;
-    background: #3d210f;
-    color: #efb75e;
-    pointer-events: auto;
-  }
-
-  .image-carousel--results .carousel-controls button:disabled {
-    opacity: 0.72;
-  }
-
-  .image-carousel--results .carousel-controls button:hover:not(:disabled) {
-    background: #684021;
+    width: calc(100% + 16px);
+    max-width: none;
+    justify-self: center;
+    padding-inline: 0;
   }
 
   .results-copy .eyebrow {
