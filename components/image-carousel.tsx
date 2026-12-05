@@ -117,9 +117,6 @@ export function ImageCarousel({
     };
   }, [autoplay, count, paused]);
 
-  return () => observer.disconnect();
-  }, [activeIndex, variant]);
-
   return (
     <div
       ref={carouselRef}

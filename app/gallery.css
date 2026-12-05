@@ -1045,15 +1045,27 @@ footer {
   box-shadow: 0 4px 8px #75482e14;
 }
 
+.services .image-carousel--services {
+  --service-photo-ratio: 4 / 5;
+}
+
 .services .service-card .service-image {
   height: auto;
-  aspect-ratio: 1376 / 768;
+  aspect-ratio: var(--service-photo-ratio);
   border-radius: 19px 19px 16px 16px;
   box-shadow: none;
 }
 
 .services .service-card .service-image img {
   transform: none;
+}
+
+.services .service-card:first-child .service-image img {
+  object-position: center 44%;
+}
+
+.services .service-card:last-child .service-image img {
+  object-position: 70% center;
 }
 
 .services .service-card h3 {
@@ -1088,7 +1100,7 @@ footer {
   }
 
   .services .image-carousel--services .carousel-controls {
-    top: calc(5px + (100cqw - 2 * var(--service-arrow-space) - 2px) * 384 / 1376);
+    top: calc(5px + (100cqw - 2 * var(--service-arrow-space) - 2px) / (2 * var(--service-photo-ratio)));
   }
 
   .services .service-card h3 {
