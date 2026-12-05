@@ -117,30 +117,7 @@ export function ImageCarousel({
     };
   }, [autoplay, count, paused]);
 
-  useEffect(() => {
-    const carousel = carouselRef.current;
-    const card = trackRef.current?.children[activeIndex];
-    const image = card?.querySelector(".service-image");
-    if (variant !== "services" || !carousel || !card || !image) return;
-
-    function measure() {
-      if (!carousel || !card || !image) return;
-      // Include the track's vertical padding so the card border stays visible.
-      carousel.style.setProperty(
-        "--service-track-height",
-        `${card.getBoundingClientRect().height + 12}px`,
-      );
-      carousel.style.setProperty(
-        "--service-arrow-top",
-        `${image.getBoundingClientRect().height / 2 + 5}px`,
-      );
-    }
-
-    measure();
-    const observer = new ResizeObserver(measure);
-    observer.observe(card);
-    observer.observe(image);
-    return () => observer.disconnect();
+  return () => observer.disconnect();
   }, [activeIndex, variant]);
 
   return (

@@ -13,10 +13,10 @@ const services = [
     title: 'Mega Hair',
     description:
       'Alongamento e volume com resultado natural, valorizando a beleza dos seus fios.',
-    image: '/images/services-hair.webp',
+    image: '/images/services-hair-landscape.webp',
     alt: 'Cabelo longo e ondulado com alongamento',
-    width: 768,
-    height: 1376,
+    width: 1376,
+    height: 768,
   },
   {
     title: 'Fita Adesiva',

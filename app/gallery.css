@@ -1047,13 +1047,12 @@ footer {
 
 .services .service-card .service-image {
   height: auto;
-  aspect-ratio: auto;
+  aspect-ratio: 1376 / 768;
   border-radius: 19px 19px 16px 16px;
   box-shadow: none;
 }
 
 .services .service-card .service-image img {
-  height: auto;
   transform: none;
 }
 
@@ -1088,13 +1087,8 @@ footer {
     padding-bottom: 43px;
   }
 
-  .services .image-carousel--services .carousel-track {
-    align-items: flex-start;
-    height: var(--service-track-height, auto);
-  }
-
   .services .image-carousel--services .carousel-controls {
-    top: var(--service-arrow-top, 50%);
+    top: calc(5px + (100cqw - 2 * var(--service-arrow-space) - 2px) * 384 / 1376);
   }
 
   .services .service-card h3 {
