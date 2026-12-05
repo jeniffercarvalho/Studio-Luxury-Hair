@@ -17,6 +17,10 @@ const messages = {
     'Olá! Vim pela seção de contato do site e gostaria de tirar algumas dúvidas sobre mega hair e como funciona o atendimento.',
 }
 
+export function whatsappMessageUrl(message: string) {
+  return `https://wa.me/${number}?text=${encodeURIComponent(message)}`
+}
+
 export function whatsappLink(interest: keyof typeof messages) {
-  return `https://wa.me/${number}?text=${encodeURIComponent(messages[interest])}`
+  return whatsappMessageUrl(messages[interest])
 }

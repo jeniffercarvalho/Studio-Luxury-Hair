@@ -12,7 +12,7 @@ export function SectionReveal() {
       return
 
     const targets = document.querySelectorAll(
-      '.benefits-grid, .services .section-heading, .services .image-carousel, .services-cta, .results-heading, .results-copy, .image-carousel--results, .courses .section-heading, .courses-content, .contact .eyebrow, .contact h2, .contact-inner > p, .contact-action, .footer-inner',
+      '.benefits-grid, .services .section-heading, .services .image-carousel, .services-cta, .results-heading, .results-copy, .image-carousel--results, .courses .section-heading, .courses-content, .contact .eyebrow, .contact h2, .contact-copy > p, .contact-form, .footer-inner',
     )
     const active = new Set<Animation>()
     const observer = new IntersectionObserver(

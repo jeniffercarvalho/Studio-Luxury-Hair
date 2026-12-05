@@ -1,3 +1,4 @@
+import { ContactForm } from '@/components/contact-form'
 import { developerInstagramUrl } from '@/lib/site'
 import { HeroCarousel } from '@/components/hero-carousel'
 import { whatsappLink } from '@/lib/whatsapp'
@@ -284,26 +285,25 @@ export default function Page() {
           </div>
         </section>
 
-        <section id="contato" className="contact">
-          <div className="container contact-inner">
-            <div>
+        <section
+          id="contato"
+          className="contact"
+          aria-labelledby="contact-title"
+        >
+          <div className="container contact-inner contact-with-form">
+            <div className="contact-copy">
               <span className="eyebrow">VAMOS CONVERSAR?</span>
-              <h2>
+              <h2 id="contact-title">
                 Vamos transformar
                 <br />
                 <em>o seu visual?</em>
               </h2>
+              <p>
+                Fale com a gente e tire suas dúvidas sobre a técnica ideal para
+                o seu cabelo.
+              </p>
             </div>
-            <p>
-              Fale com a gente e tire suas dúvidas sobre a técnica ideal para o
-              seu cabelo.
-            </p>
-            <div className="contact-action">
-              <ContactLink className="button" interest="contact">
-                <MessageCircle size={20} /> Falar pelo WhatsApp{' '}
-                <ArrowRight size={17} />
-              </ContactLink>
-            </div>
+            <ContactForm />
           </div>
         </section>
       </main>
