@@ -1,17 +1,10 @@
 import type { Metadata } from "next";
-import {
-  CalendarDays,
-  Clock3,
-  Gem,
-  Heart,
-  MessageCircle,
-  ShieldCheck,
-} from "lucide-react";
+import { CalendarDays, Clock3, Gem, Heart, ShieldCheck } from "lucide-react";
 import Link from "next/link";
 import { AgendaNotice, AgendaShell } from "@/components/agenda-shell";
 import { BookingWizard } from "@/components/booking-wizard";
 import { servicesForBooking, slotLabel, upcomingSlots } from "@/lib/agenda";
-import { whatsappLink } from "@/lib/whatsapp";
+import { developerInstagramUrl } from "@/lib/site";
 import "../agenda.css";
 
 export const metadata: Metadata = {
@@ -98,16 +91,22 @@ export default async function BookingPage({
               height={533}
             />
           </Link>
-          <span>
-            <Clock3 size={18} aria-hidden="true" /> Horário de Brasília
-          </span>
+          <p>
+            Desenvolvido por <strong>SD Soluções Digitais</strong>
+          </p>
           <a
-            className="booking-nav-contact"
-            href={whatsappLink("booking")}
+            className="booking-footer-social"
+            href={developerInstagramUrl}
             target="_blank"
             rel="noopener noreferrer"
+            aria-label="Instagram da SD Soluções Digitais"
           >
-            <MessageCircle size={17} aria-hidden="true" /> Fale no WhatsApp
+            <img
+              src="https://cdn.jsdelivr.net/gh/glincker/thesvg@main/public/icons/instagram/mono.svg"
+              width={19}
+              height={19}
+              alt=""
+            />
           </a>
         </div>
       </footer>

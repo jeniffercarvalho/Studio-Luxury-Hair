@@ -579,42 +579,46 @@
   color: #fff1e4;
 }
 
-.booking-footer-inner,
-.booking-footer-inner > span {
+.booking-footer-inner {
   display: flex;
   align-items: center;
   gap: 10px;
-}
-
-.booking-footer-inner {
   justify-content: space-between;
   flex-wrap: wrap;
+  font-size: 0.8125rem;
 }
 
-.booking-footer-inner img {
+.booking-footer-inner > a:first-child img {
   width: clamp(110px, 13vw, 142px);
   height: auto;
   filter: brightness(0) saturate(100%) invert(85%) sepia(27%) saturate(752%)
     hue-rotate(334deg);
 }
 
-.booking-footer .booking-nav-contact {
-  min-height: 36px;
-  padding-block: 5px;
-  font-size: 0.8125rem;
+.booking-footer-social {
+  display: grid;
+  width: 44px;
+  height: 44px;
+  place-items: center;
 }
 
-.booking-footer-inner > span svg {
-  color: #efbd79;
+.booking-footer-social img {
+  width: 19px;
+  height: 19px;
+  filter: invert(90%) sepia(25%) saturate(590%) hue-rotate(333deg);
 }
 
 @media (min-width: 1024px) {
   .agenda-public .booking-main {
+    display: flex;
+    flex: 1;
+    flex-direction: column;
     width: 100%;
     padding-top: 0;
   }
 
   .agenda-public .agenda-booking {
+    flex: 1;
     grid-template-columns: repeat(2, minmax(0, 1fr));
     gap: 0;
   }
