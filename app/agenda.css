@@ -993,6 +993,38 @@
   .agenda-public .agenda-nav-inner {
     min-height: 56px;
   }
+
+  .agenda-public .agenda-intro {
+    min-height: 140px;
+    padding-block: 8px;
+  }
+
+  .agenda-public .agenda-intro h1 {
+    font-size: clamp(1.3rem, 6vw, 1.75rem);
+  }
+
+  .agenda-public .agenda-intro h1 + .booking-gold-rule + p {
+    max-width: min(34ch, 70%);
+    font-size: 0.75rem;
+    line-height: 1.3;
+  }
+
+  .agenda-public .booking-timezone {
+    font-size: 0.75rem;
+    line-height: 1.3;
+  }
+
+  .agenda-public .agenda-card h2 {
+    font-size: clamp(1.12rem, 5.4vw, 1.6rem);
+  }
+
+  .booking-choice small {
+    display: none;
+  }
+
+  .booking-choice {
+    min-height: 48px;
+  }
 }
 
 @media (max-width: 300px) {
