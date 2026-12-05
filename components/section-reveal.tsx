@@ -12,7 +12,7 @@ export function SectionReveal() {
       return
 
     const targets = document.querySelectorAll(
-      '.benefits-grid, .services .section-heading, .services .image-carousel, .services-cta, .results-heading, .results-copy, .image-carousel--results, .courses .section-heading, .courses-content, .contact .eyebrow, .contact h2, .contact-copy > p, .contact-form, .footer-inner',
+      '.benefits-grid, #servicos > .container, .results-heading, .results-copy, .image-carousel--results, .courses .section-heading, .courses-content, .contact .eyebrow, .contact h2, .contact-copy > p, .contact-form, .footer-inner',
     )
     const active = new Set<Animation>()
     const observer = new IntersectionObserver(
@@ -27,10 +27,12 @@ export function SectionReveal() {
           const distance = window.matchMedia('(max-width: 760px)').matches
             ? 6
             : 12
+          const services = entry.target.matches('#servicos > .container')
+          const offset = `translateX(${services ? -8 : direction * distance}px)`
           const keyframes = [
             {
-              opacity: 0.82,
-              transform: `translateX(${direction * distance}px)`,
+              opacity: services ? 0.92 : 0.82,
+              transform: offset,
             },
             { opacity: 1, transform: 'translateX(0)' },
           ]
