@@ -1567,6 +1567,12 @@ footer .footer-social {
   transform: translateX(-50%);
 }
 
+.hero-slide-controls:not(:focus-within) {
+  clip-path: inset(50%);
+  opacity: 0;
+  pointer-events: none;
+}
+
 .hero-slide-controls button {
   display: grid;
   place-items: center;
