@@ -286,10 +286,6 @@
   gap: clamp(10px, 2vw, 28px);
 }
 
-.booking-mobile-menu {
-  display: none;
-}
-
 .agenda-public .agenda-nav a {
   color: var(--ink);
 }
@@ -851,47 +847,7 @@
   .agenda-public .booking-nav-contact {
     margin-inline-start: auto;
     padding-inline: 9px;
-    background: var(--section-brown);
-    color: #fff3e9;
     font-size: 0.75rem;
-  }
-
-  .booking-mobile-menu {
-    display: block;
-    position: relative;
-  }
-
-  .booking-mobile-menu summary {
-    display: grid;
-    width: 44px;
-    height: 44px;
-    place-items: center;
-    cursor: pointer;
-  }
-
-  .booking-mobile-menu summary::-webkit-details-marker {
-    display: none;
-  }
-
-  .booking-mobile-menu nav {
-    position: absolute;
-    z-index: 3;
-    inset-inline-end: 0;
-    top: 100%;
-    display: grid;
-    min-width: 174px;
-    padding: 5px;
-    border: 1px solid #d4ba9f;
-    border-radius: 10px;
-    background: var(--header-background);
-  }
-
-  .booking-mobile-menu nav a {
-    display: flex;
-    align-items: center;
-    min-height: 44px;
-    padding-inline: 9px;
-    font-size: 0.875rem;
   }
 
   .booking-benefits {

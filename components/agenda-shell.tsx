@@ -1,6 +1,6 @@
 import Link from "next/link";
 import type { ReactNode } from "react";
-import { Menu, MessageCircle } from "lucide-react";
+import { MessageCircle } from "lucide-react";
 import { whatsappLink } from "@/lib/whatsapp";
 
 const bookingLinks = [
@@ -61,14 +61,6 @@ export function AgendaShell({
                 <MessageCircle size={17} aria-hidden="true" />{" "}
                 <span>Fale no WhatsApp</span>
               </a>
-              <details className="booking-mobile-menu">
-                <summary aria-label="Abrir menu da agenda">
-                  <Menu size={22} aria-hidden="true" />
-                </summary>
-                <nav aria-label="Navegação principal">
-                  <BookingNavLinks />
-                </nav>
-              </details>
             </>
           )}
         </div>
