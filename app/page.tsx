@@ -252,7 +252,6 @@ export default function Page() {
                 </ContactLink>
               </div>
             </div>
-            <p className="results-disclosure">Imagens ilustrativas.</p>
           </div>
         </section>
 
