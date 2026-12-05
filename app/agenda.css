@@ -340,14 +340,14 @@
   position: absolute;
   z-index: -1;
   inset: 0;
-  background-color: var(--section-brown);
+  background-color: var(--brown);
   background-image:
     linear-gradient(0deg, #88583733, transparent min(14%, 72px)),
     linear-gradient(
       90deg,
-      var(--section-brown) 34%,
-      color-mix(in srgb, var(--section-brown) 86%, transparent) 54%,
-      color-mix(in srgb, var(--section-brown) 12%, transparent) 95%
+      var(--brown) 34%,
+      color-mix(in srgb, var(--brown) 86%, transparent) 54%,
+      color-mix(in srgb, var(--brown) 12%, transparent) 95%
     ),
     url("/images/services-hair.webp");
   background-size: cover, cover, var(--booking-photo-size);
@@ -448,9 +448,9 @@
 
 .booking-steps li[aria-current] > span,
 .booking-steps li[data-done="true"] > span {
-  background: var(--section-brown);
+  background: var(--brown);
   color: #fff3e9;
-  border-color: var(--section-brown);
+  border-color: var(--brown);
 }
 
 .booking-step-title {
@@ -508,7 +508,7 @@
 }
 
 .booking-choice:has(:checked) {
-  background: var(--section-brown);
+  background: var(--brown);
   color: #fff8ee;
   padding-inline-end: 34px;
 }
@@ -556,7 +556,7 @@
   justify-content: center;
   gap: 8px;
   margin-left: auto;
-  background: var(--section-brown);
+  background: var(--brown);
 }
 .booking-actions .agenda-primary:disabled {
   opacity: 0.52;
@@ -590,7 +590,8 @@
   border-left: 1px solid #dec5ac;
 }
 
-.booking-footer {
+.agenda-public .booking-footer {
+  background: var(--brown);
   margin-top: auto;
   padding: 4px 0;
   border-top: 1px solid #b88a48;
@@ -682,8 +683,23 @@
     padding-block: 0;
   }
 
-  .booking-footer {
-    padding-block: 1px;
+  .agenda-public .booking-footer {
+    position: relative;
+    isolation: isolate;
+    overflow: hidden;
+    border-top: 0;
+    background: transparent;
+    padding-block: 3px 1px;
+  }
+
+  .booking-footer::before {
+    content: "";
+    position: absolute;
+    z-index: -1;
+    inset: 0 -5% 0;
+    border-top: 2px solid #efbd79;
+    border-radius: 48% 52% 0 0 / 6px 6px 0 0;
+    background: var(--brown);
   }
 
   .booking-footer-inner {
@@ -726,7 +742,7 @@
     overflow: hidden;
     background:
       linear-gradient(0deg, #88583733, transparent 28px),
-      linear-gradient(90deg, var(--section-brown) 67%, transparent);
+      linear-gradient(90deg, var(--brown) 67%, transparent);
   }
 
   .agenda-public .agenda-intro::before {
