@@ -1521,6 +1521,13 @@ footer .footer-social {
   .home-opening .hero-image {
     background-image:
       linear-gradient(
+        to bottom,
+        var(--section-brown) 6.5%,
+        transparent 14%,
+        transparent 86%,
+        var(--section-brown) 93.5%
+      ),
+      linear-gradient(
         90deg,
         #281207f5 0%,
         #281207da 23%,
@@ -1531,10 +1538,12 @@ footer .footer-social {
       var(--slide-image, url('/images/hero-luxury-enviado.webp'));
     background-size:
       100% 100%,
-      cover;
+      100% 100%,
+      auto 87%;
     background-position:
       center,
-      78% center;
+      center,
+      94% center;
     background-repeat: no-repeat;
   }
 }

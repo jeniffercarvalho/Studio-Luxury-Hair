@@ -10,6 +10,7 @@ const slides = [
     label: 'Mega hair castanho chocolate',
   },
   { image: 'hero-luxury-mel.webp', label: 'Mega hair castanho com mechas mel' },
+  { image: 'hero-luxury-cacheado.webp', label: 'Mega hair cacheado' },
 ]
 
 export function HeroCarousel() {
