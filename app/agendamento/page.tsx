@@ -60,27 +60,32 @@ export default async function BookingPage({
               <Clock3 size={17} aria-hidden="true" /> Horário de Brasília
             </p>
           </section>
-          <section className="agenda-card" aria-labelledby="reserve-title">
-            <div className="agenda-card-heading">
-              <CalendarDays size={34} aria-hidden="true" />
-              <h2 id="reserve-title">Reserve seu horário</h2>
-            </div>
-            {notice && (
-              <AgendaNotice success={status === "ok"}>{notice}</AgendaNotice>
-            )}
-            {status !== "ok" && (
-              <BookingWizard services={servicesForBooking} slots={slots} />
-            )}
-          </section>
+          <div className="booking-reservation">
+            <section className="agenda-card" aria-labelledby="reserve-title">
+              <div className="agenda-card-heading">
+                <CalendarDays size={34} aria-hidden="true" />
+                <h2 id="reserve-title">Reserve seu horário</h2>
+              </div>
+              {notice && (
+                <AgendaNotice success={status === "ok"}>{notice}</AgendaNotice>
+              )}
+              {status !== "ok" && (
+                <BookingWizard services={servicesForBooking} slots={slots} />
+              )}
+            </section>
+            <ul
+              className="booking-benefits"
+              aria-label="Diferenciais do Studio"
+            >
+              {benefits.map(({ icon: Icon, label }) => (
+                <li key={label}>
+                  <Icon size={24} aria-hidden="true" />
+                  <span>{label}</span>
+                </li>
+              ))}
+            </ul>
+          </div>
         </div>
-        <ul className="booking-benefits" aria-label="Diferenciais do Studio">
-          {benefits.map(({ icon: Icon, label }) => (
-            <li key={label}>
-              <Icon size={24} aria-hidden="true" />
-              <span>{label}</span>
-            </li>
-          ))}
-        </ul>
       </main>
       <footer className="booking-footer">
         <div className="agenda-container booking-footer-inner">

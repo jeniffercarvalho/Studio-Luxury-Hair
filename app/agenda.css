@@ -565,10 +565,10 @@
 
 .booking-benefits {
   display: grid;
-  grid-template-columns: repeat(4, minmax(0, 1fr));
+  grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: 10px;
   border-top: 1px solid #dec5ac;
-  margin: 0;
+  margin: 10px 0 0;
   padding: 10px 0;
   list-style: none;
 }
@@ -583,7 +583,7 @@
   font-size: 0.875rem;
 }
 
-.booking-benefits li + li {
+.booking-benefits li:nth-child(even) {
   border-left: 1px solid #dec5ac;
 }
 
@@ -649,15 +649,10 @@
     padding-inline: clamp(32px, 6vw, 120px) 24px;
   }
 
-  .agenda-public .agenda-booking > .agenda-card {
+  .agenda-public .booking-reservation {
     align-self: center;
     width: min(calc(100% - clamp(28px, 4vw, 70px)), 860px);
     margin: 16px auto;
-  }
-
-  .booking-benefits {
-    width: min(100% - 36px, 1200px);
-    margin-inline: auto;
   }
 }
 
@@ -679,24 +674,20 @@
     line-height: 1.4;
   }
 
-  .agenda-public .agenda-booking,
-  .booking-benefits {
+  .agenda-public .agenda-booking {
     grid-template-columns: minmax(0, 1fr);
   }
   .agenda-public .agenda-intro {
-    --booking-photo-size: auto 145%;
+    --booking-photo-size: auto 100%;
+  }
+  .agenda-public .agenda-intro::before {
+    mask-image: linear-gradient(90deg, #000 95%, transparent);
   }
   .booking-nav-links {
     display: none;
   }
-  .booking-benefits {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-  }
   .booking-benefits li {
     justify-content: flex-start;
-  }
-  .booking-benefits li:nth-child(odd) {
-    border-left: 0;
   }
 }
 
