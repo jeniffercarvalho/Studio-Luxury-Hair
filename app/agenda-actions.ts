@@ -60,7 +60,7 @@ export async function signIn(data: FormData) {
         String(data.get("password") ?? ""),
       )
     ) {
-      await startAdminSession();
+      await startAdminSession(data.get("remember") === "on");
       loggedIn = true;
     }
   } catch {

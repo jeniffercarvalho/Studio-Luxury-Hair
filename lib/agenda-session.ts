@@ -50,7 +50,7 @@ export async function isAdmin() {
   );
 }
 
-export async function startAdminSession() {
+export async function startAdminSession(remember: boolean) {
   const payload = `${Date.now() + duration * 1000}.${randomBytes(16).toString("base64url")}`;
   const token = payload + "." + signature(payload).toString("base64url");
   const jar = await cookies();
@@ -59,7 +59,7 @@ export async function startAdminSession() {
     secure: process.env.NODE_ENV === "production",
     sameSite: "strict",
     path: "/admin",
-    maxAge: duration,
+    maxAge: remember ? duration : undefined,
   });
 }
 

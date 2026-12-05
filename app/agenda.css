@@ -580,3 +580,155 @@
     font-size: 1.05rem;
   }
 }
+
+.agenda:has(.studio-login) > .agenda-nav {
+  display: none;
+}
+
+.studio-login {
+  min-height: 100svh;
+  display: grid;
+  place-items: center;
+  padding: clamp(20px, 5svh, 56px) max(14px, env(safe-area-inset-right))
+    clamp(20px, 5svh, 56px) max(14px, env(safe-area-inset-left));
+  background-color: #30180d;
+  background-image:
+    linear-gradient(180deg, #241108b8 0%, #30180d78 50%, #241108e8 100%),
+    url("/images/hero-luxury-enviado.webp");
+  background-position: center;
+  background-size: cover;
+}
+
+.studio-login-content {
+  display: grid;
+  justify-items: center;
+  gap: clamp(13px, 2.5svh, 25px);
+  width: min(100%, 460px);
+}
+
+.studio-login-brand img {
+  width: clamp(195px, 50vw, 265px);
+  height: auto;
+  filter: brightness(0) saturate(100%) invert(85%) sepia(27%) saturate(752%)
+    hue-rotate(334deg);
+}
+
+.studio-login-card {
+  width: 100%;
+  text-align: center;
+  padding: clamp(17px, 5vw, 34px);
+  border-color: #c69550;
+  background: linear-gradient(155deg, #fff7ed, #f8e9d8);
+  box-shadow: 0 14px 45px #1e0c0859;
+}
+
+.studio-login-icon {
+  margin: 0 auto 10px;
+  color: #996127;
+}
+
+.studio-login-card h1 {
+  font-size: clamp(2rem, 7vw, 2.85rem);
+}
+
+.studio-login-form {
+  text-align: start;
+}
+
+.studio-login-field {
+  position: relative;
+  display: flex;
+  align-items: center;
+  min-width: 0;
+}
+
+.studio-login-field > svg {
+  position: absolute;
+  inset-inline-start: 12px;
+  color: #996127;
+  pointer-events: none;
+}
+
+.studio-login-field input {
+  padding-inline-start: 39px;
+}
+
+.studio-login-password {
+  margin-top: -9px;
+}
+
+.studio-login-password input {
+  padding-inline-end: 49px;
+}
+
+.studio-login-password button {
+  position: absolute;
+  inset-inline-end: 1px;
+  display: grid;
+  place-items: center;
+  width: 43px;
+  height: 43px;
+  border: 0;
+  background: transparent;
+  color: #75482e;
+  cursor: pointer;
+}
+
+.studio-login-form .studio-login-remember {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 32px;
+}
+
+.studio-login-form .studio-login-remember input {
+  width: 18px;
+  min-height: 18px;
+  accent-color: #75482e;
+  flex: none;
+}
+
+.studio-login-form .agenda-primary {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  min-height: 46px;
+  background: var(--section-brown);
+}
+
+.studio-login-form .agenda-primary:disabled {
+  opacity: 0.7;
+}
+
+.studio-login-back {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  min-height: 44px;
+  color: #fff0df;
+  font-weight: 600;
+  font-size: 0.875rem;
+}
+
+@media (max-width: 760px) {
+  .studio-login {
+    background-image:
+      linear-gradient(180deg, #241108a0 0%, #30180d90 50%, #241108d9 100%),
+      url("/images/hero-luxury-enviado-portrait.webp");
+  }
+}
+
+@media (max-width: 350px) {
+  .agenda-public .agenda-nav-inner {
+    gap: 9px;
+  }
+
+  .booking-nav-contact {
+    padding-inline: 9px;
+  }
+
+  .booking-service-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
