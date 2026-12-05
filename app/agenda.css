@@ -708,8 +708,13 @@
   }
 
   .booking-reservation {
-    width: min(100% - 28px, 520px);
+    width: min(100% - clamp(16px, 5vw, 28px), 520px);
     margin-inline: auto;
+  }
+
+  .booking-reservation .agenda-card {
+    padding: clamp(10px, 3.2vw, 17px);
+    border-radius: 14px;
   }
 
   .agenda-public .agenda-card h2 {
@@ -723,6 +728,59 @@
 
   .booking-service-grid {
     grid-auto-rows: 1fr;
+    gap: 7px;
+  }
+
+  .booking-steps {
+    margin-block: 12px;
+  }
+
+  .booking-steps li {
+    gap: 3px;
+    font-size: 0.75rem;
+    line-height: 1.2;
+  }
+
+  .booking-steps li + li::before {
+    top: 12px;
+  }
+
+  .booking-steps li > span {
+    width: 25px;
+    height: 25px;
+  }
+
+  .booking-step-title {
+    margin-bottom: 7px;
+    font-size: 1.2rem;
+  }
+
+  .booking-choice {
+    min-height: 58px;
+  }
+
+  .booking-choice small {
+    margin-top: 2px;
+    font-size: 0.75rem;
+  }
+
+  .booking-reservation .agenda-form {
+    gap: 9px;
+    margin-top: 10px;
+  }
+
+  .booking-reservation .agenda-fields,
+  .booking-actions {
+    gap: 7px;
+  }
+
+  .booking-actions {
+    margin-top: 9px;
+  }
+
+  .booking-time {
+    min-height: 44px;
+    padding: 8px;
   }
 
   .booking-choice:has(:checked) {
