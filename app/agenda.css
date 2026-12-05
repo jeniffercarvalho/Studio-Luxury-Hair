@@ -357,7 +357,12 @@
 }
 
 .agenda-public .agenda-intro h1 {
-  font-size: clamp(2.4rem, 4.9vw, 4rem);
+  font-size: clamp(2.3rem, 4.4vw, 3.5rem);
+}
+
+.agenda-public :is(h1, h2, .booking-step-title) {
+  font-family: var(--heading-font);
+  font-weight: 500;
 }
 
 .agenda-intro h1 em {
@@ -401,7 +406,7 @@
 }
 
 .agenda-public .agenda-card h2 {
-  font-size: clamp(1.85rem, 3.8vw, 3rem);
+  font-size: clamp(1.75rem, 3.4vw, 2.5rem);
 }
 
 .booking-steps {
@@ -450,8 +455,6 @@
 
 .booking-step-title {
   margin-bottom: 12px;
-  font-family: "Cormorant Garamond", Georgia, serif;
-  font-weight: 700;
   font-size: 1.45rem;
 }
 
@@ -479,7 +482,8 @@
 .booking-choice strong {
   display: block;
   line-height: 1.13;
-  font-family: "Cormorant Garamond", Georgia, serif;
+  font-family: var(--heading-font);
+  font-weight: 600;
   font-size: 1.25rem;
 }
 .booking-choice small {

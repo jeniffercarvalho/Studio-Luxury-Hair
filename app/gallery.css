@@ -1171,7 +1171,7 @@ footer {
 .results-copy h3,
 .contact .eyebrow,
 .contact h2 {
-  font-family: 'Cormorant Garamond', Georgia, serif;
+  font-family: var(--heading-font);
   font-weight: 500;
 }
 
@@ -1180,7 +1180,7 @@ footer {
 }
 
 .service-card h3 {
-  font-family: 'Cormorant Garamond', Georgia, serif;
+  font-family: var(--heading-font);
   font-weight: 600;
 }
 
