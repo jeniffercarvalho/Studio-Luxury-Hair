@@ -262,6 +262,12 @@
 }
 
 /* Agenda pública */
+.agenda-public {
+  display: flex;
+  flex-direction: column;
+  min-height: 100dvh;
+}
+
 .agenda-public .agenda-container {
   width: min(100% - 36px, 1200px);
 }
@@ -567,7 +573,8 @@
 }
 
 .booking-footer {
-  padding: 15px 0;
+  margin-top: auto;
+  padding: 4px 0;
   border-top: 1px solid #b88a48;
   color: #fff1e4;
 }
@@ -585,10 +592,16 @@
 }
 
 .booking-footer-inner img {
-  width: clamp(140px, 22vw, 210px);
+  width: clamp(110px, 13vw, 142px);
   height: auto;
   filter: brightness(0) saturate(100%) invert(85%) sepia(27%) saturate(752%)
     hue-rotate(334deg);
+}
+
+.booking-footer .booking-nav-contact {
+  min-height: 36px;
+  padding-block: 5px;
+  font-size: 0.8125rem;
 }
 
 .booking-footer-inner > span svg {
@@ -642,7 +655,7 @@
 @media (max-width: 760px) {
   .booking-footer-inner {
     justify-content: center;
-    column-gap: 18px;
+    gap: 3px 12px;
   }
 
   .agenda-public .agenda-booking,
