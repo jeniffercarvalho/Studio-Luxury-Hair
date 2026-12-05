@@ -273,13 +273,11 @@
 }
 
 .agenda-public .agenda-nav {
-  background: #503322;
+  background: var(--header-background);
 }
 
 .agenda-public .agenda-nav img {
   width: clamp(128px, 22vw, 225px);
-  filter: brightness(0) saturate(100%) invert(85%) sepia(27%) saturate(752%)
-    hue-rotate(334deg);
 }
 
 .booking-nav-links {
@@ -289,7 +287,7 @@
 }
 
 .agenda-public .agenda-nav a {
-  color: #fff3e9;
+  color: var(--ink);
 }
 
 .booking-nav-links a {

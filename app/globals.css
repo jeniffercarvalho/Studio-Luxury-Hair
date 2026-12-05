@@ -6,6 +6,7 @@
   --brown: #75482e;
   --gold: #d98a18;
   --cream: #fcf0e9;
+  --header-background: #fff3ec;
   --muted: #715f53;
 }
 * {
@@ -46,7 +47,7 @@ summary:focus-visible {
 }
 .site-header {
   height: 90px;
-  background: #fff3ec;
+  background: var(--header-background);
   position: relative;
   z-index: 10;
 }
