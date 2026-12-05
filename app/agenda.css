@@ -798,23 +798,11 @@
   }
 
   .booking-benefits {
-    gap: 5px 6px;
-    margin-top: 7px;
-    padding-block: 7px;
+    display: none;
   }
 
-  .booking-benefits li {
-    justify-content: flex-start;
-    gap: 6px;
-    padding-inline: 4px;
-    font-size: 0.875rem;
-    line-height: 1.3;
-    text-wrap: wrap;
-  }
-
-  .booking-benefits svg {
-    width: 18px;
-    height: 18px;
+  .booking-reservation {
+    margin-bottom: 12px;
   }
 }
 
