@@ -483,6 +483,28 @@
   background: #f7e8d7;
 }
 
+.booking-choice:has(:checked) {
+  background: linear-gradient(145deg, #815025, #3b210f);
+  color: #fff8ee;
+  padding-inline-end: 34px;
+}
+
+.booking-choice:has(:checked) small,
+.booking-choice:has(:checked) > svg {
+  color: #ffe4b9;
+}
+
+.booking-choice:has(:checked)::after {
+  content: "";
+  position: absolute;
+  inset-inline-end: 12px;
+  width: 9px;
+  height: 5px;
+  border: solid #f5d597;
+  border-width: 0 0 2px 2px;
+  transform: rotate(-45deg);
+}
+
 .booking-choice:has(:focus-visible),
 .booking-time:has(:focus-visible) {
   outline: 2px solid #88571e;
@@ -544,6 +566,35 @@
   border-left: 1px solid #dec5ac;
 }
 
+.booking-footer {
+  padding: 15px 0;
+  border-top: 1px solid #b88a48;
+  color: #fff1e4;
+}
+
+.booking-footer-inner,
+.booking-footer-inner > span {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.booking-footer-inner {
+  justify-content: space-between;
+  flex-wrap: wrap;
+}
+
+.booking-footer-inner img {
+  width: clamp(140px, 22vw, 210px);
+  height: auto;
+  filter: brightness(0) saturate(100%) invert(85%) sepia(27%) saturate(752%)
+    hue-rotate(334deg);
+}
+
+.booking-footer-inner > span svg {
+  color: #efbd79;
+}
+
 @media (min-width: 1024px) {
   .agenda-public .booking-main {
     width: 100%;
@@ -551,7 +602,7 @@
   }
 
   .agenda-public .agenda-booking {
-    grid-template-columns: minmax(0, 47fr) minmax(0, 53fr);
+    grid-template-columns: repeat(2, minmax(0, 1fr));
     gap: 0;
   }
 
@@ -560,16 +611,26 @@
     padding-inline: clamp(32px, 6vw, 120px) 24px;
     border-radius: 0;
     background-image:
-      linear-gradient(90deg, #241106f5 8%, #281508 45%, #28150870 76%, #28150816 100%),
+      linear-gradient(
+        90deg,
+        #241106f5 8%,
+        #281508 45%,
+        #28150870 76%,
+        #28150816 100%
+      ),
       url("/images/services-hair.webp");
-    background-size: cover, auto 142%;
-    background-position: center, right 42%;
+    background-size:
+      cover,
+      auto 128%;
+    background-position:
+      center,
+      right 42%;
   }
 
   .agenda-public .agenda-booking > .agenda-card {
     align-self: center;
-    width: min(calc(100% - clamp(48px, 7vw, 138px)), 840px);
-    margin: 28px auto;
+    width: min(calc(100% - clamp(28px, 4vw, 70px)), 860px);
+    margin: 16px auto;
   }
 
   .booking-benefits {
@@ -579,6 +640,11 @@
 }
 
 @media (max-width: 760px) {
+  .booking-footer-inner {
+    justify-content: center;
+    column-gap: 18px;
+  }
+
   .agenda-public .agenda-booking,
   .booking-benefits {
     grid-template-columns: minmax(0, 1fr);
