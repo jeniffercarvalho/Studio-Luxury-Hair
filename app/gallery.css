@@ -1724,12 +1724,12 @@ footer .footer-social {
 .contact-form .button {
   min-height: 44px;
   gap: 10px;
-  background: var(--section-brown);
+  background: var(--brown);
   color: #fff5ea;
 }
 
 .contact-form .button:hover {
-  background: var(--brown);
+  background: var(--section-brown);
 }
 
 .contact-form-actions p {
