@@ -727,12 +727,13 @@
 
   .agenda-public .agenda-intro::before {
     inset: 0 0 auto auto;
+    inset-inline-end: clamp(14px, 5vw, 26px);
     height: 100%;
     max-width: 100%;
     aspect-ratio: 768 / 1376;
     background: url("/images/services-hair.webp") right center / contain no-repeat;
     mask-image:
-      linear-gradient(to right, transparent, #000 37%, #000 89%, transparent),
+      linear-gradient(to right, transparent, #000 30%, #000 89%, transparent),
       linear-gradient(to bottom, #000 calc(100% - 8px), transparent);
     mask-composite: intersect;
   }
