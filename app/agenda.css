@@ -661,9 +661,21 @@
 }
 
 @media (max-width: 760px) {
+  .booking-footer {
+    padding-block: 5px 9px;
+  }
+
   .booking-footer-inner {
     justify-content: center;
-    gap: 3px 12px;
+    gap: 0 12px;
+    text-align: center;
+  }
+
+  .booking-footer-inner > p {
+    flex-basis: 100%;
+    order: 1;
+    margin: 0;
+    line-height: 1.4;
   }
 
   .agenda-public .agenda-booking,
