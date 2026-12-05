@@ -656,6 +656,10 @@
 }
 
 @media (max-width: 760px) {
+  html:has(.agenda-public) {
+    overscroll-behavior: none;
+  }
+
   .agenda-public {
     height: 100dvh;
     min-height: 0;
@@ -675,20 +679,34 @@
   }
 
   .booking-footer {
-    padding-block: 5px 9px;
+    padding-block: 1px;
   }
 
   .booking-footer-inner {
-    justify-content: center;
-    gap: 0 12px;
+    display: grid;
+    grid-template-columns: auto minmax(0, 1fr) auto;
+    gap: 6px;
     text-align: center;
   }
 
+  .booking-footer-inner > a:first-child img {
+    width: clamp(72px, 22vw, 105px);
+  }
+
   .booking-footer-inner > p {
-    flex-basis: 100%;
-    order: 1;
     margin: 0;
-    line-height: 1.4;
+    font-size: 0.6875rem;
+    line-height: 1.2;
+  }
+
+  .booking-footer-social {
+    width: 36px;
+    height: 40px;
+  }
+
+  .booking-footer-social img {
+    width: 17px;
+    height: 17px;
   }
 
   .agenda-public .agenda-booking {
@@ -763,6 +781,7 @@
     overflow-y: auto;
     overscroll-behavior: contain;
     scrollbar-width: thin;
+    container-type: size;
   }
 
   .booking-reservation .agenda-card {
@@ -879,6 +898,23 @@
 
   .booking-reservation {
     margin-bottom: 5px;
+  }
+}
+
+@container (max-height: 455px) {
+  .booking-service-grid .booking-choice {
+    min-height: 44px;
+    padding-block: 5px;
+  }
+
+  .booking-service-grid .booking-choice small {
+    display: none;
+  }
+}
+
+@container (max-height: 350px) {
+  .booking-service-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 }
 
