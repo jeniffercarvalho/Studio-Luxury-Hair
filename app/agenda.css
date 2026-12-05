@@ -656,7 +656,20 @@
 }
 
 @media (max-width: 760px) {
+  .agenda-public {
+    height: 100dvh;
+    min-height: 0;
+    overflow: hidden;
+  }
+
+  .agenda-public > .agenda-nav,
+  .agenda-public > .booking-footer {
+    flex: none;
+  }
+
   .agenda-public .booking-main {
+    flex: 1;
+    min-height: 0;
     width: 100%;
     padding-block: 0;
   }
@@ -679,7 +692,9 @@
   }
 
   .agenda-public .agenda-booking {
+    height: 100%;
     grid-template-columns: minmax(0, 1fr);
+    grid-template-rows: auto minmax(0, 1fr);
     gap: 8px;
   }
 
@@ -740,6 +755,10 @@
   .booking-reservation {
     width: min(100% - clamp(16px, 5vw, 28px), 520px);
     margin-inline: auto;
+    min-height: 0;
+    overflow-y: auto;
+    overscroll-behavior: contain;
+    scrollbar-width: thin;
   }
 
   .booking-reservation .agenda-card {
@@ -855,7 +874,7 @@
   }
 
   .booking-reservation {
-    margin-bottom: 12px;
+    margin-bottom: 5px;
   }
 }
 
@@ -1072,7 +1091,7 @@
   }
 }
 
-@media (max-width: 760px) and (max-height: 600px) {
+@media (max-width: 760px) and (max-height: 680px) {
   .agenda-public .agenda-intro {
     min-height: 114px;
   }
