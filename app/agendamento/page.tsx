@@ -48,13 +48,27 @@ export default async function BookingPage({
       <main className="agenda-container booking-main">
         <div className="agenda-booking">
           <section className="agenda-intro" aria-labelledby="booking-title">
-            <p className="agenda-kicker">STUDIO LUXURY HAIR</p>
+            <p className="agenda-kicker">
+              <span className="booking-desktop-copy">Studio Luxury Hair</span>
+              <span className="booking-mobile-copy">Agendamento online</span>
+            </p>
             <h1 id="booking-title">
-              Agende seu <em>atendimento</em>
+              <span className="booking-desktop-copy">
+                Agende seu <em>atendimento</em>
+              </span>
+              <span className="booking-mobile-copy">
+                Seu próximo momento de beleza
+              </span>
             </h1>
             <span className="booking-gold-rule" aria-hidden="true" />
             <p>
-              Escolha o serviço e reserve um horário para cuidar do seu cabelo.
+              <span className="booking-desktop-copy">
+                Escolha o serviço e reserve um horário para cuidar do seu
+                cabelo.
+              </span>
+              <span className="booking-mobile-copy">
+                Escolha seu serviço e reserve um horário.
+              </span>
             </p>
             <p className="booking-timezone">
               <Clock3 size={17} aria-hidden="true" /> Horário de Brasília
@@ -89,17 +103,22 @@ export default async function BookingPage({
       </main>
       <footer className="booking-footer">
         <div className="agenda-container booking-footer-inner">
-          <Link href="/" aria-label="Studio Luxury Hair, início">
+          <p>
+            Desenvolvido por <strong>SD Soluções Digitais</strong>
+          </p>
+          <Link
+            className="booking-footer-brand"
+            href="/"
+            aria-label="Studio Luxury Hair, início"
+          >
             <img
               src="/images/studio-luxury-hair-logo-transparente.webp"
               alt="Studio Luxury Hair"
               width={1600}
               height={533}
             />
+            <span>Projeto conceitual de portfólio.</span>
           </Link>
-          <p>
-            Desenvolvido por <strong>SD Soluções Digitais</strong>
-          </p>
           <div className="booking-footer-links">
             <a
               className="booking-footer-social"
@@ -115,6 +134,18 @@ export default async function BookingPage({
                 alt=""
               />
             </a>
+            <span
+              className="booking-footer-social"
+              role="img"
+              aria-label="Facebook, perfil não informado"
+            >
+              <img
+                src="https://cdn.jsdelivr.net/gh/glincker/thesvg@main/public/icons/facebook/mono.svg"
+                width={19}
+                height={19}
+                alt=""
+              />
+            </span>
             <a
               className="booking-footer-social"
               href={whatsappLink("booking")}

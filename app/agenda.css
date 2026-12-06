@@ -82,6 +82,7 @@
 
 .agenda-intro .agenda-kicker {
   color: #efbd79;
+  text-transform: uppercase;
 }
 .agenda-intro > p:last-of-type,
 .agenda-muted {
@@ -314,6 +315,10 @@
   padding-block: clamp(24px, 4vw, 52px) 0;
 }
 
+.booking-mobile-copy {
+  display: none;
+}
+
 .agenda-public .agenda-booking {
   padding-block: 0;
   grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
@@ -340,14 +345,14 @@
   position: absolute;
   z-index: -1;
   inset: 0;
-  background-color: var(--brown);
+  background-color: var(--section-brown);
   background-image:
     linear-gradient(0deg, #88583733, transparent min(14%, 72px)),
     linear-gradient(
       90deg,
-      var(--brown) 34%,
-      color-mix(in srgb, var(--brown) 86%, transparent) 54%,
-      color-mix(in srgb, var(--brown) 12%, transparent) 95%
+      var(--section-brown) 34%,
+      color-mix(in srgb, var(--section-brown) 86%, transparent) 54%,
+      color-mix(in srgb, var(--section-brown) 12%, transparent) 95%
     ),
     url("/images/services-hair.webp");
   background-size: cover, cover, var(--booking-photo-size);
@@ -591,7 +596,7 @@
 }
 
 .agenda-public .booking-footer {
-  background: var(--brown);
+  background: var(--section-brown);
   margin-top: auto;
   padding: 4px 0;
   border-top: 1px solid #b88a48;
@@ -607,7 +612,17 @@
   font-size: 0.8125rem;
 }
 
-.booking-footer-inner > a:first-child img {
+.booking-footer-brand {
+  display: grid;
+  justify-items: center;
+  color: inherit;
+}
+
+.booking-footer-brand span {
+  font-size: 0.6875rem;
+}
+
+.booking-footer-brand img {
   width: clamp(110px, 13vw, 142px);
   height: auto;
   filter: brightness(0) saturate(100%) invert(85%) sepia(27%) saturate(752%)
@@ -665,6 +680,14 @@
     overscroll-behavior: none;
   }
 
+  .booking-mobile-copy {
+    display: inline;
+  }
+
+  .booking-desktop-copy {
+    display: none;
+  }
+
   .agenda-public {
     height: 100dvh;
     min-height: 0;
@@ -684,33 +707,32 @@
   }
 
   .agenda-public .booking-footer {
-    position: relative;
-    isolation: isolate;
-    overflow: hidden;
-    border-top: 0;
-    background: transparent;
-    padding-block: 3px 1px;
-  }
-
-  .booking-footer::before {
-    content: "";
-    position: absolute;
-    z-index: -1;
-    inset: 0 -5% 0;
-    border-top: 2px solid #efbd79;
-    border-radius: 48% 52% 0 0 / 6px 6px 0 0;
-    background: var(--brown);
+    border-top: 2px solid #d8a362;
+    border-start-start-radius: 50% 6px;
+    border-start-end-radius: 50% 6px;
+    padding-block: 1px;
   }
 
   .booking-footer-inner {
     display: grid;
-    grid-template-columns: auto minmax(0, 1fr) auto;
+    grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr);
     gap: 6px;
+  }
+
+  .booking-footer-brand {
     text-align: center;
   }
 
-  .booking-footer-inner > a:first-child img {
-    width: clamp(72px, 22vw, 105px);
+  .booking-footer-brand img {
+    width: clamp(70px, 23vw, 96px);
+  }
+
+  .booking-footer-brand span {
+    font-size: 0.5625rem;
+  }
+
+  .booking-footer-links {
+    justify-content: flex-end;
   }
 
   .booking-footer-inner > p {
@@ -720,7 +742,7 @@
   }
 
   .booking-footer-social {
-    width: 36px;
+    width: clamp(24px, 8vw, 36px);
     height: 40px;
   }
 
@@ -733,16 +755,16 @@
     height: 100%;
     grid-template-columns: minmax(0, 1fr);
     grid-template-rows: auto minmax(0, 1fr);
-    gap: 8px;
+    gap: 2px;
   }
 
   .agenda-public .agenda-intro {
-    min-height: clamp(160px, 26svh, 225px);
+    min-height: clamp(146px, 24svh, 216px);
     padding: 11px 18px;
     overflow: hidden;
     background:
       linear-gradient(0deg, #88583733, transparent 28px),
-      linear-gradient(90deg, var(--brown) 67%, transparent);
+      linear-gradient(90deg, var(--section-brown) 67%, transparent);
   }
 
   .agenda-public .agenda-intro::before {
@@ -774,6 +796,8 @@
 
   .agenda-public .agenda-intro h1 {
     font-size: clamp(1.5rem, 6.6vw, 2.25rem);
+    max-width: 65%;
+    text-wrap: balance;
   }
 
   .agenda-public .agenda-intro .agenda-kicker {
@@ -781,7 +805,7 @@
   }
 
   .agenda-public .booking-timezone {
-    margin-top: 6px;
+    display: none;
   }
 
   .agenda-public .agenda-intro h1 + .booking-gold-rule + p {
@@ -805,8 +829,21 @@
   }
 
   .booking-reservation .agenda-card {
-    padding: clamp(10px, 3.2vw, 17px);
-    border-radius: 14px;
+    padding: clamp(7px, 2.4vw, 13px);
+    border: 0;
+    border-radius: 0;
+    background: transparent;
+    box-shadow: none;
+  }
+
+  .booking-reservation
+    .agenda-card:has(.booking-service-grid)
+    > .agenda-card-heading {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
   }
 
   .agenda-public .agenda-card h2 {
@@ -849,16 +886,16 @@
 
   .booking-choice {
     min-height: 44px;
+    padding-inline-end: 34px;
+    background: #fff8f1;
   }
 
   .booking-choice > span {
-    padding-inline-start: 10px;
-    border-inline-start: 1px solid #bc916761;
+    padding-inline-start: 4px;
   }
 
   .booking-choice small {
-    margin-top: 2px;
-    font-size: 0.75rem;
+    display: none;
   }
 
   .booking-reservation .agenda-form {
@@ -877,6 +914,7 @@
 
   .booking-actions .agenda-primary {
     flex: 1;
+    border-radius: 999px;
   }
 
   .booking-time {
@@ -885,14 +923,30 @@
   }
 
   .booking-choice:has(:checked) {
-    padding-inline-end: 12px;
+    padding-inline-end: 34px;
+    background: #ead1b9;
+    color: var(--ink);
+  }
+
+  .booking-choice:has(:checked) > svg {
+    color: var(--brown);
+  }
+
+  .booking-choice::after {
+    content: "";
+    position: absolute;
+    inset-inline-end: 11px;
+    top: 50%;
+    width: 15px;
+    height: 15px;
+    border: 1px solid #a17960;
+    border-radius: 50%;
+    transform: translateY(-50%);
   }
 
   .booking-choice:has(:checked)::after {
-    inset-inline-end: 8px;
-    top: 9px;
-    width: 7px;
-    height: 4px;
+    border: 4px solid var(--brown);
+    background: #fff8f1;
   }
   .booking-nav-links {
     display: none;

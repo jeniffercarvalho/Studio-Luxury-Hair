@@ -173,7 +173,9 @@ export function BookingWizard({
             disabled={step === 0 ? !service : !slot}
             onClick={() => go(step + 1)}
           >
-            Avançar <ArrowRight size={17} aria-hidden="true" />
+            <span className="booking-desktop-copy">Avançar</span>
+            <span className="booking-mobile-copy">Continuar</span>
+            <ArrowRight size={17} aria-hidden="true" />
           </button>
         </div>
       )}
