@@ -55,7 +55,7 @@
 }
 .salon-panel { grid-template-columns: clamp(190px, 20vw, 244px) minmax(0,1fr); background: #f7f2ee; }
 .salon-sidebar { background: radial-gradient(ellipse at top left,#473021,#281a12 65%); gap: 30px; padding-top: 32px; }
-.salon-sidebar .salon-nav-active { background: linear-gradient(100deg,#c79b64,#805637); color: #fff9f1; font-weight: 650; }
+.salon-sidebar nav a[aria-current="page"] { background: linear-gradient(100deg,#c79b64,#805637); color: #fff9f1; font-weight: 650; }
 .salon-sidebar-end button { border: 1px solid #f0cf9f60; width: 100%; justify-content: center; }
 .salon-topbar { display: flex; justify-content: space-between; align-items: center; gap: 12px; padding-block: 0 18px; border-bottom: 1px solid #e7d8cc; margin-bottom: 22px; }
 .salon-topbar > div:first-child { display: grid; gap: 3px; }
@@ -98,7 +98,7 @@
 .salon-quick a svg { color: #79502c; width: 19px; }
 .salon-quick a svg:last-child { position: absolute; bottom: 12px; right: 9px; }
 .salon-quick a span { font-size: .8rem; color: #64534a; }
-.salon-directory { grid-template-columns: 1fr 1fr; }
+.salon-directory { grid-template-columns: minmax(0,1fr); }
 .salon-directory ul { margin: 0; padding-left: 20px; overflow-wrap: anywhere; }
 @media (max-width: 1000px) {
   .salon-overview { grid-template-columns: 1fr; }

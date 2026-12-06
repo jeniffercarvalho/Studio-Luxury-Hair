@@ -21,10 +21,19 @@ const notices: Record<string, string> = {
   erro: "O horário ou a reserva mudou. Atualize a página e confira o status.",
   indisponivel: "A agenda está temporariamente indisponível.",
 };
+const panels = {
+  agenda: "Agenda do Studio",
+  agendamentos: "Agendamentos",
+  horarios: "Horários",
+  servicos: "Serviços",
+  clientes: "Clientes",
+  novo: "Novo Agendamento",
+} as const;
+
 const quickLinks = [
-  { href: "#servicos", title: "Serviços", detail: "Consulte os serviços oferecidos", Icon: Scissors },
-  { href: "#horarios", title: "Horários", detail: "Organize sua disponibilidade", Icon: Clock3 },
-  { href: "#clientes", title: "Clientes", detail: "Consulte os contatos das reservas", Icon: Users },
+  { href: "/admin?aba=servicos", title: "Serviços", detail: "Consulte os serviços oferecidos", Icon: Scissors },
+  { href: "/admin?aba=horarios", title: "Horários", detail: "Organize sua disponibilidade", Icon: Clock3 },
+  { href: "/admin?aba=clientes", title: "Clientes", detail: "Consulte os contatos das reservas", Icon: Users },
   { href: "/agendamento", title: "Site de agendamento", detail: "Veja como a cliente reserva", Icon: CalendarDays },
 ];
 
@@ -37,13 +46,14 @@ function confirmationLink(at: string, reservation: NonNullable<Slot["reservation
 }
 
 export default async function AdminPage({ searchParams }: {
-  searchParams: Promise<{ status?: string; dia?: string }>;
+  searchParams: Promise<{ status?: string; dia?: string; aba?: string }>;
 }) {
   if (!(await adminUser().catch(() => null))) redirect("/admin/login");
-  const { status, dia } = await searchParams;
+  const { status, dia, aba } = await searchParams;
+  const panel = aba && Object.hasOwn(panels, aba) ? aba as keyof typeof panels : "agenda";
   const today = todayInStudio();
   const validDate = dia && /^\d{4}-\d{2}-\d{2}$/.test(dia) && Number.isFinite(parseSlot(dia + "T12:00"));
-  const selected = dia === "todos" ? "" : validDate ? dia : today;
+  const selected = panel === "agendamentos" || dia === "todos" ? "" : validDate ? dia : today;
   const slots = await upcomingSlots(true).catch(() => null);
   const now = Date.now();
   const available = slots?.filter(({ at, reservation }) => !reservation && parseSlot(at) > now) ?? [];
@@ -68,11 +78,11 @@ export default async function AdminPage({ searchParams }: {
           <span className="salon-brand-name"><span>Studio</span> Luxury Hair</span>
         </Link>
         <nav aria-label="Painel administrativo">
-          <Link className="salon-nav-active" href="/admin"><CalendarDays size={19} /> Agenda</Link>
-          <Link href="/admin?dia=todos#reservas"><CalendarDays size={19} /> Agendamentos</Link>
-          <a href="#servicos"><Scissors size={19} /> Serviços</a>
-          <a href="#horarios"><Clock3 size={19} /> Horários</a>
-          <a href="#clientes"><Users size={19} /> Clientes</a>
+          <Link aria-current={panel === "agenda" ? "page" : undefined} href="/admin"><CalendarDays size={19} /> Agenda</Link>
+          <Link aria-current={panel === "agendamentos" ? "page" : undefined} href="/admin?aba=agendamentos"><CalendarDays size={19} /> Agendamentos</Link>
+          <Link aria-current={panel === "servicos" ? "page" : undefined} href="/admin?aba=servicos"><Scissors size={19} /> Serviços</Link>
+          <Link aria-current={panel === "horarios" ? "page" : undefined} href="/admin?aba=horarios"><Clock3 size={19} /> Horários</Link>
+          <Link aria-current={panel === "clientes" ? "page" : undefined} href="/admin?aba=clientes"><Users size={19} /> Clientes</Link>
         </nav>
         <div className="salon-sidebar-end">
           <form action={signOut}><button type="submit"><LogOut size={17} /> Sair</button></form>
@@ -82,25 +92,25 @@ export default async function AdminPage({ searchParams }: {
         <div className="salon-topbar">
           <div><strong>Olá, Studio Luxury Hair.</strong><span>Gerencie os agendamentos do seu studio.</span></div>
           <div className="salon-account">
-            <Link href="/admin?dia=todos#reservas" aria-label={pending + " reservas aguardando confirmação"} className="salon-bell">
+            <Link href="/admin?aba=agendamentos" aria-label={pending + " reservas aguardando confirmação"} className="salon-bell">
               <Bell size={21} />{pending > 0 && <i aria-hidden="true" />}
             </Link>
             <span><UserRound size={20} /> Administrador</span>
           </div>
         </div>
         <header className="salon-heading">
-          <div><h1>Agenda do Studio</h1><span>Visualize, gerencie e organize seus agendamentos.</span></div>
-          <a className="agenda-primary salon-new" href="#novo"><Plus size={20} /> Novo Agendamento</a>
+          <div><h1>{panels[panel]}</h1>{panel === "agenda" && <span>Visualize, gerencie e organize seus agendamentos.</span>}</div>
+          {panel !== "novo" && <Link className="agenda-primary salon-new" href="/admin?aba=novo"><Plus size={20} /> Novo Agendamento</Link>}
         </header>
         {notice && <AgendaNotice success={["added", "confirm", "remove", "cancel", "booked"].includes(status ?? "")}>{notice}</AgendaNotice>}
-        <dl className="salon-metrics">
+        {panel === "agenda" && <dl className="salon-metrics">
           <div><CalendarDays /><dt>Agendamentos hoje</dt><dd>{slots ? reservations.filter(({ at }) => at.startsWith(today)).length : "—"}</dd></div>
           <div><CalendarDays /><dt>Agendamentos na semana</dt><dd>{slots ? reservations.filter(({ at }) => at.slice(0,10) >= weekStart && at.slice(0,10) < weekEnd).length : "—"}</dd></div>
           <div><Users /><dt>Clientes cadastrados</dt><dd>{slots ? clients.length : "—"}</dd></div>
           <div><Scissors /><dt>Serviços ativos</dt><dd>{servicesForBooking.length}</dd></div>
-        </dl>
-        <div className="salon-overview">
-          <SalonCalendar day={selected} today={today} marked={new Set(reservations.map(({ at }) => at.slice(0,10)))} />
+        </dl>}
+        {(panel === "agenda" || panel === "agendamentos") && <div className={panel === "agenda" ? "salon-overview" : undefined}>
+          {panel === "agenda" && <SalonCalendar day={selected} today={today} marked={new Set(reservations.map(({ at }) => at.slice(0,10)))} />}
           <section className="salon-card" id="reservas" aria-labelledby="reservas-title">
             <h2 id="reservas-title"><CalendarDays size={20} /> {selected === today ? "Agendamentos de hoje" : "Agendamentos"}</h2>
             <p className="salon-date-label">{dayLabel}</p>
@@ -120,11 +130,13 @@ export default async function AdminPage({ searchParams }: {
                       <p>{reservation.phone}</p>
                       {isPending && future && <form action={manageSlot}>
                         <input type="hidden" name="slot" value={at} /><input type="hidden" name="reservationId" value={reservation.id} />
+                        <input type="hidden" name="panel" value={panel} />
                         <button className="agenda-primary" name="operation" value="confirm"><Check size={16} /> Confirmar</button>
                       </form>}
                       {whatsapp && <a className="salon-whatsapp" href={whatsapp} target="_blank" rel="noopener noreferrer"><MessageCircle size={16} /> WhatsApp</a>}
                       {future && <form action={manageSlot}>
                         <input type="hidden" name="slot" value={at} /><input type="hidden" name="reservationId" value={reservation.id} />
+                        <input type="hidden" name="panel" value={panel} />
                         <button className="agenda-outline" name="operation" value="cancel">Cancelar reserva</button>
                       </form>}
                     </div>
@@ -133,14 +145,14 @@ export default async function AdminPage({ searchParams }: {
               })}
             </ul> : <p className="agenda-empty">{slots ? "Nenhum agendamento para este período." : "Não foi possível carregar as reservas."}</p>}
           </section>
-        </div>
-        <section className="salon-card salon-quick">
+        </div>}
+        {panel === "agenda" && <section className="salon-card salon-quick">
           <h2><Zap size={21} /> Gestão rápida</h2>
           <div>{quickLinks.map(({ href, title, detail, Icon }) => <a href={href} key={href}>
             <Icon /><strong>{title}</strong><span>{detail}</span><ArrowRight />
           </a>)}</div>
-        </section>
-        <section className="salon-card" id="novo">
+        </section>}
+        {panel === "novo" && <section className="salon-card" id="novo">
           <h2><Plus size={21} /> Novo Agendamento</h2>
           {available.length ? <form className="agenda-form salon-batch" action={bookFromPanel}>
             <label>Nome <input name="name" minLength={2} maxLength={80} required /></label>
@@ -148,9 +160,9 @@ export default async function AdminPage({ searchParams }: {
             <label>Serviço <select name="service" required>{servicesForBooking.map(service => <option key={service}>{service}</option>)}</select></label>
             <label>Horário <select name="slot" required><option value="">Selecione</option>{available.map(({at}) => <option key={at} value={at}>{slotLabel(at)}</option>)}</select></label>
             <button className="agenda-primary">Adicionar reserva</button>
-          </form> : <p className="agenda-empty">Publique um horário disponível para criar uma reserva.</p>}
-        </section>
-        <section className="salon-card" id="horarios" aria-labelledby="horarios-title">
+          </form> : <p className="agenda-empty"><Link href="/admin?aba=horarios">Publique um horário disponível</Link> para criar uma reserva.</p>}
+        </section>}
+        {panel === "horarios" && <section className="salon-card" id="horarios" aria-labelledby="horarios-title">
           <h2 id="horarios-title"><CalendarPlus size={20} /> Horários disponíveis</h2>
           <form className="agenda-form salon-batch" action={manageSlot}>
             <label>Dia <input type="date" name="day" min={today} required /></label>
@@ -165,13 +177,13 @@ export default async function AdminPage({ searchParams }: {
                 <button className="agenda-outline" name="operation" value="remove">Remover</button></form>
             </li>)}
           </ul>}
-        </section>
-        <div className="salon-directory">
-          <section className="salon-card" id="servicos"><h2><Scissors size={20} /> Serviços</h2><ul>{servicesForBooking.map(service => <li key={service}>{service}</li>)}</ul></section>
-          <section className="salon-card" id="clientes"><h2><Users size={20} /> Clientes</h2>
+        </section>}
+        {(panel === "servicos" || panel === "clientes") && <div className="salon-directory">
+          {panel === "servicos" && <section className="salon-card" id="servicos"><h2><Scissors size={20} /> Serviços</h2><ul>{servicesForBooking.map(service => <li key={service}>{service}</li>)}</ul></section>}
+          {panel === "clientes" && <section className="salon-card" id="clientes"><h2><Users size={20} /> Clientes</h2>
             {clients.length ? <ul>{clients.map(client => <li key={client.phone}><strong>{client.name}</strong> · {client.phone}</li>)}</ul> : <p className="agenda-empty">Nenhum cliente nas reservas.</p>}
-          </section>
-        </div>
+          </section>}
+        </div>}
       </main>
     </div>
   );

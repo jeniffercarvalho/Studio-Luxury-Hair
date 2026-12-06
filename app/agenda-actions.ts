@@ -60,7 +60,7 @@ export async function bookSlot(data: FormData) {
 export async function bookFromPanel(data: FormData) {
   if (!(await isAdmin())) redirect("/admin/login");
   const booking = bookingFields(data);
-  if (!booking) redirect("/admin?status=invalid-booking#novo");
+  if (!booking) redirect("/admin?aba=novo&status=invalid-booking");
   const { at, name, phone, service } = booking;
   let status = "indisponivel";
   try {
@@ -68,6 +68,7 @@ export async function bookFromPanel(data: FormData) {
   } catch {
     // Report a storage failure without exposing private details.
   }
+  if (status !== "booked") redirect(`/admin?aba=novo&status=${status}`);
   redirect(`/admin?status=${status}&dia=${encodeURIComponent(at.slice(0, 10))}#reservas`);
 }
 
@@ -186,6 +187,8 @@ export async function manageSlot(data: FormData) {
     status = "indisponivel";
   }
   const reservationAction = action === "confirm" || action === "cancel";
+  const panel = field(data, "panel") === "agendamentos" ? "agendamentos" : "agenda";
   const day = /^\d{4}-\d{2}-\d{2}T/.test(at) ? at.slice(0, 10) : "";
-  redirect("/admin?status=" + status + (reservationAction ? `&dia=${day}#reservas` : "#horarios"));
+  if (!reservationAction) redirect(`/admin?aba=horarios&status=${status}`);
+  redirect(`/admin?aba=${panel}&status=${status}&dia=${day}#reservas`);
 }
