@@ -26,7 +26,7 @@ function SubmitBooking() {
   const { pending } = useFormStatus();
   return (
     <button type="submit" className="agenda-primary" disabled={pending}>
-      {pending ? "Confirmando…" : "Confirmar agendamento"}
+      {pending ? "Enviando…" : "Solicitar agendamento"}
     </button>
   );
 }

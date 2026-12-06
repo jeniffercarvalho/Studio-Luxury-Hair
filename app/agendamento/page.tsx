@@ -15,7 +15,7 @@ export const metadata: Metadata = {
 export const dynamic = "force-dynamic";
 
 const notices: Record<string, string> = {
-  ok: "Agendamento confirmado. Guarde o dia e o horário que você escolheu.",
+  ok: "Reserva recebida. Aguarde a confirmação do studio pelo WhatsApp.",
   dados: "Confira seu nome, WhatsApp e o serviço selecionado.",
   ocupado: "Este horário não está mais disponível. Escolha outro horário.",
   limite: "Aguarde alguns minutos antes de tentar novamente.",

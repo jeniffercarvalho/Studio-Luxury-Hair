@@ -2,7 +2,7 @@ import { BlobPreconditionFailedError, get, put } from "@vercel/blob";
 import { createHash, randomUUID } from "node:crypto";
 
 type Reservation = { name: string; phone: string; service: string };
-export type Slot = { at: string; reservation?: Reservation & { id: string } };
+export type Slot = { at: string; reservation?: Reservation & { id: string; confirmedAt?: string | null } };
 type Attempt = { count: number; expires: number };
 
 export const servicesForBooking = [
@@ -82,8 +82,27 @@ export async function upcomingSlots() {
     .sort((a, b) => a.at.localeCompare(b.at));
 }
 
+export async function addDailySlots(day: string, input: string) {
+  if (!input || input.length > 720) return "invalid";
+  const times = [...new Set(input.split(/[\s,;]+/).filter(Boolean))];
+  if (!times.length || times.length > 96) return "invalid";
+
+  const requested = times.map((time) => `${day}T${time}`);
+  const timestamps = requested.map(parseSlot);
+  const now = Date.now();
+  if (timestamps.some((time) => !Number.isFinite(time) || time <= now || time > now + 120 * 86400000)) return "invalid";
+
+  const saved = await updatePrivate<Slot[]>(calendarPath, [], (slots) => {
+    if (timestamps.some((time) => time <= Date.now())) return null;
+    const existing = new Set(slots.map(({ at }) => at));
+    const newSlots = requested.filter((at) => !existing.has(at));
+    return newSlots.length ? [...slots, ...newSlots.map((at) => ({ at }))] : null;
+  });
+  return saved ? "added" : "unchanged";
+}
+
 export async function changeSlot(
-  action: "add" | "remove" | "book" | "cancel",
+  action: "add" | "remove" | "book" | "cancel" | "confirm",
   at: string,
   reservation?: Reservation,
   reservationId?: string,
@@ -91,13 +110,19 @@ export async function changeSlot(
   const score = parseSlot(at);
   if (!Number.isFinite(score) || score > Date.now() + 120 * 86400000)
     return false;
-  const booking = reservation && { ...reservation, id: randomUUID() };
+  const booking = reservation && { ...reservation, id: randomUUID(), confirmedAt: null };
   return updatePrivate<Slot[]>(calendarPath, [], (slots) => {
     if (score <= Date.now()) return null;
 
     const current = slots.find((slot) => slot.at === at);
     if (action === "add") return current ? null : [...slots, { at }];
     if (!current) return null;
+    if (action === "confirm") {
+      const pending = current.reservation;
+      if (!pending || pending.id !== reservationId || pending.confirmedAt !== null) return null;
+      const confirmedAt = new Date().toISOString();
+      return slots.map((slot) => slot.at === at ? { at, reservation: { ...pending, confirmedAt } } : slot);
+    }
     if (action === "cancel")
       return reservationId && current.reservation?.id === reservationId
         ? slots.map((slot) => (slot.at === at ? { at } : slot))

@@ -2,7 +2,7 @@
 
 import { headers } from "next/headers";
 import { redirect } from "next/navigation";
-import { allowAttempt, changeSlot, servicesForBooking } from "@/lib/agenda";
+import { addDailySlots, allowAttempt, changeSlot, servicesForBooking } from "@/lib/agenda";
 import {
   consumeAccessCode,
   endAdminSession,
@@ -143,7 +143,7 @@ export async function signOut() {
 export async function manageSlot(data: FormData) {
   if (!(await isAdmin())) redirect("/admin/login");
   const action = field(data, "operation");
-  if (action !== "add" && action !== "remove" && action !== "cancel")
+  if (action !== "add" && action !== "add-batch" && action !== "remove" && action !== "cancel" && action !== "confirm")
     redirect("/admin?status=erro");
   const at =
     action === "add"
@@ -151,16 +151,18 @@ export async function manageSlot(data: FormData) {
       : field(data, "slot");
   let status: string;
   try {
-    status = (await changeSlot(
-      action,
-      at,
-      undefined,
-      field(data, "reservationId"),
-    ))
-      ? action
-      : "erro";
+    if (action === "add-batch") {
+      status = await addDailySlots(field(data, "day"), field(data, "times"));
+    } else {
+      status = (await changeSlot(
+        action,
+        at,
+        undefined,
+        field(data, "reservationId"),
+      )) ? action : "erro";
+    }
   } catch {
     status = "indisponivel";
   }
-  redirect("/admin?status=" + status);
+  redirect("/admin?status=" + status + (action === "confirm" || action === "cancel" ? "#reservas" : "#horarios"));
 }
