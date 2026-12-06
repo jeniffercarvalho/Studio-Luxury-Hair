@@ -1042,6 +1042,25 @@ footer {
   --service-photo-ratio: 4 / 5;
 }
 
+@media (min-width: 761px) {
+  .services .image-carousel--services {
+    width: 94%;
+    max-width: 1150px;
+    margin-inline: auto;
+  }
+}
+
+@media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
+  .services .service-card {
+    transition: transform 220ms ease, box-shadow 220ms ease;
+  }
+
+  .services .service-card:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 7px 12px #75482e24;
+  }
+}
+
 .services .service-card .service-image {
   height: auto;
   aspect-ratio: var(--service-photo-ratio);
