@@ -1,6 +1,6 @@
 import Link from "next/link";
 import type { ReactNode } from "react";
-import { MessageCircle } from "lucide-react";
+import { Menu, MessageCircle } from "lucide-react";
 import { whatsappLink } from "@/lib/whatsapp";
 
 const bookingLinks = [
@@ -34,6 +34,16 @@ export function AgendaShell({
     <div className={admin ? "agenda" : "agenda agenda-public"}>
       <header className="agenda-nav">
         <div className="agenda-container agenda-nav-inner">
+          {!admin && (
+            <details className="booking-mobile-menu">
+              <summary aria-label="Menu da agenda">
+                <Menu size={22} aria-hidden="true" />
+              </summary>
+              <nav aria-label="Navegação da agenda">
+                <BookingNavLinks />
+              </nav>
+            </details>
+          )}
           <Link href="/" aria-label="Studio Luxury Hair, início">
             <img
               src="/images/studio-luxury-hair-logo-transparente.webp"

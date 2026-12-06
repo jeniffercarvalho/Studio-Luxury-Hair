@@ -6,6 +6,7 @@ import {
   ArrowLeft,
   ArrowRight,
   Layers,
+  LockKeyhole,
   Package,
   Sparkles,
   Waves,
@@ -78,6 +79,11 @@ export function BookingWizard({
           ][step]
         }
       </h3>
+      {step === 0 && (
+        <p className="booking-mobile-copy booking-service-hint">
+          Selecione o procedimento desejado.
+        </p>
+      )}
       {step === 0 && (
         <div
           className="booking-service-grid"
@@ -178,6 +184,12 @@ export function BookingWizard({
             <ArrowRight size={17} aria-hidden="true" />
           </button>
         </div>
+      )}
+      {step === 0 && (
+        <p className="booking-mobile-copy booking-security">
+          <LockKeyhole size={14} aria-hidden="true" /> Agendamento simples,
+          rápido e seguro.
+        </p>
       )}
       {step === 2 && (
         <form action={bookSlot} className="agenda-form">

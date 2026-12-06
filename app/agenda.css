@@ -320,6 +320,10 @@
   display: none;
 }
 
+.booking-mobile-menu {
+  display: none;
+}
+
 .agenda-public .agenda-booking {
   padding-block: 0;
   grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
@@ -355,7 +359,10 @@
     ),
     url("/images/agenda-salao-mel.webp");
   background-size: cover;
-  background-position: center, center, right 40%;
+  background-position:
+    center,
+    center,
+    right 40%;
   background-repeat: no-repeat;
   mask-image: linear-gradient(90deg, #000 85%, transparent 100%);
 }
@@ -666,7 +673,13 @@
     background:
       linear-gradient(90deg, #28120799 0%, #28120755 36%, transparent 66%),
       url("/images/agenda-salao-desktop.webp") 68% 42% / cover no-repeat;
-    mask-image: linear-gradient(90deg, #000 80%, #000d 86%, #0006 94%, transparent 100%);
+    mask-image: linear-gradient(
+      90deg,
+      #000 80%,
+      #000d 86%,
+      #0006 94%,
+      transparent 100%
+    );
   }
 
   .agenda-public .booking-reservation {
@@ -708,31 +721,46 @@
   }
 
   .agenda-public .booking-footer {
-    border-top: 2px solid #d8a362;
-    border-start-start-radius: 50% 6px;
-    border-start-end-radius: 50% 6px;
-    padding-block: 1px;
+    position: relative;
+    isolation: isolate;
+    border: 0;
+    padding-block: 9px 4px;
+    background: transparent;
+  }
+
+  .agenda-public .booking-footer::before {
+    content: "";
+    position: absolute;
+    z-index: -1;
+    inset: -9px 0 0;
+    background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100' preserveAspectRatio='none'%3E%3Cpath d='M0 25C22 -6 46 42 68 29S92 16 100 3V100H0Z' fill='%23281207'/%3E%3Cpath d='M0 25C22 -6 46 42 68 29S92 16 100 3' fill='none' stroke='%23d8a362' stroke-width='2' vector-effect='non-scaling-stroke'/%3E%3C/svg%3E")
+      center / 100% 100% no-repeat;
   }
 
   .booking-footer-inner {
     display: grid;
-    grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr);
-    gap: 6px;
+    grid-template-columns: minmax(0, 1fr) auto;
+    grid-template-areas: "brand social" "credit social";
+    gap: 0 12px;
   }
 
   .booking-footer-brand {
-    text-align: center;
+    grid-area: brand;
+    justify-items: start;
   }
 
   .booking-footer-brand img {
-    width: clamp(70px, 23vw, 96px);
+    width: clamp(114px, 35vw, 150px);
   }
 
   .booking-footer-links {
+    grid-area: social;
     justify-content: flex-end;
+    gap: 5px;
   }
 
   .booking-footer-inner > p {
+    grid-area: credit;
     margin: 0;
     font-size: 0.6875rem;
     line-height: 1.2;
@@ -744,8 +772,11 @@
   }
 
   .booking-footer-social img {
-    width: 17px;
-    height: 17px;
+    width: 22px;
+    height: 22px;
+    padding: 3px;
+    outline: 1px solid #c89d6a;
+    border-radius: 5px;
   }
 
   .agenda-public .agenda-booking {
@@ -766,7 +797,7 @@
     background:
       linear-gradient(90deg, #28120755, transparent 65%),
       url("/images/agenda-salao-mel.webp") right top / cover no-repeat;
-    mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100' preserveAspectRatio='none'%3E%3Cpath d='M0 0H100V88C81 98 72 82 55 81S17 100 0 89Z'/%3E%3C/svg%3E") center / 100% 100% no-repeat;
+    mask-image: linear-gradient(to bottom, #000 82%, transparent);
   }
 
   .agenda-public .agenda-intro::after {
@@ -774,7 +805,9 @@
     position: absolute;
     z-index: -1;
     inset: 0;
-    background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100' preserveAspectRatio='none'%3E%3Cpath d='M0 89C17 100 38 80 55 81S81 98 100 88' fill='none' stroke='%23efbd79' stroke-width='2' vector-effect='non-scaling-stroke'/%3E%3C/svg%3E") center / 100% 100% no-repeat;
+    background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100' preserveAspectRatio='none'%3E%3Cpath d='M0 88C18 95 45 64 59 78' fill='none' stroke='%23efbd79' stroke-width='2' vector-effect='non-scaling-stroke'/%3E%3C/svg%3E")
+      center / 100% 100% no-repeat;
+    mask-image: linear-gradient(to right, #000 39%, transparent 63%);
     pointer-events: none;
   }
 
@@ -805,7 +838,8 @@
 
   .booking-reservation {
     width: min(100% - clamp(16px, 5vw, 28px), 520px);
-    margin-inline: auto;
+    margin: -11px auto 5px;
+    z-index: 1;
     min-height: 0;
     overflow-y: auto;
     overscroll-behavior: contain;
@@ -855,6 +889,10 @@
     line-height: 1.2;
   }
 
+  .booking-steps li[aria-current] {
+    font-weight: 700;
+  }
+
   .booking-steps li + li::before {
     top: 12px;
   }
@@ -867,6 +905,23 @@
   .booking-step-title {
     margin-bottom: 7px;
     font-size: 1.2rem;
+  }
+
+  .booking-service-hint {
+    display: block;
+    margin: -3px 0 9px;
+    font-size: 0.8125rem;
+    color: var(--muted);
+  }
+
+  .booking-security {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 5px;
+    margin-top: 9px;
+    color: var(--ink);
+    font-size: 0.75rem;
   }
 
   .booking-choice {
@@ -900,6 +955,8 @@
   .booking-actions .agenda-primary {
     flex: 1;
     border-radius: 999px;
+    font-size: 0.9375rem;
+    box-shadow: 0 4px 10px #75482e30;
   }
 
   .booking-time {
@@ -930,33 +987,75 @@
   }
 
   .booking-choice:has(:checked)::after {
-    border: 4px solid var(--brown);
-    background: #fff8f1;
+    content: "✓";
+    display: grid;
+    place-items: center;
+    width: 17px;
+    height: 17px;
+    border-color: var(--brown);
+    background: var(--brown);
+    color: #fff8f1;
+    font-size: 0.6875rem;
+    line-height: 1;
+    transform: translateY(-50%);
   }
   .booking-nav-links {
     display: none;
   }
 
   .agenda-public .agenda-nav-inner {
-    gap: 5px;
+    gap: 4px;
   }
 
   .agenda-public .agenda-nav img {
-    width: clamp(107px, 34vw, 165px);
+    width: clamp(103px, 35vw, 165px);
   }
 
-  .agenda-public .booking-nav-contact {
+  .agenda-public .agenda-nav .booking-nav-contact {
     margin-inline-start: auto;
     padding-inline: 9px;
     font-size: 0.75rem;
+    color: #fff5e9;
+    background: var(--brown);
+  }
+
+  .booking-mobile-menu {
+    display: block;
+    position: relative;
+  }
+
+  .booking-mobile-menu summary {
+    display: grid;
+    place-items: center;
+    width: 36px;
+    height: 44px;
+    cursor: pointer;
+  }
+
+  .booking-mobile-menu nav {
+    position: absolute;
+    z-index: 5;
+    inset-inline-start: 0;
+    top: 100%;
+    display: grid;
+    min-width: 165px;
+    padding: 5px;
+    border: 1px solid #d4ba9f;
+    border-radius: 10px;
+    background: var(--header-background);
+    box-shadow: 0 8px 24px #28120729;
+  }
+
+  .booking-mobile-menu nav a {
+    display: flex;
+    align-items: center;
+    min-height: 40px;
+    padding-inline: 9px;
+    font-size: 0.875rem;
   }
 
   .booking-benefits {
     display: none;
-  }
-
-  .booking-reservation {
-    margin-bottom: 5px;
   }
 }
 
@@ -975,16 +1074,24 @@
   .booking-service-grid {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
+
+  .booking-service-hint {
+    display: none;
+  }
 }
 
 @container (max-height: 290px) {
-  .booking-step-title:has(+ .booking-service-grid) {
+  .booking-step-title:has(+ .booking-service-hint) {
     position: absolute;
     width: 1px;
     height: 1px;
     margin: 0;
     overflow: hidden;
     clip-path: inset(50%);
+  }
+
+  .booking-security {
+    display: none;
   }
 }
 
