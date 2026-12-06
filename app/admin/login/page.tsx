@@ -1,4 +1,4 @@
-import { ArrowLeft, CircleUserRound } from "lucide-react";
+import { ArrowLeft, LockKeyhole } from "lucide-react";
 import Link from "next/link";
 import { redirect } from "next/navigation";
 import { AdminLoginForm } from "@/components/admin-login-form";
@@ -25,7 +25,7 @@ export default async function LoginPage({
   const mode =
     modo === "criar" ? "create" : modo === "redefinir" ? "reset" : "login";
   const title = {
-    login: "Login de gestão",
+    login: "Login",
     create: "Criar acesso",
     reset: "Redefinir senha",
   }[mode];
@@ -54,9 +54,9 @@ export default async function LoginPage({
           className="agenda-card studio-login-card"
           aria-labelledby="login-title"
         >
-          <CircleUserRound
+          <LockKeyhole
             className="studio-login-icon"
-            size={54}
+            size={42}
             strokeWidth={1.4}
             aria-hidden="true"
           />
