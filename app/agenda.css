@@ -1128,9 +1128,9 @@
   place-items: center;
   padding: clamp(20px, 5svh, 56px) max(14px, env(safe-area-inset-right))
     clamp(20px, 5svh, 56px) max(14px, env(safe-area-inset-left));
-  background-color: #ead8c4;
+  background-color: #c49c7d;
   background-image:
-    linear-gradient(180deg, #fff4e5a8, #fff4e530 42%, #fff4e5a8),
+    linear-gradient(180deg, #c49c7dba, #75482e38 45%, #c49c7dba),
     url("/images/login-salao-claro.webp");
   background-position: center;
   background-size: cover;
@@ -1184,7 +1184,7 @@
   padding: clamp(17px, 5vw, 34px);
   border-color: #c69550;
   border-radius: 22px;
-  background: linear-gradient(155deg, #fff8ee, #f8e9d8);
+  background: linear-gradient(155deg, #f4e4d5, #ebd4bf);
   box-shadow: 0 14px 45px #1e0c0859;
 }
 
