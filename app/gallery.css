@@ -123,10 +123,6 @@ footer {
   font-size: 18px;
   font-weight: 500;
 }
-.footer-signature > span {
-  font-size: 10px;
-  color: #d5bca8;
-}
 .footer-inner .footer-credit {
   color: #e2cabb;
   font-size: 11px;
@@ -285,9 +281,6 @@ footer {
 .results,
 footer {
   background: var(--section-brown);
-}
-.footer-signature > span {
-  color: #f1ded0;
 }
 
 .hero {

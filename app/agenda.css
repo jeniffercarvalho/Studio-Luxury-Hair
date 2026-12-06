@@ -619,10 +619,6 @@
   color: inherit;
 }
 
-.booking-footer-brand span {
-  font-size: 0.6875rem;
-}
-
 .booking-footer-brand img {
   width: clamp(110px, 13vw, 142px);
   height: auto;
@@ -726,10 +722,6 @@
 
   .booking-footer-brand img {
     width: clamp(70px, 23vw, 96px);
-  }
-
-  .booking-footer-brand span {
-    font-size: 0.5625rem;
   }
 
   .booking-footer-links {

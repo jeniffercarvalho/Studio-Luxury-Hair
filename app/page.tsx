@@ -332,7 +332,6 @@ export default function Page() {
                 height={533}
               />
             </a>
-            <span>Projeto conceitual de portfólio.</span>
           </div>
           <p className="footer-credit">
             Desenvolvido por{' '}

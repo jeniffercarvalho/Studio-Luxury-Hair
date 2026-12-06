@@ -117,7 +117,6 @@ export default async function BookingPage({
               width={1600}
               height={533}
             />
-            <span>Projeto conceitual de portfólio.</span>
           </Link>
           <div className="booking-footer-links">
             <a
