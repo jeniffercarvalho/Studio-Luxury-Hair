@@ -143,6 +143,24 @@ export async function issueAccessCode(user: string, mode: AccessMode) {
   return updated ? code : null;
 }
 
+async function hashPassword(password: string) {
+  const salt = randomBytes(16).toString("hex");
+  return salt + ":" + ((await scrypt(password, salt, 64)) as Buffer).toString("hex");
+}
+
+export async function createTeamAccount(user: string, password: string) {
+  if (
+    !validUsername(user) || password.length < 12 || password.length > 200 ||
+    (await adminUser()) !== ownerUser
+  ) return false;
+
+  const credential = await hashPassword(password);
+  return updatePrivate(path, empty, (store) => {
+    if (hashFor(store, user)) return null;
+    return { ...store, accounts: { ...store.accounts, [user]: credential } };
+  });
+}
+
 export async function consumeAccessCode(
   user: string,
   mode: AccessMode,
@@ -161,9 +179,7 @@ export async function consumeAccessCode(
   const { data: store } = await readPrivate(path, empty);
   if (!validCode(store, key, user, mode)) return false;
 
-  const salt = randomBytes(16).toString("hex");
-  const credential =
-    salt + ":" + ((await scrypt(password, salt, 64)) as Buffer).toString("hex");
+  const credential = await hashPassword(password);
   return updatePrivate(path, empty, (store) => {
     if (
       !validCode(store, key, user, mode) ||

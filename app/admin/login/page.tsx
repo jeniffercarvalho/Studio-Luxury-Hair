@@ -11,7 +11,6 @@ const messages: Record<string, string> = {
   credenciais: "Usuário ou senha incorretos.",
   senha: "As senhas precisam coincidir e ter pelo menos 12 caracteres.",
   codigo: "O código está inválido, expirou ou já foi usado.",
-  criado: "Acesso criado. Entre com seu usuário e senha.",
   redefinido: "Senha redefinida. Entre com a nova senha.",
 };
 
@@ -22,16 +21,13 @@ export default async function LoginPage({
 }) {
   if (await isAdmin().catch(() => false)) redirect("/admin");
   const { status, modo } = await searchParams;
-  const mode =
-    modo === "criar" ? "create" : modo === "redefinir" ? "reset" : "login";
+  const mode = modo === "redefinir" ? "reset" : "login";
   const title = {
     login: "Login",
-    create: "Criar acesso",
     reset: "Redefinir senha",
   }[mode];
   const description = {
     login: "Entre para gerenciar a agenda e os atendimentos do Studio.",
-    create: "Use o convite recebido para cadastrar seu usuário e sua senha.",
     reset:
       "Use o código de recuperação gerado em Gerenciar acessos para definir uma nova senha.",
   }[mode];
@@ -64,7 +60,7 @@ export default async function LoginPage({
           <p className="agenda-muted">{description}</p>
           {status && Object.hasOwn(messages, status) && (
             <AgendaNotice
-              success={status === "criado" || status === "redefinido"}
+              success={status === "redefinido"}
             >
               {messages[status]}
             </AgendaNotice>
@@ -72,10 +68,7 @@ export default async function LoginPage({
           <AdminLoginForm key={mode} mode={mode} />
           <nav aria-label="Opções de acesso" className="studio-login-options">
             {mode === "login" ? (
-              <>
-                <Link href="/admin/login?modo=criar">Criar acesso</Link>
-                <Link href="/admin/login?modo=redefinir">Redefinir senha</Link>
-              </>
+              <Link href="/admin/login?modo=redefinir">Redefinir senha</Link>
             ) : (
               <Link href="/admin/login">Voltar ao login</Link>
             )}

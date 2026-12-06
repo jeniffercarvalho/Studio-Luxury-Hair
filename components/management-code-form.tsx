@@ -22,13 +22,7 @@ export function ManagementCodeForm() {
           Use letras minúsculas, números, ponto, hífen ou sublinhado.
         </small>
       </label>
-      <label>
-        Tipo de código
-        <select name="operation">
-          <option value="create">Convite para criar acesso</option>
-          <option value="reset">Redefinição de senha</option>
-        </select>
-      </label>
+      <input type="hidden" name="operation" value="reset" />
       <button className="agenda-primary" type="submit" disabled={pending}>
         {pending ? "Gerando…" : "Gerar código"}
       </button>

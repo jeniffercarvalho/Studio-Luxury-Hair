@@ -5,6 +5,7 @@ import { redirect } from "next/navigation";
 import { allowAttempt, changeSlot, servicesForBooking } from "@/lib/agenda";
 import {
   consumeAccessCode,
+  createTeamAccount,
   endAdminSession,
   isAdmin,
   issueAccessCode,
@@ -83,7 +84,7 @@ export async function generateManagementCode(
 ): Promise<{ code?: string; message?: string }> {
   const operation = field(data, "operation");
   const user = field(data, "user").toLowerCase();
-  if (operation !== "create" && operation !== "reset")
+  if (operation !== "reset")
     return { message: "Selecione o tipo de acesso." };
   try {
     const code = await issueAccessCode(user, operation);
@@ -103,15 +104,23 @@ export async function saveManagementCredentials(data: FormData) {
   const user = field(data, "user").toLowerCase();
   const password = data.get("password");
   const confirmation = data.get("confirm");
-  const page =
-    "/admin/login?modo=" + (operation === "create" ? "criar" : "redefinir");
+  const page = operation === "create" ? "/admin/acessos?" : "/admin/login?modo=redefinir&";
   if (
     typeof password !== "string" ||
     password.length < 12 ||
     password.length > 200 ||
     password !== confirmation
   ) {
-    redirect(page + "&status=senha");
+    redirect(page + "status=senha");
+  }
+  if (operation === "create") {
+    let status = "indisponivel";
+    try {
+      status = (await createTeamAccount(user, password)) ? "criado" : "usuario";
+    } catch {
+      // The management page reports persistence failures.
+    }
+    redirect(page + "status=" + status);
   }
   let status: string;
   try {
@@ -131,9 +140,8 @@ export async function saveManagementCredentials(data: FormData) {
   }
   redirect(
     status === "ok"
-      ? "/admin/login?status=" +
-          (operation === "create" ? "criado" : "redefinido")
-      : page + "&status=" + status,
+      ? "/admin/login?status=redefinido"
+      : page + "status=" + status,
   );
 }
 

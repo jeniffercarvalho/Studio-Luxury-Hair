@@ -50,9 +50,9 @@ export function AdminLoginForm({
           />
         </span>
       </label>
-      {mode !== "login" && (
+      {mode === "reset" && (
         <label>
-          {mode === "create" ? "Código de convite" : "Código de recuperação"}
+          Código de recuperação
           <input
             name="code"
             autoComplete="one-time-code"
