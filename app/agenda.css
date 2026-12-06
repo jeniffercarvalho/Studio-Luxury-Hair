@@ -759,8 +759,8 @@
 
   .agenda-public .agenda-intro::before {
     background:
-      linear-gradient(90deg, #28120780, #28120738 49%, transparent 74%),
-      url("/images/agenda-salao-panoramica.webp") right 46% / cover no-repeat;
+      linear-gradient(90deg, #28120755, transparent 65%),
+      url("/images/agenda-salao-mel.webp") right top / cover no-repeat;
     mask-image: linear-gradient(to bottom, #000 calc(100% - 24px), transparent);
   }
 
