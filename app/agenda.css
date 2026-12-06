@@ -654,6 +654,10 @@
 }
 
 @media (min-width: 1024px) {
+  .agenda-public .booking-footer {
+    padding-block: 1px;
+  }
+
   .agenda-public .booking-main {
     display: flex;
     flex: 1;
