@@ -667,20 +667,31 @@
   }
 
   .agenda-public .agenda-booking {
+    position: relative;
+    isolation: isolate;
     flex: 1;
     grid-template-columns: repeat(2, minmax(0, 1fr));
     gap: 0;
+    background: #f2e2d3;
+  }
+
+  .agenda-public .agenda-booking::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    transform: scaleX(-1);
     background:
       linear-gradient(
-        90deg,
+        270deg,
         #281207a6 0%,
-        #28120766 22%,
-        transparent 40%,
-        #f2e2d36b 51%,
-        #f2e2d3e8 68%,
+        #28120799 20%,
+        transparent 30% 43%,
+        #f2e2d36b 52%,
+        #f2e2d3e8 70%,
         #f2e2d3ed 100%
       ),
-      #f2e2d3 url("/images/agenda-salao-desktop.webp") center 42% / cover no-repeat;
+      url("/images/agenda-salao-desktop.webp") 42% 28% / cover no-repeat;
   }
 
   .agenda-public .agenda-intro {
