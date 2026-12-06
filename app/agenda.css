@@ -654,11 +654,19 @@
     flex: 1;
     grid-template-columns: repeat(2, minmax(0, 1fr));
     gap: 0;
+    background: linear-gradient(90deg, transparent 47%, #ecd8c5 50%, var(--agenda-background) 82%);
   }
 
   .agenda-public .agenda-intro {
     min-height: clamp(500px, 62svh, 740px);
     padding-inline: clamp(32px, 6vw, 120px) 24px;
+  }
+
+  .agenda-public .agenda-intro::before {
+    background:
+      linear-gradient(90deg, #28120799 0%, #28120755 36%, transparent 66%),
+      url("/images/agenda-salao-desktop.webp") 68% 42% / cover no-repeat;
+    mask-image: linear-gradient(90deg, #000 96%, transparent);
   }
 
   .agenda-public .booking-reservation {
