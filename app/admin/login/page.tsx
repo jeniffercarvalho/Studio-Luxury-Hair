@@ -1,4 +1,4 @@
-import { ArrowLeft, LockKeyhole } from "lucide-react";
+import { ArrowLeft, UserRound } from "lucide-react";
 import Link from "next/link";
 import { redirect } from "next/navigation";
 import { AdminLoginForm } from "@/components/admin-login-form";
@@ -54,9 +54,9 @@ export default async function LoginPage({
           className="agenda-card studio-login-card"
           aria-labelledby="login-title"
         >
-          <LockKeyhole
+          <UserRound
             className="studio-login-icon"
-            size={42}
+            size={28}
             strokeWidth={1.4}
             aria-hidden="true"
           />
