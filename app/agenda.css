@@ -522,6 +522,16 @@
   line-height: 1.25;
 }
 
+.agenda-public .booking-reservation :is(h2, .booking-step-title, .booking-choice strong) {
+  font-family: inherit;
+  font-weight: 500;
+}
+
+.agenda-public .booking-reservation .booking-choice strong {
+  font-size: clamp(0.875rem, 1.5vw, 1.0625rem);
+  line-height: 1.25;
+}
+
 .booking-choice input,
 .booking-time input {
   position: absolute;
