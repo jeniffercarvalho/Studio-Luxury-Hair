@@ -1,4 +1,4 @@
-import { ArrowLeft, UserRound } from "lucide-react";
+import { UserRound } from "lucide-react";
 import Link from "next/link";
 import { redirect } from "next/navigation";
 import { AdminLoginForm } from "@/components/admin-login-form";
@@ -74,9 +74,6 @@ export default async function LoginPage({
             )}
           </nav>
         </section>
-        <Link href="/agendamento" className="studio-login-back">
-          <ArrowLeft size={16} aria-hidden="true" /> Voltar ao agendamento
-        </Link>
       </div>
     </main>
   );
