@@ -22,7 +22,7 @@ async function clientIp() {
   return request.get("x-vercel-forwarded-for")?.split(",")[0].trim() || "local";
 }
 
-export async function bookSlot(data: FormData) {
+function bookingFields(data: FormData) {
   const at = field(data, "slot");
   const name = field(data, "name");
   const phone = field(data, "phone").replace(/\D/g, "");
@@ -33,8 +33,15 @@ export async function bookSlot(data: FormData) {
     !/^(55)?\d{10,11}$/.test(phone) ||
     !servicesForBooking.includes(service)
   ) {
-    redirect("/agendamento?status=dados");
+    return null;
   }
+  return { at, name, phone, service };
+}
+
+export async function bookSlot(data: FormData) {
+  const booking = bookingFields(data);
+  if (!booking) redirect("/agendamento?status=dados");
+  const { at, name, phone, service } = booking;
 
   let status: string;
   try {
@@ -48,6 +55,20 @@ export async function bookSlot(data: FormData) {
     status = "indisponivel";
   }
   redirect("/agendamento?status=" + status);
+}
+
+export async function bookFromPanel(data: FormData) {
+  if (!(await isAdmin())) redirect("/admin/login");
+  const booking = bookingFields(data);
+  if (!booking) redirect("/admin?status=invalid-booking#novo");
+  const { at, name, phone, service } = booking;
+  let status = "indisponivel";
+  try {
+    status = (await changeSlot("book", at, { name, phone, service })) ? "booked" : "erro";
+  } catch {
+    // Report a storage failure without exposing private details.
+  }
+  redirect(`/admin?status=${status}&dia=${encodeURIComponent(at.slice(0, 10))}#reservas`);
 }
 
 export async function signIn(data: FormData) {
@@ -164,5 +185,7 @@ export async function manageSlot(data: FormData) {
   } catch {
     status = "indisponivel";
   }
-  redirect("/admin?status=" + status + (action === "confirm" || action === "cancel" ? "#reservas" : "#horarios"));
+  const reservationAction = action === "confirm" || action === "cancel";
+  const day = /^\d{4}-\d{2}-\d{2}T/.test(at) ? at.slice(0, 10) : "";
+  redirect("/admin?status=" + status + (reservationAction ? `&dia=${day}#reservas` : "#horarios"));
 }

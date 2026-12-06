@@ -75,10 +75,10 @@ export function todayInStudio() {
   }).format();
 }
 
-export async function upcomingSlots() {
+export async function upcomingSlots(includeHistory = false) {
   const { data } = await readPrivate<Slot[]>(calendarPath, []);
   return data
-    .filter((slot) => parseSlot(slot.at) > Date.now())
+    .filter((slot) => includeHistory ? Number.isFinite(parseSlot(slot.at)) : parseSlot(slot.at) > Date.now())
     .sort((a, b) => a.at.localeCompare(b.at));
 }
 
