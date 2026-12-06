@@ -708,8 +708,11 @@
 }
 
 @media (max-width: 760px) {
-  html:has(.agenda-public) {
+  html:has(.agenda-public),
+  body:has(.agenda-public) {
+    overflow: hidden;
     overscroll-behavior: none;
+    background: #fbefe7;
   }
 
   .booking-mobile-copy {
@@ -722,6 +725,8 @@
   }
 
   .agenda-public {
+    position: fixed;
+    inset: 0 0 auto;
     height: 100svh;
     min-height: 0;
     overflow: clip;
@@ -1073,6 +1078,12 @@
 
   .booking-benefits {
     display: none;
+  }
+}
+
+@media (max-width: 760px) and (min-height: 520px) {
+  .booking-reservation:has(.booking-service-grid) {
+    overflow-y: clip;
   }
 }
 
