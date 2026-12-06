@@ -152,7 +152,7 @@ export async function manageSlot(data: FormData) {
   let status: string;
   try {
     if (action === "add-batch") {
-      status = await addDailySlots(field(data, "day"), field(data, "times"));
+      status = await addDailySlots(field(data, "day"), data.getAll("times").join(" "));
     } else {
       status = (await changeSlot(
         action,

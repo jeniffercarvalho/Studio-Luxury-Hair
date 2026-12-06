@@ -28,8 +28,7 @@ export default async function LoginPage({
   }[mode];
   const description = {
     login: "Entre para gerenciar a agenda e os atendimentos do Studio.",
-    reset:
-      "Use o código de recuperação gerado em Gerenciar acessos para definir uma nova senha.",
+    reset: "Informe seu código de recuperação e escolha uma nova senha.",
   }[mode];
   return (
     <main className="studio-login">

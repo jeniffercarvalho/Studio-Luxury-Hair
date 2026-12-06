@@ -29,9 +29,14 @@
 .salon-actions button, .salon-whatsapp { display: inline-flex; align-items: center; gap: 7px; }
 .salon-whatsapp { min-height: 44px; border: 1px solid #507859; border-radius: 8px; padding: 9px 12px; color: #255139; font-weight: 650; }
 .salon-batch { grid-template-columns: minmax(0,220px) minmax(0,1fr); margin-top: 8px; }
-.salon-batch textarea { width: 100%; min-width: 0; min-height: 45px; padding: 9px 11px; border-radius: 8px; border: 1px solid #ad8c72; background: #fffdf9; font: 400 16px system-ui, sans-serif; color: inherit; }
-.salon-batch p, .salon-batch button { grid-column: 1 / -1; }
-.salon-batch button { justify-self: start; }
+.salon-batch > p, .salon-batch > button { grid-column: 1 / -1; }
+.salon-batch > button { justify-self: start; }
+.salon-time-fields { display: grid; gap: 8px; min-width: 0; border: 0; padding: 0; margin: 0; }
+.salon-time-fields legend { padding: 0; margin-bottom: 6px; font-size: .875rem; font-weight: 600; }
+.salon-time-row { display: flex; align-items: center; gap: 8px; }
+.salon-time-row input { width: min(100%, 160px); }
+.salon-time-icon { display: grid; place-items: center; width: 44px; padding: 0; flex: none; }
+.salon-add-time { display: inline-flex; gap: 7px; align-items: center; justify-self: start; }
 .salon-available { margin-top: 16px; }
 .salon-available > li { grid-template-columns: 1fr auto; }
 @media (max-width: 850px) {

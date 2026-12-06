@@ -1,7 +1,8 @@
 import { redirect } from "next/navigation";
 import Link from "next/link";
-import { CalendarDays, CalendarPlus, Check, Clock3, LogOut, MessageCircle, Settings } from "lucide-react";
+import { CalendarDays, CalendarPlus, Check, Clock3, LogOut, MessageCircle } from "lucide-react";
 import { AgendaNotice } from "@/components/agenda-shell";
+import { DailyTimeFields } from "@/components/daily-time-fields";
 import { slotLabel, todayInStudio, upcomingSlots, type Slot } from "@/lib/agenda";
 import { adminUser } from "@/lib/agenda-session";
 import { manageSlot, signOut } from "../agenda-actions";
@@ -45,7 +46,6 @@ export default async function AdminPage({ searchParams }: {
         <nav aria-label="Painel administrativo">
           <a href="#reservas"><CalendarDays size={19} /> Agendamentos</a>
           <a href="#horarios"><Clock3 size={19} /> Horários</a>
-          <Link href="/admin/acessos"><Settings size={19} /> Acesso</Link>
         </nav>
         <div className="salon-sidebar-end">
           <Link href="/agendamento">Ver site de agendamento</Link>
@@ -54,7 +54,7 @@ export default async function AdminPage({ searchParams }: {
       </aside>
       <main className="salon-content">
         <header className="salon-heading">
-          <p>Studio Luxury Hair</p>
+          <p>Olá, Studio Luxury Hair.</p>
           <h1>Agenda do Studio</h1>
           <span>Gerencie horários, reservas e confirmações.</span>
         </header>
@@ -93,8 +93,8 @@ export default async function AdminPage({ searchParams }: {
           <h2 id="horarios-title"><CalendarPlus size={20} /> Horários disponíveis</h2>
           <form className="agenda-form salon-batch" action={manageSlot}>
             <label>Dia <input type="date" name="day" min={todayInStudio()} required /></label>
-            <label>Horários do dia <textarea name="times" maxLength={720} rows={2} placeholder="09:00, 10:30, 14:00" aria-describedby="times-help" required /></label>
-            <p id="times-help">Use HH:MM e separe por vírgula ou quebra de linha. Horário de Brasília.</p>
+            <DailyTimeFields />
+            <p id="times-help">Use o botão + para incluir mais horários. Horário de Brasília.</p>
             <button className="agenda-primary" name="operation" value="add-batch">Publicar horários</button>
           </form>
           {available.length > 0 && <ul className="salon-list salon-available">
