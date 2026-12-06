@@ -14,7 +14,7 @@ export const servicesForBooking = [
 
 const calendarPath = "agenda/slots.json";
 
-async function read<T>(path: string, initial: T) {
+export async function readPrivate<T>(path: string, initial: T) {
   const blob = await get(path, { access: "private", useCache: false });
   if (!blob) return { data: initial, etag: undefined };
   if (blob.statusCode !== 200) throw new Error("Armazenamento indisponível");
@@ -24,13 +24,13 @@ async function read<T>(path: string, initial: T) {
   };
 }
 
-async function update<T>(
+export async function updatePrivate<T>(
   path: string,
   initial: T,
   next: (data: T) => T | null,
 ) {
   for (let attempt = 0; attempt < 5; attempt++) {
-    const { data, etag } = await read(path, initial);
+    const { data, etag } = await readPrivate(path, initial);
     const revision = next(data);
     if (!revision) return false;
     try {
@@ -44,7 +44,7 @@ async function update<T>(
     } catch (error) {
       if (error instanceof BlobPreconditionFailedError) continue;
       // Only retry an initial creation if another request created the file.
-      if (!etag && (await read(path, initial)).etag) continue;
+      if (!etag && (await readPrivate(path, initial)).etag) continue;
       throw error;
     }
   }
@@ -76,7 +76,7 @@ export function todayInStudio() {
 }
 
 export async function upcomingSlots() {
-  const { data } = await read<Slot[]>(calendarPath, []);
+  const { data } = await readPrivate<Slot[]>(calendarPath, []);
   return data
     .filter((slot) => parseSlot(slot.at) > Date.now())
     .sort((a, b) => a.at.localeCompare(b.at));
@@ -92,7 +92,7 @@ export async function changeSlot(
   if (!Number.isFinite(score) || score > Date.now() + 120 * 86400000)
     return false;
   const booking = reservation && { ...reservation, id: randomUUID() };
-  return update<Slot[]>(calendarPath, [], (slots) => {
+  return updatePrivate<Slot[]>(calendarPath, [], (slots) => {
     if (score <= Date.now()) return null;
 
     const current = slots.find((slot) => slot.at === at);
@@ -121,7 +121,7 @@ export async function allowAttempt(
   const digest = createHash("sha256").update(identifier).digest("hex");
   // Separate shards keep unrelated requests from writing the same limiter document.
   const path = `agenda/limits/${name}-${digest.slice(0, 2)}.json`;
-  return update<Record<string, Attempt>>(path, {}, (attempts) => {
+  return updatePrivate<Record<string, Attempt>>(path, {}, (attempts) => {
     const now = Date.now();
     const active = Object.fromEntries(
       Object.entries(attempts).filter(([, value]) => value.expires > now),

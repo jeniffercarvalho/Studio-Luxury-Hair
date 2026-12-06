@@ -1,8 +1,9 @@
 import { redirect } from "next/navigation";
+import Link from "next/link";
 import { CalendarPlus, LogOut } from "lucide-react";
 import { AgendaNotice } from "@/components/agenda-shell";
 import { slotLabel, todayInStudio, upcomingSlots } from "@/lib/agenda";
-import { isAdmin } from "@/lib/agenda-session";
+import { adminUser, ownerUser } from "@/lib/agenda-session";
 import { manageSlot, signOut } from "../agenda-actions";
 
 const notices: Record<string, string> = {
@@ -18,7 +19,8 @@ export default async function AdminPage({
 }: {
   searchParams: Promise<{ status?: string }>;
 }) {
-  if (!(await isAdmin().catch(() => false))) redirect("/admin/login");
+  const user = await adminUser().catch(() => null);
+  if (!user) redirect("/admin/login");
   const { status } = await searchParams;
   const slots = await upcomingSlots().catch(() => null);
   const notice =
@@ -31,11 +33,18 @@ export default async function AdminPage({
           <p className="agenda-kicker">ADMINISTRAÇÃO</p>
           <h1>Agenda do Studio</h1>
         </div>
-        <form action={signOut}>
-          <button className="agenda-outline" type="submit">
-            <LogOut size={16} aria-hidden="true" /> Sair
-          </button>
-        </form>
+        <div className="management-actions">
+          {user === ownerUser && (
+            <Link className="agenda-outline" href="/admin/acessos">
+              Gerenciar acessos
+            </Link>
+          )}
+          <form action={signOut}>
+            <button className="agenda-outline" type="submit">
+              <LogOut size={16} aria-hidden="true" /> Sair
+            </button>
+          </form>
+        </div>
       </div>
       {notice && (
         <AgendaNotice

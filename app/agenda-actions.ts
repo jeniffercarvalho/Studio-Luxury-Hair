@@ -4,8 +4,10 @@ import { headers } from "next/headers";
 import { redirect } from "next/navigation";
 import { allowAttempt, changeSlot, servicesForBooking } from "@/lib/agenda";
 import {
+  consumeAccessCode,
   endAdminSession,
   isAdmin,
+  issueAccessCode,
   startAdminSession,
   verifyCredentials,
 } from "@/lib/agenda-session";
@@ -51,22 +53,88 @@ export async function bookSlot(data: FormData) {
 export async function signIn(data: FormData) {
   let status = "credenciais";
   let loggedIn = false;
+  const user = field(data, "user").toLowerCase();
   try {
-    if (!(await allowAttempt("login", await clientIp(), 8, 900)))
+    if (!(await allowAttempt("login", await clientIp(), 8, 900))) {
       status = "limite";
-    else if (
-      await verifyCredentials(
-        field(data, "user").toLowerCase(),
+    } else {
+      const credential = await verifyCredentials(
+        user,
         String(data.get("password") ?? ""),
-      )
-    ) {
-      await startAdminSession(data.get("remember") === "on");
-      loggedIn = true;
+      );
+      if (credential) {
+        await startAdminSession(
+          user,
+          credential,
+          data.get("remember") === "on",
+        );
+        loggedIn = true;
+      }
     }
   } catch {
     status = "indisponivel";
   }
   redirect(loggedIn ? "/admin" : "/admin/login?status=" + status);
+}
+
+export async function generateManagementCode(
+  _previous: { code?: string; message?: string },
+  data: FormData,
+): Promise<{ code?: string; message?: string }> {
+  const operation = field(data, "operation");
+  const user = field(data, "user").toLowerCase();
+  if (operation !== "create" && operation !== "reset")
+    return { message: "Selecione o tipo de acesso." };
+  try {
+    const code = await issueAccessCode(user, operation);
+    return code
+      ? { code }
+      : { message: "Confira o nome de usuário e o tipo de código escolhido." };
+  } catch {
+    return {
+      message: "Não foi possível gerar o código agora. Tente novamente.",
+    };
+  }
+}
+
+export async function saveManagementCredentials(data: FormData) {
+  const operation = field(data, "operation");
+  if (operation !== "create" && operation !== "reset") redirect("/admin/login");
+  const user = field(data, "user").toLowerCase();
+  const password = data.get("password");
+  const confirmation = data.get("confirm");
+  const page =
+    "/admin/login?modo=" + (operation === "create" ? "criar" : "redefinir");
+  if (
+    typeof password !== "string" ||
+    password.length < 12 ||
+    password.length > 200 ||
+    password !== confirmation
+  ) {
+    redirect(page + "&status=senha");
+  }
+  let status: string;
+  try {
+    const allowed = await allowAttempt("access-code", await clientIp(), 8, 900);
+    status = !allowed
+      ? "limite"
+      : (await consumeAccessCode(
+            user,
+            operation,
+            field(data, "code"),
+            password,
+          ))
+        ? "ok"
+        : "codigo";
+  } catch {
+    status = "indisponivel";
+  }
+  redirect(
+    status === "ok"
+      ? "/admin/login?status=" +
+          (operation === "create" ? "criado" : "redefinido")
+      : page + "&status=" + status,
+  );
 }
 
 export async function signOut() {

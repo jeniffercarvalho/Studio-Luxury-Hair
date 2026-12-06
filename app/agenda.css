@@ -521,7 +521,9 @@
   line-height: 1.25;
 }
 
-.agenda-public .booking-reservation :is(h2, .booking-step-title, .booking-choice strong) {
+.agenda-public
+  .booking-reservation
+  :is(h2, .booking-step-title, .booking-choice strong) {
   font-family: inherit;
   font-weight: 500;
 }
@@ -1060,7 +1062,6 @@
     padding-inline: 9px;
     font-size: 0.875rem;
   }
-
 }
 
 @media (max-width: 760px) and (min-height: 520px) {
@@ -1102,7 +1103,6 @@
     overflow: hidden;
     clip-path: inset(50%);
   }
-
 }
 
 @media (max-width: 420px) {
@@ -1128,10 +1128,10 @@
   place-items: center;
   padding: clamp(20px, 5svh, 56px) max(14px, env(safe-area-inset-right))
     clamp(20px, 5svh, 56px) max(14px, env(safe-area-inset-left));
-  background-color: #30180d;
+  background-color: #ead8c4;
   background-image:
-    linear-gradient(180deg, #241108b8 0%, #30180d78 50%, #241108e8 100%),
-    url("/images/hero-luxury-enviado.webp");
+    linear-gradient(180deg, #fff4e5a8, #fff4e530 42%, #fff4e5a8),
+    url("/images/login-salao-claro.webp");
   background-position: center;
   background-size: cover;
 }
@@ -1147,7 +1147,7 @@
   display: grid;
   justify-items: center;
   gap: 3px;
-  color: #ffe0a6;
+  color: var(--brown);
   text-align: center;
   text-transform: uppercase;
 }
@@ -1261,7 +1261,7 @@
   justify-content: center;
   gap: 10px;
   min-height: 46px;
-  background: var(--section-brown);
+  background: var(--brown);
   border-radius: 12px;
 }
 
@@ -1274,17 +1274,56 @@
   align-items: center;
   gap: 7px;
   min-height: 44px;
-  color: #fff0df;
+  padding-inline: 12px;
+  border-radius: 999px;
+  background: #fff8f0e0;
+  color: var(--brown);
   font-weight: 600;
   font-size: 0.875rem;
 }
 
 @media (max-width: 760px) {
   .studio-login {
-    background-image:
-      linear-gradient(180deg, #241108a0 0%, #30180d90 50%, #241108d9 100%),
-      url("/images/hero-luxury-enviado-portrait.webp");
+    background-position:
+      center,
+      70% center;
   }
+}
+
+.studio-login-options,
+.management-actions {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 6px 14px;
+}
+
+.studio-login-options {
+  justify-content: center;
+  margin-top: 11px;
+}
+
+.studio-login-options a,
+.management-back {
+  display: inline-flex;
+  align-items: center;
+  min-height: 42px;
+  color: var(--brown);
+  font-size: 0.875rem;
+  font-weight: 600;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.management-actions {
+  justify-content: flex-end;
+}
+
+.management-code {
+  display: inline-block;
+  margin-top: 6px;
+  font-family: ui-monospace, monospace;
+  overflow-wrap: anywhere;
 }
 
 @media (max-width: 350px) {
