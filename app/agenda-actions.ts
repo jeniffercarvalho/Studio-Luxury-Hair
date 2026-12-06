@@ -187,8 +187,8 @@ export async function manageSlot(data: FormData) {
     status = "indisponivel";
   }
   const reservationAction = action === "confirm" || action === "cancel";
-  const panel = field(data, "panel") === "agendamentos" ? "agendamentos" : "agenda";
   const day = /^\d{4}-\d{2}-\d{2}T/.test(at) ? at.slice(0, 10) : "";
   if (!reservationAction) redirect(`/admin?aba=horarios&status=${status}`);
-  redirect(`/admin?aba=${panel}&status=${status}&dia=${day}#reservas`);
+  const period = field(data, "period") === "all" ? "todos" : day;
+  redirect(`/admin?status=${status}&dia=${period}#reservas`);
 }

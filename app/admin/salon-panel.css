@@ -92,20 +92,23 @@
 .salon-row-menu summary { list-style: none; width: 40px; min-height: 40px; display: grid; place-items: center; cursor: pointer; }
 .salon-row-menu summary::-webkit-details-marker { display: none; }
 .salon-row-menu > div { position: absolute; right: 0; z-index: 2; display: grid; width: max-content; max-width: calc(100vw - 60px); gap: 7px; background: #fffaf6; border: 1px solid #e8d9cb; box-shadow: 0 5px 15px #54301b20; border-radius: 8px; padding: 10px; }
-.salon-quick > div, .salon-directory { display: grid; grid-template-columns: repeat(4,minmax(0,1fr)); gap: 10px; }
+.salon-quick > div { display: grid; grid-template-columns: repeat(4,minmax(0,1fr)); gap: 10px; }
 .salon-quick a { position: relative; display: grid; align-content: start; gap: 7px; border: 1px solid #e8d9cb; border-radius: 9px; padding: 12px 32px 12px 12px; }
 .salon-quick a:hover { background: #f6e9da; }
 .salon-quick a svg { color: #79502c; width: 19px; }
 .salon-quick a svg:last-child { position: absolute; bottom: 12px; right: 9px; }
 .salon-quick a span { font-size: .8rem; color: #64534a; }
-.salon-directory { grid-template-columns: minmax(0,1fr); }
+.salon-service-hours { display: grid; grid-template-columns: minmax(0, 1.65fr) minmax(230px, 1fr); gap: 14px; align-items: start; }
+.salon-reservation-filter { display: inline-flex; align-items: center; min-height: 34px; margin-bottom: 5px; color: var(--brown); font-size: .83rem; text-decoration: underline; }
 .salon-directory ul { margin: 0; padding-left: 20px; overflow-wrap: anywhere; }
+.salon-directory li { margin-block: 8px; }
 @media (max-width: 1000px) {
   .salon-overview { grid-template-columns: 1fr; }
   .salon-calendar { max-width: 470px; width: 100%; }
 }
 @media (max-width: 850px) {
   .salon-panel { grid-template-columns: 1fr; }
+  .salon-service-hours { grid-template-columns: 1fr; gap: 0; }
   .salon-sidebar { padding: 12px; gap: 8px; }
   .salon-brand { display: flex; width: auto; align-items: center; gap: 6px; }
   .salon-brand-mark { width: 49px; margin: 0; }
@@ -115,7 +118,6 @@
 }
 @media (max-width: 600px) {
   .salon-metrics, .salon-quick > div { grid-template-columns: repeat(2,minmax(0,1fr)); }
-  .salon-directory { grid-template-columns: 1fr; }
   .salon-account > span { display: none; }
   .salon-list li > .salon-status { grid-column: 2; width: fit-content; }
   #reservas .salon-list > li { grid-template-columns: auto minmax(0,1fr) auto; }
