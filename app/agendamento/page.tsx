@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { CalendarDays, Clock3, Gem, Heart, ShieldCheck } from "lucide-react";
+import { CalendarDays, Clock3 } from "lucide-react";
 import Link from "next/link";
 import { AgendaNotice, AgendaShell } from "@/components/agenda-shell";
 import { BookingWizard } from "@/components/booking-wizard";
@@ -22,13 +22,6 @@ const notices: Record<string, string> = {
   indisponivel:
     "Não foi possível concluir a reserva. Tente novamente em instantes.",
 };
-const benefits = [
-  { icon: CalendarDays, label: "Agendamento prático" },
-  { icon: ShieldCheck, label: "Serviços com qualidade e segurança" },
-  { icon: Gem, label: "Resultado natural e sofisticado" },
-  { icon: Heart, label: "Atendimento personalizado" },
-];
-
 export default async function BookingPage({
   searchParams,
 }: {
@@ -89,17 +82,6 @@ export default async function BookingPage({
                 <BookingWizard services={servicesForBooking} slots={slots} />
               )}
             </section>
-            <ul
-              className="booking-benefits"
-              aria-label="Diferenciais do Studio"
-            >
-              {benefits.map(({ icon: Icon, label }) => (
-                <li key={label}>
-                  <Icon size={24} aria-hidden="true" />
-                  <span>{label}</span>
-                </li>
-              ))}
-            </ul>
           </div>
         </div>
       </main>

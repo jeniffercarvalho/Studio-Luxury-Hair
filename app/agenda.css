@@ -420,8 +420,7 @@
 }
 
 .booking-timezone svg,
-.booking-choice > svg,
-.booking-benefits svg {
+.booking-choice > svg {
   flex-shrink: 0;
   color: #a76d2f;
 }
@@ -603,30 +602,6 @@
 }
 .booking-summary {
   margin: 0;
-}
-
-.booking-benefits {
-  display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 10px;
-  border-top: 1px solid #dec5ac;
-  margin: 10px 0 0;
-  padding: 10px 0;
-  list-style: none;
-}
-
-.booking-benefits li {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  gap: 9px;
-  padding-inline: 8px;
-  text-wrap: balance;
-  font-size: 0.875rem;
-}
-
-.booking-benefits li:nth-child(even) {
-  border-left: 1px solid #dec5ac;
 }
 
 .agenda-public .booking-footer {
@@ -1086,9 +1061,6 @@
     font-size: 0.875rem;
   }
 
-  .booking-benefits {
-    display: none;
-  }
 }
 
 @media (max-width: 760px) and (min-height: 520px) {
