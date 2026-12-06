@@ -5,11 +5,10 @@ import { useFormStatus } from "react-dom";
 import { ArrowRight, Eye, EyeOff, LockKeyhole, UserRound } from "lucide-react";
 import { saveManagementCredentials, signIn } from "@/app/agenda-actions";
 
-function LoginButton({ mode }: { mode: "login" | "create" | "reset" }) {
+function LoginButton({ mode }: { mode: "login" | "reset" }) {
   const { pending } = useFormStatus();
   const label = {
     login: "Entrar",
-    create: "Criar acesso",
     reset: "Salvar nova senha",
   }[mode];
   return (
@@ -23,7 +22,7 @@ function LoginButton({ mode }: { mode: "login" | "create" | "reset" }) {
 export function AdminLoginForm({
   mode,
 }: {
-  mode: "login" | "create" | "reset";
+  mode: "login" | "reset";
 }) {
   const [showPassword, setShowPassword] = useState(false);
   const VisibilityIcon = showPassword ? EyeOff : Eye;

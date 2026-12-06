@@ -15,7 +15,7 @@ const duration = 8 * 60 * 60;
 const path = "agenda/accounts.json";
 const empty = { accounts: {}, codes: {} } as AccountStore;
 
-export type AccessMode = "create" | "reset";
+type AccessMode = "reset";
 type AccountStore = {
   accounts: Record<string, string>;
   codes: Record<string, { user: string; mode: AccessMode; expires: number }>;
@@ -39,7 +39,7 @@ function hashFor(store: AccountStore, user: string) {
 }
 
 async function userHash(user: string) {
-  if (!validUsername(user) || !initialHash()) return "";
+  if (user !== ownerUser || !validUsername(user) || !initialHash()) return "";
   return hashFor((await readPrivate(path, empty)).data, user);
 }
 
@@ -126,7 +126,7 @@ function validCode(
 }
 
 export async function issueAccessCode(user: string, mode: AccessMode) {
-  if (!validUsername(user) || (await adminUser()) !== ownerUser) return null;
+  if (user !== ownerUser || !validUsername(user) || (await adminUser()) !== ownerUser) return null;
   const code = randomBytes(18).toString("base64url");
   const updated = await updatePrivate(path, empty, (store) => {
     if (Boolean(hashFor(store, user)) !== (mode === "reset")) return null;
@@ -148,19 +148,6 @@ async function hashPassword(password: string) {
   return salt + ":" + ((await scrypt(password, salt, 64)) as Buffer).toString("hex");
 }
 
-export async function createTeamAccount(user: string, password: string) {
-  if (
-    !validUsername(user) || password.length < 12 || password.length > 200 ||
-    (await adminUser()) !== ownerUser
-  ) return false;
-
-  const credential = await hashPassword(password);
-  return updatePrivate(path, empty, (store) => {
-    if (hashFor(store, user)) return null;
-    return { ...store, accounts: { ...store.accounts, [user]: credential } };
-  });
-}
-
 export async function consumeAccessCode(
   user: string,
   mode: AccessMode,
@@ -168,7 +155,7 @@ export async function consumeAccessCode(
   password: string,
 ) {
   if (
-    !validUsername(user) ||
+    user !== ownerUser || !validUsername(user) ||
     !/^[a-zA-Z0-9_-]{24}$/.test(code) ||
     password.length < 12 ||
     password.length > 200 ||

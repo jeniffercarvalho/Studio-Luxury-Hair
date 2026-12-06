@@ -5,7 +5,6 @@ import { redirect } from "next/navigation";
 import { allowAttempt, changeSlot, servicesForBooking } from "@/lib/agenda";
 import {
   consumeAccessCode,
-  createTeamAccount,
   endAdminSession,
   isAdmin,
   issueAccessCode,
@@ -100,11 +99,11 @@ export async function generateManagementCode(
 
 export async function saveManagementCredentials(data: FormData) {
   const operation = field(data, "operation");
-  if (operation !== "create" && operation !== "reset") redirect("/admin/login");
+  if (operation !== "reset") redirect("/admin/login");
   const user = field(data, "user").toLowerCase();
   const password = data.get("password");
   const confirmation = data.get("confirm");
-  const page = operation === "create" ? "/admin/acessos?" : "/admin/login?modo=redefinir&";
+  const page = "/admin/login?modo=redefinir&";
   if (
     typeof password !== "string" ||
     password.length < 12 ||
@@ -112,15 +111,6 @@ export async function saveManagementCredentials(data: FormData) {
     password !== confirmation
   ) {
     redirect(page + "status=senha");
-  }
-  if (operation === "create") {
-    let status = "indisponivel";
-    try {
-      status = (await createTeamAccount(user, password)) ? "criado" : "usuario";
-    } catch {
-      // The management page reports persistence failures.
-    }
-    redirect(page + "status=" + status);
   }
   let status: string;
   try {
