@@ -1298,10 +1298,64 @@
 }
 
 @media (max-width: 760px) {
+  html:has(.studio-login),
+  body:has(.studio-login) {
+    overflow: hidden;
+    overscroll-behavior: none;
+    background: #c49c7d;
+  }
+
   .studio-login {
+    position: fixed;
+    inset: 0 0 auto;
+    height: 100svh;
+    min-height: 0;
+    box-sizing: border-box;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    overflow-y: auto;
+    overscroll-behavior-y: none;
+    padding-block: max(10px, env(safe-area-inset-top))
+      max(10px, env(safe-area-inset-bottom));
     background-position:
       center,
       70% center;
+  }
+
+  .studio-login-content {
+    flex: none;
+    margin-block: auto;
+    gap: 8px;
+  }
+
+  .studio-login-monogram {
+    width: clamp(48px, 9svh, 68px);
+  }
+
+  .studio-login-brand::after {
+    margin-top: 4px;
+  }
+
+  .studio-login-card {
+    padding: 14px;
+  }
+
+  .studio-login-icon {
+    margin-bottom: 4px;
+  }
+
+  .studio-login-form {
+    gap: 8px;
+    margin-top: 12px;
+  }
+
+  .studio-login-password {
+    margin-top: 0;
+  }
+
+  .studio-login .studio-login-options {
+    margin-top: 4px;
   }
 }
 
