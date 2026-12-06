@@ -5,6 +5,7 @@ import { useFormStatus } from "react-dom";
 import {
   ArrowLeft,
   ArrowRight,
+  CalendarDays,
   Layers,
   LockKeyhole,
   Package,
@@ -166,6 +167,16 @@ export function BookingWizard({
               : "A agenda está indisponível no momento. Tente novamente em instantes."}
           </p>
         ))}
+      {step === 0 && (
+        <p className="booking-desktop-copy booking-desktop-notice">
+          <CalendarDays size={21} aria-hidden="true" />
+          <span>
+            <strong>Importante:</strong> escolha uma data e um horário
+            disponíveis. A equipe poderá entrar em contato pelo WhatsApp sobre
+            sua reserva.
+          </span>
+        </p>
+      )}
       {step < 2 && (
         <div className="booking-actions">
           {step > 0 && (

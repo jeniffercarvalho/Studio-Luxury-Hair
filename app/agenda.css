@@ -320,6 +320,24 @@
   display: none;
 }
 
+.booking-desktop-copy.booking-desktop-notice {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-top: 12px;
+  padding: 10px 12px;
+  border-radius: 8px;
+  background: #f3e4d3;
+  color: var(--ink);
+  font-size: 0.8125rem;
+  line-height: 1.45;
+}
+
+.booking-desktop-notice svg {
+  flex: none;
+  color: var(--brown);
+}
+
 .booking-mobile-menu {
   display: none;
 }
@@ -698,7 +716,8 @@
     display: inline;
   }
 
-  .booking-desktop-copy {
+  .booking-desktop-copy,
+  .booking-desktop-copy.booking-desktop-notice {
     display: none;
   }
 
