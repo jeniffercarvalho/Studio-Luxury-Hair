@@ -753,7 +753,8 @@
 
   .agenda-public .agenda-intro {
     min-height: clamp(146px, 46vw, 270px);
-    padding: 11px 18px;
+    justify-content: flex-start;
+    padding: clamp(15px, 5vw, 36px) clamp(23px, 10.8vw, 75px) 14px;
     overflow: hidden;
   }
 
@@ -761,7 +762,7 @@
     background:
       linear-gradient(90deg, #28120755, transparent 65%),
       url("/images/agenda-salao-mel.webp") right top / cover no-repeat;
-    mask-image: linear-gradient(to bottom, #000 calc(100% - 24px), transparent);
+    mask-image: linear-gradient(to bottom, #000 72%, transparent);
   }
 
   .agenda-public .agenda-intro::after {
@@ -769,20 +770,20 @@
     position: absolute;
     z-index: -1;
     inset-inline-start: -9%;
-    bottom: 8px;
-    width: 70%;
-    height: 56px;
-    border-bottom: 2px solid #d8a362;
+    bottom: 11%;
+    width: 78%;
+    height: 37%;
+    border-bottom: 3px solid #efbd79;
     border-radius: 50%;
-    transform: rotate(-6deg);
-    mask-image: linear-gradient(90deg, #000 72%, transparent);
+    transform: rotate(-7deg);
+    mask-image: linear-gradient(90deg, #000 70%, transparent);
     pointer-events: none;
   }
 
   .agenda-public .agenda-intro h1 {
-    font-size: clamp(1.5rem, 6.6vw, 2.25rem);
-    max-width: 65%;
-    text-wrap: balance;
+    font-size: clamp(1.3rem, 6.5vw, 2.25rem);
+    max-width: none;
+    line-height: 1.02;
   }
 
   .agenda-public .agenda-intro .agenda-kicker {
@@ -800,6 +801,7 @@
   }
 
   .booking-gold-rule {
+    width: clamp(38px, 17vw, 66px);
     margin-block: 6px;
   }
 
@@ -1200,7 +1202,7 @@
   }
 
   .agenda-public .agenda-intro {
-    padding-block: 8px;
+    padding-block: clamp(12px, 4vw, 24px) 10px;
   }
 
   .agenda-public .agenda-intro h1 {

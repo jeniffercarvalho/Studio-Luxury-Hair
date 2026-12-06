@@ -57,7 +57,9 @@ export default async function BookingPage({
                 Agende seu <em>atendimento</em>
               </span>
               <span className="booking-mobile-copy">
-                Seu próximo momento de beleza
+                Seu próximo
+                <br />
+                momento de beleza
               </span>
             </h1>
             <span className="booking-gold-rule" aria-hidden="true" />
