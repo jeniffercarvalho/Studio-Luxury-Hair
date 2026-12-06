@@ -48,7 +48,11 @@ export function BookingWizard({
   const days = [...new Set(slots?.map(({ at }) => at.slice(0, 10)))];
 
   useEffect(() => {
-    if (changed.current) heading.current?.focus();
+    if (changed.current) {
+      heading.current?.focus({
+        preventScroll: window.matchMedia("(max-width: 760px)").matches,
+      });
+    }
   }, [step]);
 
   function go(next: number) {

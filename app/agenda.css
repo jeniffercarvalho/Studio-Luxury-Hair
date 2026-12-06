@@ -703,9 +703,9 @@
   }
 
   .agenda-public {
-    height: 100dvh;
+    height: 100svh;
     min-height: 0;
-    overflow: hidden;
+    overflow: clip;
   }
 
   .agenda-public > .agenda-nav,
@@ -772,11 +772,8 @@
   }
 
   .booking-footer-social img {
-    width: 22px;
-    height: 22px;
-    padding: 3px;
-    outline: 1px solid #c89d6a;
-    border-radius: 5px;
+    width: 17px;
+    height: 17px;
   }
 
   .agenda-public .agenda-booking {
@@ -843,6 +840,7 @@
     min-height: 0;
     overflow-y: auto;
     overscroll-behavior: contain;
+    overflow-anchor: none;
     scrollbar-width: thin;
     container-type: size;
   }
