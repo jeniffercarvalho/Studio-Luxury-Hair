@@ -6,13 +6,8 @@ import { useEffect, useState, type CSSProperties } from 'react'
 // Fotos e duração: altere esta lista para atualizar o banner.
 const SLIDE_DURATION_MS = 6500
 const slides = [
-  { image: 'hero-luxury-enviado.webp', label: 'Mega hair loiro' },
-  {
-    image: 'hero-luxury-chocolate.webp',
-    label: 'Mega hair castanho chocolate',
-  },
-  { image: 'hero-luxury-mel.webp', label: 'Mega hair castanho com mechas mel' },
-  { image: 'hero-luxury-cacheado.webp', label: 'Mega hair cacheado' },
+  { image: 'hero-banner-balayage.webp', label: 'Mega hair loiro balayage' },
+  { image: 'hero-banner-dourado.webp', label: 'Mega hair castanho dourado' },
 ]
 
 export function HeroCarousel() {
@@ -55,7 +50,6 @@ export function HeroCarousel() {
             style={
               {
                 '--slide-image': `url('/images/${slide.image}')`,
-                '--slide-portrait': `url('/images/${slide.image}')`,
               } as CSSProperties
             }
           />

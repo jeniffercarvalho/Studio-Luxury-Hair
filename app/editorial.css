@@ -31,14 +31,14 @@ body:has(.editorial-home) .site-header .header-contact { display:flex; width:aut
 body:has(.editorial-home) .header-contact img { filter: brightness(0) saturate(100%) invert(81%) sepia(52%) saturate(620%) hue-rotate(345deg); }
 /* 03 — abertura: curva única, fotografia independente do texto. */
 .editorial-home .home-opening { background: var(--editorial-cream); position:relative; }
-.editorial-home .home-opening .hero { height:auto; min-height:clamp(410px,39vw,560px); min-block-size:clamp(410px,39vw,560px); background: radial-gradient(ellipse at 22% 15%,#513321 0%,#281810 60%,#21140e 100%); overflow:hidden; }
+.editorial-home .home-opening .hero { height:auto; min-height:0; min-block-size:0; aspect-ratio:2043 / 770; background:#26130c; overflow:hidden; }
 .editorial-home .home-opening .hero::before,.editorial-home .home-opening .hero::after { display:none; }
-.editorial-home .hero-slides { inset:0 0 0 47%; border-left:5px solid #d9a65c; border-radius: 16% 0 0 16% / 65% 0 0 65%; overflow:hidden; }
-.editorial-home .home-opening .hero-image { background-image:var(--slide-image); background-size:cover; background-position:center 43%; }
-.editorial-home .home-opening .hero-content { padding:38px 0 72px; align-items:center; }
+.editorial-home .hero-slides { inset:0; border:0; border-radius:0; overflow:hidden; }
+.editorial-home .home-opening .hero-image { background:var(--slide-image) center / 100% auto no-repeat; }
+.editorial-home .home-opening .hero-content { padding:clamp(18px,2.5vw,38px) 0 clamp(34px,4vw,64px); align-items:center; }
 .editorial-home .hero-copy { width:47%; max-width:520px; }
 .editorial-home .hero .hero-kicker { font:700 11px/1.4 'DM Sans',sans-serif; letter-spacing:.17em; color:#f4d4ad; }
-.editorial-home .hero h1 { font-size:clamp(41px,5.1vw,74px); line-height:1.04; margin:15px 0; }
+.editorial-home .hero h1 { font-size:clamp(32px,4.4vw,74px); line-height:1.04; margin:15px 0; }
 .editorial-home .hero h1 em { display:block; color:var(--editorial-gold); }
 .editorial-home .hero .gold-stroke { display:none; }
 .editorial-home .home-opening .hero-copy > p { font:400 clamp(15px,1.5vw,21px)/1.5 'DM Sans',sans-serif; max-width:32ch; color:#f9eee4; margin:0 0 22px; }
@@ -106,16 +106,16 @@ body:has(.editorial-home) footer { background:#21150f; border-top:1px solid #d8a
  body:has(.editorial-home) .header-contact span { display:none; }
  body:has(.editorial-home) .site-header .mobile-menu { color:#fff5eb; margin-left:0; }
  body:has(.editorial-home) .mobile-menu-panel { background:#2a1b13; color:#fff5eb; }
- .editorial-home .home-opening .hero { display:flex; flex-direction:column; min-block-size:0; min-height:0; }
- .editorial-home .hero-slides { position:relative; inset:auto; height:clamp(240px,72vw,360px); border-left:0; border-bottom:2px solid #dca65e; border-radius:0 0 9% 0; }
- .editorial-home .home-opening .hero-image { background-position:center 38%; }
+ .editorial-home .home-opening .hero { display:flex; flex-direction:column; min-block-size:0; min-height:0; aspect-ratio:auto; }
+ .editorial-home .hero-slides { position:relative; inset:auto; height:auto; aspect-ratio:2043 / 770; border:0; border-radius:0; }
+ .editorial-home .home-opening .hero-image { background-position:center; }
  .editorial-home .home-opening .hero-content { width:92%; padding:24px 0 56px; }
  .editorial-home .hero-copy { width:100%; max-width:none; }
  .editorial-home .hero h1 { font-size:clamp(38px,10vw,55px); }
  .editorial-home .home-opening .hero-copy > p { max-width:34ch; font-size:16px; }
  .editorial-home .hero-copy .button { min-height:44px; padding:10px 15px; font-size:12px; white-space:normal; }
  .editorial-home .hero-discover { margin-left:0; font-size:12px; }
- .editorial-home .hero-slide-controls { bottom:auto; top:calc(clamp(240px,72vw,360px) - 40px); left:4%; background:#241710b8; }
+ .editorial-home .hero-slide-controls { bottom:auto; top:auto; bottom:28px; left:4%; background:#241710b8; }
  .editorial-home .benefits-grid { grid-template-columns:1fr 1fr; gap:14px 10px; padding:15px 12px; }
  .editorial-home .benefits-grid > div { gap:9px; justify-content:flex-start; }
  .editorial-home .benefits-grid svg { width:25px;height:25px; }
@@ -147,13 +147,23 @@ body:has(.editorial-home) footer { background:#21150f; border-top:1px solid #d8a
 /* 10 — acabamento fotográfico: preservar a imagem inteira e manter o carrossel automático.
  * Os controles ficam disponíveis ao navegar pelo teclado, sem poluir a apresentação. */
 .editorial-home .hero-slide-controls:not(:focus-within) { opacity:0; pointer-events:none; }
-.editorial-home .home-opening .hero-image { background-size:contain; background-repeat:no-repeat; background-position:center; background-color:#241710; }
 .editorial-home .services .service-card .service-image img { width:100%; height:100%; object-fit:contain; object-position:center top; }
 .editorial-home .services .service-card .service-image { background:#2a1b12; }
 .editorial-home .results .comparison { aspect-ratio:2 / 1; }
 .editorial-home .results .comparison img { width:100%; height:100%; object-fit:contain; }
 
-/* 11 — preenchimento lateral fotográfico, sem recortar a imagem principal. */
-.editorial-home .home-opening .hero-image { isolation:isolate; background-image:none; background-color:transparent; }
-.editorial-home .home-opening .hero-image::before { content:""; position:absolute; inset:-24px; background:var(--slide-image) center / cover no-repeat; filter:blur(24px); z-index:-1; }
-.editorial-home .home-opening .hero-image::after { content:""; position:absolute; inset:0; background:var(--slide-image) center / contain no-repeat; z-index:0; }
+
+/* 11 — banners completos: a curva e o fundo já estão nas fotografias.
+ * No celular, mantém o enquadramento inteiro acima do conteúdo editável. */
+.editorial-home .home-opening .hero-image::before,
+.editorial-home .home-opening .hero-image::after { content:none; display:none; }
+@media (min-width:761px) and (max-width:1050px) {
+ .editorial-home .home-opening .hero-content { padding:14px 0 32px; }
+ .editorial-home .hero h1 { margin:8px 0; }
+ .editorial-home .home-opening .hero-copy > p { font-size:14px; margin-bottom:10px; }
+ .editorial-home .hero-discover { margin-top:5px; }
+}
+@media (max-width:760px) {
+ .editorial-home .hero-slides { flex:none; width:100%; aspect-ratio:2043 / 770; }
+ .editorial-home .home-opening .hero-image { background-size:100% auto; }
+}
