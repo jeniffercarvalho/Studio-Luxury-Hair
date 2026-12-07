@@ -250,3 +250,16 @@ body:has(.editorial-home) footer .footer-social { justify-self:center; }
  .editorial-home .hero-copy .button svg, .editorial-home .hero-discover svg { flex:none; width:15px; height:15px; }
  .editorial-home .home-opening .benefits { margin-top:-16px; }
 }
+
+/* 16 — primeira dobra mobile: o próximo bloco começa somente após rolar.
+ * A abertura cresce conforme a área útil do dispositivo, sem esconder conteúdo. */
+@media (max-width:760px) {
+ .editorial-home .home-opening {
+   min-height:calc(100svh - var(--opening-header-height,66px));
+   display:flex;
+   flex-direction:column;
+   padding-bottom:16px;
+ }
+ .editorial-home .home-opening .hero { flex:none; }
+ .editorial-home .home-opening .benefits { flex:none; }
+}
