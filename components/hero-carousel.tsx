@@ -3,6 +3,8 @@
 import { Pause, Play } from 'lucide-react'
 import { useEffect, useState, type CSSProperties } from 'react'
 
+// Fotos e duração: altere esta lista para atualizar o banner.
+const SLIDE_DURATION_MS = 6500
 const slides = [
   { image: 'hero-luxury-enviado.webp', label: 'Mega hair loiro' },
   {
@@ -27,7 +29,7 @@ export function HeroCarousel() {
       if (!motion.matches && !document.hidden) {
         timer = window.setInterval(
           () => setActive((index) => (index + 1) % slides.length),
-          6500,
+          SLIDE_DURATION_MS,
         )
       }
     }
@@ -53,7 +55,7 @@ export function HeroCarousel() {
             style={
               {
                 '--slide-image': `url('/images/${slide.image}')`,
-                '--slide-portrait': `url('/images/${slide.image.replace('.webp', '-portrait.webp')}')`,
+                '--slide-portrait': `url('/images/${slide.image}')`,
               } as CSSProperties
             }
           />

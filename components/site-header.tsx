@@ -40,12 +40,14 @@ export function Header() {
             width={22}
             height={22}
           />
+          <span>Agende pelo WhatsApp</span>
         </a>
         <details className="mobile-menu">
           <summary aria-label="Menu de contato">
             <Menu size={24} aria-hidden="true" />
           </summary>
-          <nav className="mobile-menu-panel" aria-label="Contato no celular">
+          <nav className="mobile-menu-panel" aria-label="Navegação no celular">
+            {links.map((link) => <a key={link.href} href={link.href}>{link.label}</a>)}
             <a href="/agendamento">Agendar atendimento</a>
             <a
               href={whatsappLink('contact')}

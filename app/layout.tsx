@@ -10,6 +10,8 @@ import {
 } from '@/lib/site'
 import './globals.css'
 import './gallery.css'
+// Visual editorial da página inicial; não interfere no agendamento.
+import './editorial.css'
 
 export const metadata: Metadata = {
   metadataBase: siteUrl,
@@ -55,13 +57,13 @@ export default function RootLayout({
         <link
           rel="preload"
           as="image"
-          href="/images/hero-luxury-enviado-portrait.webp"
+          href="/images/hero-luxury-enviado.webp"
           media="(max-width: 760px)"
         />
         <link
           rel="preload"
           as="image"
-          href={shareImage}
+          href="/images/hero-luxury-enviado.webp"
           media="(min-width: 761px)"
         />
       </head>

@@ -16,8 +16,8 @@ const services = [
       'Alongamento e volume com resultado natural, valorizando a beleza dos seus fios.',
     image: '/images/services-hair.webp',
     alt: 'Cabelo longo e ondulado com alongamento',
-    width: 768,
-    height: 1376,
+    width: 512,
+    height: 512,
   },
   {
     title: 'Fita Adesiva',
@@ -25,8 +25,8 @@ const services = [
       'Praticidade, conforto e acabamento discreto, com fixação segura e duradoura.',
     image: '/images/tape-extensions.webp',
     alt: 'Fita adesiva aplicada a uma mecha de cabelo',
-    width: 1376,
-    height: 768,
+    width: 512,
+    height: 512,
   },
   {
     title: 'Ponto Americano',
@@ -34,17 +34,17 @@ const services = [
       'Uma técnica versátil que proporciona volume e comprimento com segurança.',
     image: '/images/american-extensions.webp',
     alt: 'Fileira de extensões na técnica de ponto americano',
-    width: 1376,
-    height: 768,
+    width: 512,
+    height: 512,
   },
   {
-    title: 'Tecim​​ento Próprio Exclusivo',
+    title: 'Tecimento Próprio Exclusivo',
     description:
       'Método personalizado, com acabamento natural e integração aos seus fios.',
     image: '/images/details-hair.webp',
     alt: 'Detalhe da fixação de uma extensão capilar',
-    width: 1376,
-    height: 768,
+    width: 512,
+    height: 512,
   },
 ]
 
@@ -74,15 +74,15 @@ export default function Page() {
     <>
       <SectionReveal />
       <Header />
-      <main>
+      <main className="editorial-home">
         <div className="home-opening">
           <section className="hero">
             <HeroCarousel />
             <div className="container hero-content">
               <div className="hero-copy">
-                <div className="hero-kicker">ESPECIALISTA EM</div>
+                <div className="hero-kicker">BELEZA, SAÚDE E NATURALIDADE</div>
                 <h1>
-                  Mega <em>Hair</em>
+                  Especialista em <em>Mega Hair</em>
                 </h1>
                 <span className="gold-stroke" aria-hidden="true" />
                 <p>
@@ -94,7 +94,7 @@ export default function Page() {
                   <ArrowRight size={17} />
                 </Link>
                 <a className="hero-discover" href="#servicos">
-                  Conheça nossas técnicas <ArrowDown size={15} />
+                  Conheça as técnicas <ArrowDown size={15} />
                 </a>
               </div>
             </div>
@@ -118,8 +118,8 @@ export default function Page() {
                   viewBox="0 0 24 24"
                   fill="none"
                   stroke="currentColor"
-                  stroke-linecap="round"
-                  stroke-linejoin="round"
+                  strokeLinecap="round"
+                  strokeLinejoin="round"
                   aria-hidden="true"
                 >
                   <path d="M12 20c-3.5-2.3-5.5-5.2-5.5-8.2 0-3 2-5.6 5.5-8.8 3.5 3.2 5.5 5.8 5.5 8.8 0 3-2 5.9-5.5 8.2Z" />
@@ -135,7 +135,7 @@ export default function Page() {
                   viewBox="0 0 24 24"
                   fill="none"
                   stroke="currentColor"
-                  stroke-linecap="round"
+                  strokeLinecap="round"
                   aria-hidden="true"
                 >
                   <circle cx="5.5" cy="18.5" r="3" />
@@ -161,8 +161,8 @@ export default function Page() {
         <section id="servicos" className="services section-pad">
           <div className="container">
             <div className="section-heading">
-              <span className="eyebrow">BELEZA COM NATURALIDADE</span>
-              <h2>Serviços e Técnicas</h2>
+              <span className="eyebrow">NOSSAS TÉCNICAS</span>
+              <h2>Serviços personalizados para o <em>seu estilo</em></h2>
               <p>
                 Conheça as técnicas que oferecemos para garantir o alongamento e
                 o volume ideal para o seu estilo, com naturalidade e segurança.
@@ -198,17 +198,15 @@ export default function Page() {
         {/* RESULTADOS: cada figure dentro do carrossel é um item de antes e depois. */}
         <section id="resultados" className="results section-pad">
           <div className="container">
-            <div className="section-heading results-heading">
-              <h2>Resultados que Transformam</h2>
-            </div>
+            
             <div className="results-layout">
               <ImageCarousel label="Antes e depois" variant="results">
                 <figure className="comparison">
                   <img
                     loading="lazy"
                     decoding="async"
-                    width={1440}
-                    height={720}
+                    width={1024}
+                    height={512}
                     src="/images/resultado-loiro-mel.webp"
                     alt="Comparação ilustrativa de cabelo na altura dos ombros e cabelo longo com ondas em tons de mel"
                   />
@@ -219,10 +217,10 @@ export default function Page() {
                   <img
                     loading="lazy"
                     decoding="async"
-                    width={1440}
-                    height={720}
+                    width={1024}
+                    height={512}
                     src="/images/resultado-castanho.webp"
-                    alt="Comparação ilustrativa de cabelo castanho na altura dos ombros e cabelo longo e ondulado"
+                    alt="Comparação ilustrativa de cabelo castanho na altura dos ombros e cabelo longo e liso"
                   />
                   <span className="comparison-label before">Antes</span>
                   <span className="comparison-label after">Depois</span>
@@ -231,8 +229,8 @@ export default function Page() {
                   <img
                     loading="lazy"
                     decoding="async"
-                    width={1440}
-                    height={720}
+                    width={1024}
+                    height={512}
                     src="/images/resultado-cacheado.webp"
                     alt="Comparação ilustrativa de cachos na altura dos ombros e cachos mais longos e volumosos"
                   />
@@ -241,11 +239,8 @@ export default function Page() {
                 </figure>
               </ImageCarousel>
               <div className="results-copy">
-                <span className="eyebrow">MEGA HAIR</span>
-                <h3>
-                  Mais volume, comprimento e <em>beleza natural</em>
-                </h3>
-                <span className="gold-stroke" aria-hidden="true" />
+                <span className="eyebrow">RESULTADOS ILUSTRATIVOS</span>
+                <h2>Transformações que <em>inspiram</em></h2>
                 <p>
                   Fios mais longos e cheios, com movimento e acabamento natural.
                 </p>
@@ -270,7 +265,7 @@ export default function Page() {
           <div className="container">
             <div className="section-heading">
               <span className="eyebrow">CURSOS</span>
-              <h2 id="courses-title">Curso de Mega Hair</h2>
+              <h2 id="courses-title">Curso de <em>Mega Hair</em></h2>
               <p>
                 Aprenda na prática com uma modelo real e treinamento
                 supervisionado.
@@ -295,6 +290,7 @@ export default function Page() {
                 <MessageCircle size={16} /> Consultar valores
               </a>
             </div>
+            <img className="course-photo" src="/images/editorial-salon.webp" alt="Salão de beleza ilustrativo com espelhos e cadeiras de atendimento" width={512} height={512} loading="lazy" decoding="async" />
           </div>
         </section>
 
