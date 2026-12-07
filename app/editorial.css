@@ -143,3 +143,12 @@ body:has(.editorial-home) footer { background:#21150f; border-top:1px solid #d8a
 @media(prefers-reduced-motion:reduce) {
  .editorial-home *, .editorial-home *::before, .editorial-home *::after { animation:none!important; transition:none!important; scroll-behavior:auto!important; }
 }
+
+/* 10 — acabamento fotográfico: preservar a imagem inteira e manter o carrossel automático.
+ * Os controles ficam disponíveis ao navegar pelo teclado, sem poluir a apresentação. */
+.editorial-home .hero-slide-controls:not(:focus-within) { opacity:0; pointer-events:none; }
+.editorial-home .home-opening .hero-image { background-size:contain; background-repeat:no-repeat; background-position:center; background-color:#241710; }
+.editorial-home .services .service-card .service-image img { width:100%; height:100%; object-fit:contain; object-position:center top; }
+.editorial-home .services .service-card .service-image { background:#2a1b12; }
+.editorial-home .results .comparison { aspect-ratio:2 / 1; }
+.editorial-home .results .comparison img { width:100%; height:100%; object-fit:contain; }
