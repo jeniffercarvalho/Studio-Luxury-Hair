@@ -152,3 +152,8 @@ body:has(.editorial-home) footer { background:#21150f; border-top:1px solid #d8a
 .editorial-home .services .service-card .service-image { background:#2a1b12; }
 .editorial-home .results .comparison { aspect-ratio:2 / 1; }
 .editorial-home .results .comparison img { width:100%; height:100%; object-fit:contain; }
+
+/* 11 — preenchimento lateral fotográfico, sem recortar a imagem principal. */
+.editorial-home .home-opening .hero-image { isolation:isolate; background-image:none; background-color:transparent; }
+.editorial-home .home-opening .hero-image::before { content:""; position:absolute; inset:-24px; background:var(--slide-image) center / cover no-repeat; filter:blur(24px); z-index:-1; }
+.editorial-home .home-opening .hero-image::after { content:""; position:absolute; inset:0; background:var(--slide-image) center / contain no-repeat; z-index:0; }
