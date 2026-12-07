@@ -57,14 +57,14 @@ export default function RootLayout({
         <link
           rel="preload"
           as="image"
-          href="/images/hero-banner-balayage.webp"
-          media="(max-width: 760px)"
+          href="/images/hero-mobile-balayage.webp"
+          media="(max-width: 600px)"
         />
         <link
           rel="preload"
           as="image"
           href="/images/hero-banner-balayage.webp"
-          media="(min-width: 761px)"
+          media="(min-width: 601px)"
         />
       </head>
       <body>
