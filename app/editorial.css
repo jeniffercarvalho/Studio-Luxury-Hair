@@ -234,15 +234,19 @@ body:has(.editorial-home) footer .footer-social { justify-self:center; }
 /* 15 — banners verticais próprios para celular; sem zoom ou corte dos cabelos.
  * O carrossel usa as versões horizontais somente em telas maiores. */
 @media(max-width:600px) {
- .editorial-home .home-opening .hero { --mobile-banner-height:125vw; background:#26130c; }
+ .editorial-home .home-opening .hero { --mobile-banner-height:108vw; background:#26130c; }
  .editorial-home .hero-slides { height:var(--mobile-banner-height); aspect-ratio:auto; }
  .editorial-home .home-opening .hero-image { background:var(--slide-portrait) center top / 100% auto no-repeat; }
- .editorial-home .home-opening .hero-content { padding:0 0 44px; }
- .editorial-home .hero-copy { min-height:calc(var(--mobile-banner-height) + 104px); padding-top:clamp(35px,12vw,78px); }
+ .editorial-home .home-opening .hero-content { padding:0; }
+ .editorial-home .hero-copy { min-height:var(--mobile-banner-height); padding-top:clamp(24px,8vw,52px); padding-bottom:28px; }
  .editorial-home .hero .hero-kicker,
  .editorial-home .hero h1,
- .editorial-home .home-opening .hero-copy > p { width:43%; max-width:43%; }
- .editorial-home .hero h1 { font-size:clamp(23px,6.5vw,40px); }
- .editorial-home .home-opening .hero-copy > p { min-height:0; margin:0 0 auto; font-size:clamp(12px,3.4vw,17px); }
+ .editorial-home .home-opening .hero-copy > p { width:45%; max-width:45%; }
+ .editorial-home .hero h1 { font-size:clamp(25px,7.1vw,42px); }
+ .editorial-home .home-opening .hero-copy > p { min-height:0; margin:0 0 14px; font-size:clamp(13px,3.65vw,19px); }
+ .editorial-home .hero-copy .button, .editorial-home .hero-discover { align-self:flex-start; width:max-content; max-width:46%; min-height:44px; padding:7px 10px; font-size:clamp(11px,3vw,14px); line-height:1.2; white-space:normal; text-align:left; gap:5px; }
  .editorial-home .hero-copy .button { margin-top:0; }
+ .editorial-home .hero-discover { margin:8px 0 0; }
+ .editorial-home .hero-copy .button svg, .editorial-home .hero-discover svg { flex:none; width:15px; height:15px; }
+ .editorial-home .home-opening .benefits { margin-top:-16px; }
 }
