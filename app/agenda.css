@@ -1499,3 +1499,12 @@
     grid-template-columns: minmax(0, 1fr);
   }
 }
+
+/* Identidade visual da navegação pública, igual à página inicial. */
+.agenda-public > .agenda-nav { background:#241710; color:#fff7ef; border-bottom:1px solid #a47c453d; }
+.agenda-public .agenda-nav a { color:#fff7ef; }
+.agenda-public .agenda-nav img { mix-blend-mode:normal; filter:brightness(0) saturate(100%) invert(82%) sepia(29%) saturate(850%) hue-rotate(346deg); }
+.agenda-public .agenda-nav .booking-nav-contact { background:transparent; color:#fff7ef; border-color:#dca65e; }
+.agenda-public .booking-nav-contact svg { color:#efbc70; }
+.agenda-public .booking-mobile-menu summary { color:#fff7ef; }
+.agenda-public .booking-mobile-menu nav { background:#241710; color:#fff7ef; border-color:#a47c45; }
