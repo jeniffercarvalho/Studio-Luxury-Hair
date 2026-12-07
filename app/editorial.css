@@ -217,3 +217,16 @@ body:has(.editorial-home) footer .footer-social { justify-self:center; }
  .editorial-home .hero-discover { align-self:center; margin:8px 0 0; min-height:44px; align-items:center; }
  .editorial-home .hero-slide-controls { bottom:26px; top:auto; }
 }
+
+/* 14 — fotografia panorâmica do curso: borda chanfrada dourada e profundidade. */
+.editorial-home .courses { overflow:hidden; }
+.editorial-home .course-photo-frame { position:relative; min-width:0; width:100%; aspect-ratio:2.35; padding-left:9px; isolation:isolate; filter:drop-shadow(0 7px 10px #5a371b24); }
+.editorial-home .course-photo-frame::before { content:""; position:absolute; inset:0; z-index:-1; background:linear-gradient(145deg,#a87337,#f3dca4 48%,#b9853d); clip-path:polygon(13% 0,100% 0,100% 100%,0 100%); border-radius:28px 0 0 8px; }
+.editorial-home .courses .course-photo { display:block; width:100%; height:100%; object-fit:cover; object-position:center; border:0; border-radius:28px 0 0 8px; clip-path:polygon(13% 0,100% 0,100% 100%,0 100%); }
+@media(min-width:761px) {
+ .editorial-home .courses > .container { grid-template-columns:minmax(0,1fr) minmax(0,.8fr) minmax(0,1.8fr); }
+ .editorial-home .course-photo-frame { width:calc(100% + 4vw); }
+}
+@media(max-width:760px) {
+ .editorial-home .course-photo-frame { aspect-ratio:2.2; padding-left:6px; }
+}

@@ -289,7 +289,9 @@ export default function Page() {
                 <GraduationCap size={19} aria-hidden="true" /> Conhecer o curso
               </a>
             </div>
-            <img className="course-photo" src="/images/editorial-salon.webp" alt="Salão de beleza ilustrativo com espelhos e cadeiras de atendimento" width={512} height={512} loading="lazy" decoding="async" />
+            <div className="course-photo-frame">
+              <img className="course-photo" src="/images/course-salon-panoramico.webp" alt="Salão de beleza ilustrativo com estações de atendimento e espelhos dourados" width={1536} height={614} loading="lazy" decoding="async" />
+            </div>
           </div>
         </section>
 
