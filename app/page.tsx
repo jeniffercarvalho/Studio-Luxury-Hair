@@ -3,7 +3,7 @@ import Link from 'next/link'
 import { developerInstagramUrl } from '@/lib/site'
 import { HeroCarousel } from '@/components/hero-carousel'
 import { whatsappLink } from '@/lib/whatsapp'
-import { ArrowDown, ArrowRight, CalendarDays, Gem, Heart, MessageCircle } from 'lucide-react'
+import { ArrowDown, ArrowRight, CalendarDays, Gem, Heart, MessageCircle, CircleCheck, GraduationCap, MapPin } from 'lucide-react'
 import { Header } from '@/components/site-header'
 import { SectionReveal } from '@/components/section-reveal'
 import { ImageCarousel } from '@/components/image-carousel'
@@ -265,10 +265,9 @@ export default function Page() {
           <div className="container">
             <div className="section-heading">
               <span className="eyebrow">CURSOS</span>
-              <h2 id="courses-title">Curso de <em>Mega Hair</em></h2>
+              <h2 id="courses-title">Curso de <br /><em>Mega Hair</em></h2>
               <p>
-                Aprenda na prática com uma modelo real e treinamento
-                supervisionado.
+                Aprenda na prática, com metodologia real e acompanhamento especializado.
               </p>
             </div>
             <div className="courses-content">
@@ -276,10 +275,10 @@ export default function Page() {
                 className="courses-techniques"
                 aria-label="Técnicas ensinadas"
               >
-                <li>Ponto Americano</li>
-                <li>Fita Adesiva</li>
-                <li>Ponto Embutido</li>
-                <li>Ponto Duplo</li>
+                <li><CircleCheck size={19} aria-hidden="true" /> Ponto Americano</li>
+                <li><CircleCheck size={19} aria-hidden="true" /> Fita Adesiva</li>
+                <li><CircleCheck size={19} aria-hidden="true" /> Ponto Embutido</li>
+                <li><CircleCheck size={19} aria-hidden="true" /> Ponto Duplo</li>
               </ul>
               <a
                 className="button"
@@ -287,7 +286,7 @@ export default function Page() {
                 target="_blank"
                 rel="noopener noreferrer"
               >
-                <MessageCircle size={16} /> Consultar valores
+                <GraduationCap size={19} aria-hidden="true" /> Conhecer o curso
               </a>
             </div>
             <img className="course-photo" src="/images/editorial-salon.webp" alt="Salão de beleza ilustrativo com espelhos e cadeiras de atendimento" width={512} height={512} loading="lazy" decoding="async" />
@@ -299,20 +298,19 @@ export default function Page() {
           className="contact"
           aria-labelledby="contact-title"
         >
-          <div className="container contact-inner contact-with-form">
+          <div className="container contact-inner editorial-contact-cta">
             <div className="contact-copy">
-              <span className="eyebrow">VAMOS CONVERSAR?</span>
               <h2 id="contact-title">
-                Vamos transformar
-                <br />
-                <em>o seu visual?</em>
+                Pronta para <em>transformar</em> o seu visual?
               </h2>
               <p>
-                Fale com a gente e tire suas dúvidas sobre a técnica ideal para
-                o seu cabelo.
+                Fale com a gente, tire suas dúvidas e agende o seu atendimento.
               </p>
             </div>
-            <ContactForm />
+            <ContactLink className="button contact-whatsapp" interest="general">
+              <MessageCircle size={20} aria-hidden="true" /> Agendar pelo WhatsApp
+            </ContactLink>
+            <details className="editorial-contact-form"><summary>Prefere enviar uma solicitação?</summary><ContactForm /></details>
           </div>
         </section>
       </main>
@@ -329,6 +327,7 @@ export default function Page() {
               />
             </a>
           </div>
+          <p className="footer-location"><MapPin size={19} aria-hidden="true" /> Nova Iguaçu – RJ</p>
           <p className="footer-credit">
             Desenvolvido por{' '}
             <strong>

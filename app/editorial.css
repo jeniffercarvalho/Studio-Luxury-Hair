@@ -167,3 +167,34 @@ body:has(.editorial-home) footer { background:#21150f; border-top:1px solid #d8a
  .editorial-home .hero-slides { flex:none; width:100%; aspect-ratio:2043 / 770; }
  .editorial-home .home-opening .hero-image { background-size:100% auto; }
 }
+
+/* 12 — encerramento editorial: curso, chamada e rodapé. */
+.editorial-home .courses { padding:32px 0 36px; border:0; }
+.editorial-home .courses > .container { grid-template-columns:minmax(0,1fr) minmax(0,.75fr) minmax(0,1.55fr); gap:clamp(18px,3vw,40px); }
+.editorial-home .courses .section-heading h2 { line-height:1.05; }
+.editorial-home .courses-techniques { list-style:none; padding:0; margin:0; gap:10px; }
+.editorial-home .courses-techniques li { display:flex; align-items:center; gap:9px; font-size:15px; }
+.editorial-home .courses-techniques svg { flex:none; color:#a77b33; }
+.editorial-home .courses-content { gap:18px; }
+.editorial-home .course-photo { height:clamp(200px,20vw,320px); object-fit:cover; border:0; border-radius:60px 0 0 10px; clip-path:polygon(14% 0,100% 0,100% 100%,0 100%); }
+.editorial-home .contact { position:relative; isolation:isolate; overflow:hidden; padding:48px 0 28px; background:radial-gradient(ellipse at 50% 0,#53301e,#28170f 75%); }
+.editorial-home .contact::before,.editorial-home .contact::after { content:""; position:absolute; pointer-events:none; z-index:-1; width:46%; height:160px; border-top:1px solid #e0ac65aa; border-radius:50%; bottom:-65px; transform:rotate(18deg); left:-12%; box-shadow:0 -8px 24px -15px #efbc70; }
+.editorial-home .contact::after { left:auto; right:-12%; transform:rotate(-20deg); }
+.editorial-home .contact .editorial-contact-cta { display:flex; flex-direction:column; align-items:center; gap:16px; text-align:center; max-width:1000px; }
+.editorial-home .contact .contact-copy h2 { margin:0; font-size:clamp(29px,3.5vw,48px); }
+.editorial-home .contact .contact-copy p { max-width:none; margin:10px auto 0; }
+.editorial-home .contact .contact-whatsapp { display:inline-flex; align-items:center; justify-content:center; gap:10px; padding:12px 25px; }
+.editorial-home .editorial-contact-form { width:min(100%,540px); }
+.editorial-home .editorial-contact-form summary { cursor:pointer; font-size:12px; color:#e9d5bc; padding:6px; }
+.editorial-home .editorial-contact-form .contact-form { margin-top:10px; text-align:left; }
+body:has(.editorial-home) footer .footer-inner { grid-template-columns:1fr 1fr 1fr; grid-template-areas:"signature location social" "credit credit credit"; gap:10px; }
+body:has(.editorial-home) footer .footer-location { grid-area:location; display:flex; justify-content:center; align-items:center; gap:8px; color:#f6e8d6; border-inline:1px solid #c99a6260; padding:12px; margin:0; font-size:14px; }
+body:has(.editorial-home) footer .footer-credit { text-align:center; font-size:11px; opacity:.8; }
+body:has(.editorial-home) footer .footer-social { justify-self:center; }
+@media(max-width:760px) {
+ .editorial-home .courses > .container { grid-template-columns:1fr; gap:18px; }
+ .editorial-home .course-photo { height:220px; }
+ .editorial-home .contact { padding:32px 0 22px; }
+ body:has(.editorial-home) footer .footer-inner { grid-template-columns:1fr; grid-template-areas:"signature" "location" "social" "credit"; }
+ body:has(.editorial-home) footer .footer-location { border:0; padding:4px; }
+}
