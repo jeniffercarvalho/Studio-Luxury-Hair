@@ -667,3 +667,18 @@ body:has(.editorial-home) .site-header :is(.desktop-nav a,.header-contact,.mobil
 body:has(.editorial-home) .site-header .brand .luxury-brand-image { filter:none; }
 body:has(.editorial-home) .site-header .header-contact img { filter:brightness(0) saturate(100%) invert(25%) sepia(20%) saturate(700%) hue-rotate(335deg); }
 body:has(.editorial-home) .site-header :is(a,button):focus-visible { outline-color:var(--palette-wood); }
+
+/* Abertura com marrom castanho quente, mantendo navegação e rodapé claros. */
+.editorial-home .home-opening .hero-image::before {
+ background:radial-gradient(ellipse at 24% 55%,#98603d 0%,#805033 48%,#633b28 100%);
+ mask-image:linear-gradient(90deg,#000 0%,#000 34%,transparent 49%);
+ -webkit-mask-image:linear-gradient(90deg,#000 0%,#000 34%,transparent 49%);
+}
+.editorial-home .home-opening .hero-image::after { background:linear-gradient(90deg,#633b281a,transparent 45%); }
+.editorial-home .home-opening .benefits-grid { background:linear-gradient(110deg,#633b28,#805033,#633b28); }
+@media(max-width:760px) {
+ .editorial-home .home-opening { background:#805033; }
+ .editorial-home .home-opening .hero-image { background-color:#805033; }
+ .editorial-home .home-opening .hero-image::before { mask-image:linear-gradient(90deg,#000 0%,#000 30%,transparent 48%); -webkit-mask-image:linear-gradient(90deg,#000 0%,#000 30%,transparent 48%); }
+ .editorial-home .home-opening .hero-image::after { background:linear-gradient(to bottom,transparent 0,transparent 92vw,#805033 124vw); }
+}
