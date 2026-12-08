@@ -89,10 +89,10 @@ export default async function BookingPage({
           <p>
             Desenvolvido por <strong>SD Soluções Digitais</strong>
           </p>
-          <p className="booking-footer-brand" style={{ display: "flex", alignItems: "center", justifyContent: "center", gap: 6, margin: 0 }}>
+          <div className="booking-footer-brand" style={{ display: "flex", alignItems: "center", justifyContent: "center", gap: 6, margin: 0 }}>
             <ShieldCheck size={17} aria-hidden="true" style={{ flexShrink: 0 }} />
             <span>Conexão segura · HTTPS</span>
-          </p>
+          </div>
           <div className="booking-footer-links">
             <a
               className="booking-footer-social"
