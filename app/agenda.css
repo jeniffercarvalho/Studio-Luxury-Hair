@@ -1596,3 +1596,48 @@ body:has(.booking-main) { background: #F7F2EA; }
 @media (prefers-reduced-motion: reduce) {
   .agenda-public :is(.booking-choice,.booking-time) { transition: none; }
 }
+
+/* Refinamento da reserva: fotografia panorâmica do salão e seleção bem definida. */
+.agenda-public:has(.booking-main) .booking-steps {
+  padding-block: 9px;
+  border-block: 1px solid #E5D5C3;
+}
+.agenda-public:has(.booking-main) .booking-steps li + li::before { top: 15px; }
+.agenda-public:has(.booking-main) .booking-step-title { letter-spacing: -.025em; }
+.agenda-public:has(.booking-main) .booking-choice { border-radius: 10px; }
+.agenda-public:has(.booking-main) .booking-choice:has(:checked) {
+  background: #805033; color: #FFF8EF; border-color: #805033;
+  box-shadow: 0 3px 10px #59413625;
+}
+.agenda-public:has(.booking-main) .booking-choice:has(:checked) :is(strong,small,svg) { color: #FFF8EF; }
+.agenda-public:has(.booking-main) .booking-choice:has(:checked)::after { border-color: #FFE1A6; }
+.agenda-public:has(.booking-main) .booking-actions .agenda-primary { font-weight: 650; }
+.agenda-public:has(.booking-main) .agenda-intro::before {
+  background-image: linear-gradient(90deg,#594136ef 0%,#594136b0 48%,#59413618 100%),url("/images/course-salon-panoramico.webp");
+  background-position: center,center;
+  background-size: cover;
+}
+@media (min-width: 761px) {
+  .agenda-public:has(.booking-main) .agenda-booking { background: #E5D5C3; }
+  .agenda-public:has(.booking-main) .agenda-booking::before { content: none; }
+  .agenda-public:has(.booking-main) .agenda-intro::before { content: ""; mask-image: none; }
+  .agenda-public:has(.booking-main) .booking-reservation .agenda-card { background: #FFF8EF; border: 1px solid #B69A78; border-radius: 16px; }
+  .agenda-public:has(.booking-main) .booking-service-grid { gap: 12px; }
+  .agenda-public:has(.booking-main) .booking-choice { min-height: 84px; }
+}
+@media (max-width: 760px) {
+  .agenda-public:has(.booking-main) .agenda-intro::before {
+    mask-image: none;
+    background-position: center, 65% center;
+  }
+  .agenda-public:has(.booking-main) .agenda-intro::after { content: none; }
+  .agenda-public:has(.booking-main) .booking-reservation { margin-top: 4px; }
+  .agenda-public:has(.booking-main) .booking-steps { padding-block: 5px; }
+  .agenda-public:has(.booking-main) .booking-choice:has(:checked)::after { background: #FFF8EF; color: #805033; border-color: #FFF8EF; }
+  .agenda-public:has(.booking-main) .booking-footer {
+    border-top: 1px solid #B69A78;
+    background: #F7F2EA;
+    padding-block: 6px;
+  }
+  .agenda-public:has(.booking-main) .booking-footer::before { content: none; }
+}
