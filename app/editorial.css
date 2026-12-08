@@ -746,7 +746,6 @@ body:has(.editorial-home) { --editorial-dark:#805033; --section-brown:#805033; }
 
 /* Serviços mobile: mantém o tratamento fotográfico original e dá espaço ao texto. */
 @media (max-width:760px) {
- .editorial-home .services .service-card { min-height:315px; }
  .editorial-home .services .service-card :is(h3,p) { overflow:visible; max-height:none; overflow-wrap:anywhere; }
  .editorial-home .services .service-card p { display:block; -webkit-line-clamp:unset; }
  /* Reserva uma faixa lateral para a seta, sem cobrir as fotos ou impedir o swipe. */
@@ -758,6 +757,23 @@ body:has(.editorial-home) { --editorial-dark:#805033; --section-brown:#805033; }
  .editorial-home .services .image-carousel--services .carousel-controls button:last-child svg { width:28px; height:28px; }
  .editorial-home .services .image-carousel--services .carousel-controls button:disabled { opacity:.35; }
 }
-@media (max-width:370px) {
- .editorial-home .services .service-card { min-height:340px; }
+
+/* Cards de técnicas: fotografia inteira, títulos na mesma altura e conteúdo em fluxo natural. */
+.editorial-home .services .carousel-track { align-items:stretch; }
+.editorial-home .services .service-card { height:auto; min-height:0; justify-content:flex-start; }
+.editorial-home .services .service-card .service-image { position:relative; inset:auto; width:100%; height:auto; aspect-ratio:1/1; flex:none; }
+.editorial-home .services .service-card .service-image img { display:block; width:100%; height:100%; object-fit:contain; }
+.editorial-home .services .service-card .service-image::after { content:none; }
+.editorial-home .services .service-card h3 { margin:0; padding:12px 12px 0; line-height:1.15; overflow-wrap:break-word; }
+.editorial-home .services .service-card p { margin:6px 0 12px; padding:0 12px; max-height:none; overflow:visible; display:block; -webkit-line-clamp:unset; }
+.editorial-home .services .services-cta .button { min-height:44px; padding:6px 12px; font-size:11px; width:fit-content; }
+@media (min-width:1001px) {
+ .editorial-home .services > .container { align-items:center; gap:18px 24px; }
+}
+@media (max-width:760px) {
+ .editorial-home .services > .container { gap:14px; }
+ .editorial-home .services .section-heading { margin-bottom:0; }
+ .editorial-home .services .service-card h3 { padding:10px 10px 0; }
+ .editorial-home .services .service-card p { padding:0 10px; margin:6px 0 12px; }
+ .editorial-home .services .services-cta { gap:6px; }
 }
