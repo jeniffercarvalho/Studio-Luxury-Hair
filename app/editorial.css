@@ -326,3 +326,14 @@ body:has(.editorial-home) footer .footer-social img { filter:brightness(0) satur
  .editorial-home .home-opening .hero-image { background-image:var(--slide-portrait,var(--slide-image)); background-size:cover; background-position:right center; }
 }
 @media(max-width:340px) { .editorial-home .hero h1 { font-size:22px; } .editorial-home .home-opening .hero-copy > p { font-size:12px; } .editorial-home .hero-copy .button,.editorial-home .hero-discover { max-width:48%; font-size:11px; } }
+
+/* Mobile: preservar a área de leitura à esquerda da curva incorporada ao banner. */
+@media(max-width:760px) {
+ .editorial-home .home-opening .hero-image { background-position:left center; }
+ .editorial-home .hero .hero-kicker { white-space:normal; width:43%; max-width:43%; }
+ .editorial-home .hero h1 { width:43%; max-width:43%; font-size:clamp(22px,6.5vw,44px); }
+ .editorial-home .home-opening .hero-copy > p { width:42%; max-width:42%; }
+ .editorial-home .hero-copy .button,.editorial-home .hero-discover { width:42%; max-width:42%; box-sizing:border-box; min-height:44px; padding:7px 8px; font-size:clamp(10px,2.8vw,14px); justify-content:center; gap:5px; }
+ .editorial-home .hero-copy .button { margin-top:clamp(18px,4svh,40px); }
+ .editorial-home .hero-discover { margin-top:8px; }
+}
