@@ -846,9 +846,11 @@ body:has(.editorial-home) { --editorial-dark:#805033; --section-brown:#805033; }
 }
 
 /* WhatsApp flutuante: acesso direto, sem alterar o fluxo da página. */
-.floating-whatsapp { position:fixed; z-index:40; right:max(20px,env(safe-area-inset-right)); bottom:calc(70px + env(safe-area-inset-bottom)); width:54px; height:54px; display:grid; place-items:center; border-radius:50%; background:#168548; color:#fff; border:1px solid #ffffff55; box-shadow:0 4px 14px #0003; transition:background .2s,transform .2s; }
+.floating-whatsapp { position:fixed; z-index:40; right:max(20px,env(safe-area-inset-right)); bottom:calc(var(--whatsapp-bottom, 12px) + env(safe-area-inset-bottom)); width:54px; height:54px; display:grid; place-items:center; border-radius:50%; background:#168548; color:#fff; border:1px solid #ffffff55; box-shadow:0 4px 14px #0003; transition:background .2s,transform .2s; }
 .floating-whatsapp svg { width:29px; height:29px; }
 .floating-whatsapp:focus-visible { outline:3px solid #EFC784; outline-offset:3px; }
 @media (hover:hover) { .floating-whatsapp:hover { background:#106c3b; transform:translateY(-2px); } }
 @media (max-width:760px) { .floating-whatsapp { display:none; } }
 @media (prefers-reduced-motion:reduce) { .floating-whatsapp { transition:none; } .floating-whatsapp:hover { transform:none; } }
+
+.floating-whatsapp[data-obscured='true'] { visibility:hidden; }

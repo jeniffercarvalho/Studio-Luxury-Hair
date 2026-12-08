@@ -3,6 +3,32 @@
 import { useEffect } from 'react'
 
 export function SectionReveal() {
+  // Keep the desktop shortcut below the banner and clear of the footer.
+  useEffect(() => {
+    const button = document.querySelector<HTMLElement>('.floating-whatsapp')
+    const hero = document.querySelector<HTMLElement>('.editorial-home .hero')
+    const footer = document.querySelector<HTMLElement>('footer')
+    if (!button || !hero || !footer) return
+    let frame = 0
+    const update = () => {
+      const bottom = Math.max(12, window.innerHeight - footer.getBoundingClientRect().top + 12)
+      button.style.setProperty('--whatsapp-bottom', `${Math.ceil(bottom)}px`)
+      button.dataset.obscured = String(hero.getBoundingClientRect().bottom > window.innerHeight - bottom - 54 - 4)
+    }
+    const schedule = () => { cancelAnimationFrame(frame); frame = requestAnimationFrame(update) }
+    update()
+    window.addEventListener('scroll', schedule, { passive: true })
+    window.addEventListener('resize', schedule)
+    const observer = new ResizeObserver(schedule)
+    observer.observe(hero)
+    observer.observe(footer)
+    return () => {
+      cancelAnimationFrame(frame)
+      window.removeEventListener('scroll', schedule)
+      window.removeEventListener('resize', schedule)
+      observer.disconnect()
+    }
+  }, [])
   useEffect(() => {
     const motion = window.matchMedia('(prefers-reduced-motion: reduce)')
     if (
