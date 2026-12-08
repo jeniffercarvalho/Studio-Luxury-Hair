@@ -294,3 +294,17 @@ body:has(.editorial-home) footer .footer-social img { filter:brightness(0) satur
  .editorial-home .home-opening .hero-content { height:100%; }
  .editorial-home .home-opening .hero-copy { padding-top:clamp(24px,9vw,58px); }
 }
+
+/* Mobile — fundo contínuo até o final da primeira dobra, com marrom da marca. */
+@media (max-width:760px) {
+ .editorial-home .home-opening { background:var(--editorial-dark); isolation:isolate; overflow:hidden; }
+ .editorial-home .home-opening .hero { position:static; overflow:visible; background:transparent; }
+ .editorial-home .home-opening .hero-slides { position:absolute; inset:0; width:100%; height:100%; z-index:-1; }
+ .editorial-home .home-opening .hero-image { background-color:var(--editorial-dark); background-blend-mode:normal; }
+ .editorial-home .home-opening .hero-image::after { content:""; display:block; position:absolute; inset:0; background:linear-gradient(90deg,var(--editorial-dark) 0%,#35231be8 24%,#35231b66 43%,transparent 60%),linear-gradient(0deg,var(--editorial-dark),transparent 23%); pointer-events:none; }
+ .editorial-home .home-opening .hero-content { position:relative; z-index:1; }
+ .editorial-home .home-opening .benefits-grid { background:var(--editorial-dark); }
+}
+@media (max-width:600px) {
+ .editorial-home .home-opening .hero-image { background-size:cover; background-position:center; }
+}
