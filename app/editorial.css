@@ -729,3 +729,17 @@ body:has(.editorial-home) { --editorial-dark:#805033; --section-brown:#805033; }
  }
  .editorial-home .hero-copy :is(.button,.hero-discover) > :is(span,strong) { text-align:center; }
 }
+
+/* CTAs mobile: rótulos em uma única linha, sem invadir a fotografia. */
+@media(max-width:760px) {
+ .editorial-home .hero-copy .button,
+ .editorial-home .hero-copy .hero-discover {
+  white-space:nowrap;
+  font-size:clamp(8px,2.45vw,13px);
+  padding-inline:5px;
+  gap:4px;
+  text-align:center;
+ }
+ .editorial-home .hero-copy :is(.button,.hero-discover) > :is(span,strong) { white-space:nowrap; }
+ .editorial-home .hero-copy :is(.button,.hero-discover) svg { width:12px; height:12px; flex-shrink:0; }
+}
