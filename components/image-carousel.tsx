@@ -160,43 +160,46 @@ export function ImageCarousel({
               </div>
             </div>
           )}
-          <div
-            className="carousel-dots"
-            role="group"
-            aria-label={`Navegação: ${label}`}
-          >
-            {Array.from({ length: count }, (_, index) => (
-              <button
-                key={index}
-                type="button"
-                aria-label={`Mostrar imagem ${index + 1} de ${count}: ${label}`}
-                aria-controls={trackId}
-                aria-current={activeIndex === index ? "true" : undefined}
-                onClick={() => goTo(index)}
-              >
-                <span />
-              </button>
-            ))}
-            {autoplay && (
-              <button
-                className="carousel-autoplay"
-                type="button"
-                aria-label={
-                  paused
-                    ? "Retomar troca automática"
-                    : "Pausar troca automática"
-                }
-                aria-controls={trackId}
-                onClick={() => setPaused(!paused)}
-              >
-                {paused ? (
-                  <Play size={14} aria-hidden="true" />
-                ) : (
-                  <Pause size={14} aria-hidden="true" />
-                )}
-              </button>
-            )}
-          </div>
+          {/* Services use swipe and keyboard navigation without pagination marks. */}
+          {variant === "results" && (
+            <div
+              className="carousel-dots"
+              role="group"
+              aria-label={`Navegação: ${label}`}
+            >
+              {Array.from({ length: count }, (_, index) => (
+                <button
+                  key={index}
+                  type="button"
+                  aria-label={`Mostrar imagem ${index + 1} de ${count}: ${label}`}
+                  aria-controls={trackId}
+                  aria-current={activeIndex === index ? "true" : undefined}
+                  onClick={() => goTo(index)}
+                >
+                  <span />
+                </button>
+              ))}
+              {autoplay && (
+                <button
+                  className="carousel-autoplay"
+                  type="button"
+                  aria-label={
+                    paused
+                      ? "Retomar troca automática"
+                      : "Pausar troca automática"
+                  }
+                  aria-controls={trackId}
+                  onClick={() => setPaused(!paused)}
+                >
+                  {paused ? (
+                    <Play size={14} aria-hidden="true" />
+                  ) : (
+                    <Pause size={14} aria-hidden="true" />
+                  )}
+                </button>
+              )}
+            </div>
+          )}
         </>
       )}
     </div>
