@@ -24,11 +24,11 @@ body:has(.editorial-home) {
 .editorial-home .button { min-height: 44px; border-radius: 999px; padding: 10px 19px; font-size: 13px; font-weight: 700; color: #28180e; border: 1px solid #daa65b; background: linear-gradient(145deg,#ffe1a8,#dca04d); }
 .editorial-home .button:hover { background: #f6c97e; color:#28180e; }
 /* 02 — navegação */
-body:has(.editorial-home) .site-header { background: #241710; color: #fff7ef; height: 76px; border-bottom: 1px solid #a47c453d; }
-body:has(.editorial-home) .brand .luxury-brand-image { mix-blend-mode: normal; filter: brightness(0) saturate(100%) invert(82%) sepia(29%) saturate(850%) hue-rotate(346deg); width: clamp(145px,17vw,205px); }
+body:has(.editorial-home) .site-header { background: var(--header-background); color: var(--ink); height: 76px; border-bottom: 1px solid #a47c453d; }
+body:has(.editorial-home) .brand .luxury-brand-image { mix-blend-mode: normal; filter: none; width: clamp(145px,17vw,205px); }
 body:has(.editorial-home) .desktop-nav { margin-left: auto; gap: clamp(16px, 2.4vw, 34px); }
-body:has(.editorial-home) .site-header .header-contact { display:flex; width:auto; height:auto; min-height:44px; align-items:center; gap:8px; padding:8px 16px; border:1px solid #dca65e; border-radius:999px; color:#fff7ef; }
-body:has(.editorial-home) .header-contact img { filter: brightness(0) saturate(100%) invert(81%) sepia(52%) saturate(620%) hue-rotate(345deg); }
+body:has(.editorial-home) .site-header .header-contact { display:flex; width:auto; height:auto; min-height:44px; align-items:center; gap:8px; padding:8px 16px; border:1px solid #dca65e; border-radius:999px; color:var(--ink); }
+body:has(.editorial-home) .header-contact img { filter: none; }
 /* 03 — abertura: curva única, fotografia independente do texto. */
 .editorial-home .home-opening { background: var(--editorial-cream); position:relative; }
 .editorial-home .home-opening .hero { height:auto; min-height:0; min-block-size:0; aspect-ratio:2043 / 770; background:#26130c; overflow:hidden; }
@@ -87,7 +87,7 @@ body:has(.editorial-home) .header-contact img { filter: brightness(0) saturate(1
 .editorial-home .courses-techniques { grid-template-columns:1fr; gap:8px; padding-left:18px; }
 .editorial-home .course-photo { width:100%; height:clamp(190px,20vw,280px); object-fit:cover; border-radius:var(--editorial-radius); border-left:4px solid #d9a65c; }
 /* 08 — contato: formulário existente, com fundo escuro e contraste. */
-.editorial-home .contact { padding:var(--editorial-space) 0; background:#2a1b13; color:#fff5eb; }
+.editorial-home .contact { padding:var(--editorial-space) 0; background:var(--header-background); color:var(--ink); }
 .editorial-home .contact .contact-with-form { max-width:1000px; }
 .editorial-home .contact .eyebrow,.editorial-home .contact h2 em { color:var(--editorial-gold); }
 .editorial-home .contact .contact-copy h2 { font-size:clamp(32px,4vw,49px); }
@@ -104,7 +104,7 @@ body:has(.editorial-home) footer { background:#21150f; border-top:1px solid #d8a
  body:has(.editorial-home) .site-header { height:auto; min-height:66px; }
  body:has(.editorial-home) .site-header .header-contact { margin-left:auto; padding:8px 12px; min-height:44px; }
  body:has(.editorial-home) .header-contact span { display:none; }
- body:has(.editorial-home) .site-header .mobile-menu { color:#fff5eb; margin-left:0; }
+ body:has(.editorial-home) .site-header .mobile-menu { color:var(--ink); margin-left:0; }
  body:has(.editorial-home) .mobile-menu-panel { background:#2a1b13; color:#fff5eb; }
  .editorial-home .home-opening .hero { display:flex; flex-direction:column; min-block-size:0; min-height:0; aspect-ratio:auto; }
  .editorial-home .hero-slides { position:relative; inset:auto; height:auto; aspect-ratio:2043 / 770; border:0; border-radius:0; }
