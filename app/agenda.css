@@ -1500,3 +1500,9 @@
   }
 }
 
+
+/* Rodapé público claro, alinhado à navegação do agendamento. */
+.agenda-public .booking-footer, .agenda-public .booking-footer::before { background:var(--header-background); color:var(--ink); }
+.agenda-public .booking-footer :is(p,strong,a) { color:var(--ink); }
+.booking-footer-brand img { filter:none; }
+.booking-footer-social img { filter:brightness(0) saturate(100%) invert(20%) sepia(20%) saturate(900%) hue-rotate(340deg); }
