@@ -28,7 +28,8 @@ export function ImageCarousel({
   const [activeIndex, setActiveIndex] = useState(0);
   const [paused, setPaused] = useState(false);
   const count = Children.count(children);
-  const autoplay = variant === "results" && count > 1;
+  const autoplay = count > 1;
+  const lastInteraction = useRef(0);
 
   function getStep(track: HTMLDivElement) {
     const first = track.firstElementChild as HTMLElement | null;
@@ -41,6 +42,7 @@ export function ImageCarousel({
   function goTo(index: number) {
     const track = trackRef.current;
     if (!track || count === 0) return;
+    lastInteraction.current = Date.now();
     const target = Math.max(0, Math.min(index, count - 1));
     const reducedMotion = window.matchMedia(
       "(prefers-reduced-motion: reduce)",
@@ -83,6 +85,8 @@ export function ImageCarousel({
     if (!autoplay || paused || !carousel || !track) return;
 
     const motion = window.matchMedia("(prefers-reduced-motion: reduce)");
+    const mobile = window.matchMedia("(max-width: 760px)");
+    const hover = window.matchMedia("(hover: hover) and (pointer: fine)");
     let visible = false;
     const observer = new IntersectionObserver(
       ([entry]) => {
@@ -98,7 +102,9 @@ export function ImageCarousel({
         !visible ||
         document.hidden ||
         motion.matches ||
-        carousel.matches(":hover, :focus-within")
+        (variant === "services" && (!mobile.matches || Date.now() - lastInteraction.current < 4000)) ||
+        carousel.matches(":focus-within") ||
+        ((variant === "results" || hover.matches) && carousel.matches(":hover"))
       )
         return;
 
@@ -109,13 +115,13 @@ export function ImageCarousel({
         left: ((current + 1) % count) * step,
         behavior: current >= count - 1 ? "instant" : "smooth",
       });
-    }, 6000);
+    }, variant === "services" ? 4000 : 6000);
 
     return () => {
       observer.disconnect();
       window.clearInterval(timer);
     };
-  }, [autoplay, count, paused]);
+  }, [autoplay, count, paused, variant]);
 
   return (
     <div
@@ -130,6 +136,8 @@ export function ImageCarousel({
         aria-label={label}
         tabIndex={0}
         onScroll={updateActiveIndex}
+        onPointerDown={() => { lastInteraction.current = Date.now(); }}
+        onPointerUp={() => { lastInteraction.current = Date.now(); }}
         onKeyDown={handleKeys}
       >
         {children}
@@ -150,8 +158,7 @@ export function ImageCarousel({
                 </button>
                 <button
                   type="button"
-                  onClick={() => goTo(activeIndex + 1)}
-                  disabled={activeIndex >= count - 1}
+                  onClick={() => goTo((activeIndex + 1) % count)}
                   aria-label={`Próximo: ${label}`}
                   aria-controls={trackId}
                 >
@@ -159,6 +166,17 @@ export function ImageCarousel({
                 </button>
               </div>
             </div>
+          )}
+          {variant === "services" && (
+            <button
+              type="button"
+              className="services-autoplay-toggle"
+              aria-label={paused ? "Retomar troca automática" : "Pausar troca automática"}
+              aria-controls={trackId}
+              onClick={() => setPaused(!paused)}
+            >
+              {paused ? <Play size={16} aria-hidden="true" /> : <Pause size={16} aria-hidden="true" />}
+            </button>
           )}
           {/* Services use swipe and keyboard navigation without pagination marks. */}
           {variant === "results" && (
