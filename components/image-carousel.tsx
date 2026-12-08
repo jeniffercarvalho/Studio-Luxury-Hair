@@ -9,7 +9,7 @@ import {
   type KeyboardEvent,
   type ReactNode,
 } from "react";
-import { ChevronLeft, ChevronRight, Pause, Play } from "lucide-react";
+import { Pause, Play } from "lucide-react";
 
 interface ImageCarouselProps {
   children: ReactNode;
@@ -144,40 +144,6 @@ export function ImageCarousel({
       </div>
       {count > 1 && (
         <>
-          {variant === "services" && (
-            <div className="carousel-controls">
-              <div>
-                <button
-                  type="button"
-                  onClick={() => goTo(activeIndex - 1)}
-                  disabled={activeIndex === 0}
-                  aria-label={`Anterior: ${label}`}
-                  aria-controls={trackId}
-                >
-                  <ChevronLeft size={22} aria-hidden="true" />
-                </button>
-                <button
-                  type="button"
-                  onClick={() => goTo((activeIndex + 1) % count)}
-                  aria-label={`Próximo: ${label}`}
-                  aria-controls={trackId}
-                >
-                  <ChevronRight size={22} aria-hidden="true" />
-                </button>
-              </div>
-            </div>
-          )}
-          {variant === "services" && (
-            <button
-              type="button"
-              className="services-autoplay-toggle"
-              aria-label={paused ? "Retomar troca automática" : "Pausar troca automática"}
-              aria-controls={trackId}
-              onClick={() => setPaused(!paused)}
-            >
-              {paused ? <Play size={16} aria-hidden="true" /> : <Pause size={16} aria-hidden="true" />}
-            </button>
-          )}
           {/* Services use swipe and keyboard navigation without pagination marks. */}
           {variant === "results" && (
             <div
