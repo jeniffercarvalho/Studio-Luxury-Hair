@@ -4,14 +4,14 @@
  * Escopo local: as páginas de agendamento e administração permanecem intactas.
  */
 body:has(.editorial-home) {
-  --editorial-dark: #30241F;
-  --editorial-cream: #F6F0E8;
-  --editorial-gold: #D9BF89;
+  --editorial-dark: #46362F;
+  --editorial-cream: #FAF5EE;
+  --editorial-gold: #E3C58E;
   --editorial-ink: var(--ink);
   --section-brown: var(--editorial-dark);
-  --header-background: #F6F0E8;
-  --ink: #30241F;
-  --benefits-surface: #D8C5B2;
+  --header-background: #FAF5EE;
+  --ink: #46362F;
+  --benefits-surface: #E9DBCA;
   --editorial-space: clamp(36px, 5vw, 70px);
   --editorial-radius: 10px;
   background: var(--editorial-cream);
@@ -53,7 +53,7 @@ body:has(.editorial-home) .header-contact img { filter: none; }
 /* 04 — diferenciais integrados à abertura */
 .editorial-home .home-opening .benefits { background:transparent; padding:0; margin-top:-24px; position:relative; z-index:3; }
 .editorial-home .benefits::before,.editorial-home .benefits::after { display:none; }
-.editorial-home .benefits-grid { background:var(--benefits-surface); border:1px solid #b99c7e60; border-radius:14px; box-shadow:0 12px 25px #30241f25; color:var(--ink); padding:20px 18px; gap:20px; }
+.editorial-home .benefits-grid { background:var(--benefits-surface); border:1px solid #b99c7e60; border-radius:14px; box-shadow:0 12px 25px #46362f25; color:var(--ink); padding:20px 18px; gap:20px; }
 .editorial-home .benefits-grid svg { color:#865b32; flex:none; width:30px;height:30px; }
 .editorial-home .benefits-grid strong,.editorial-home .benefits-grid span { color:var(--ink); font-size:13px; }
 /* 05 — serviços: texto editorial ao lado de quatro cartões fotográficos. */
@@ -64,7 +64,7 @@ body:has(.editorial-home) .header-contact img { filter: none; }
 .editorial-home .services .carousel-track > * { width:calc((100% - 30px)/4); }
 .editorial-home .services .service-card { position:relative; background:var(--editorial-dark); color:#fff8ef; border:0; border-radius:var(--editorial-radius); overflow:hidden; padding:0; text-align:left; box-shadow:none; min-height:clamp(255px,24vw,365px); display:flex; flex-direction:column; justify-content:end; }
 .editorial-home .services .service-card .service-image { position:absolute; inset:0; height:100%; aspect-ratio:auto; border-radius:0; }
-.editorial-home .service-image::after { content:''; position:absolute; inset:0; background:linear-gradient(180deg,transparent 22%,#30241f20 44%,#30241ff5 90%); }
+.editorial-home .service-image::after { content:''; position:absolute; inset:0; background:linear-gradient(180deg,transparent 22%,#46362f20 44%,#46362ff5 90%); }
 .editorial-home .services .service-card h3,.editorial-home .services .service-card p { position:relative; z-index:1; color:#fff8ef; margin:0; padding:0 12px; max-width:none; min-block-size:0; }
 .editorial-home .services .service-card h3 { font-size:clamp(17px,1.6vw,24px); line-height:1.15; }
 .editorial-home .services .service-card p { font:400 12px/1.45 'DM Sans',sans-serif; margin:8px 0 15px; }
@@ -119,7 +119,7 @@ body:has(.editorial-home) footer { background:var(--editorial-dark); border-top:
  .editorial-home .home-opening .hero-copy > p { max-width:34ch; font-size:16px; }
  .editorial-home .hero-copy .button { min-height:44px; padding:10px 15px; font-size:12px; white-space:normal; }
  .editorial-home .hero-discover { margin-left:0; font-size:12px; }
- .editorial-home .hero-slide-controls { bottom:auto; top:auto; bottom:28px; left:4%; background:#30241fb8; }
+ .editorial-home .hero-slide-controls { bottom:auto; top:auto; bottom:28px; left:4%; background:#46362fb8; }
  .editorial-home .benefits-grid { grid-template-columns:1fr 1fr; gap:14px 10px; padding:15px 12px; }
  .editorial-home .benefits-grid > div { gap:9px; justify-content:flex-start; }
  .editorial-home .benefits-grid svg { width:25px;height:25px; }
@@ -305,7 +305,7 @@ body:has(.editorial-home) footer .footer-social img { filter:brightness(0) satur
  .editorial-home .home-opening .hero { position:static; overflow:visible; background:transparent; }
  .editorial-home .home-opening .hero-slides { position:absolute; inset:0; width:100%; height:100%; z-index:-1; }
  .editorial-home .home-opening .hero-image { background-color:var(--editorial-dark); background-blend-mode:normal; }
- .editorial-home .home-opening .hero-image::after { content:""; display:block; position:absolute; inset:0; background:linear-gradient(90deg,var(--editorial-dark) 0%,#30241fe8 24%,#30241f66 43%,transparent 60%),linear-gradient(0deg,var(--editorial-dark),transparent 23%); pointer-events:none; }
+ .editorial-home .home-opening .hero-image::after { content:""; display:block; position:absolute; inset:0; background:linear-gradient(90deg,var(--editorial-dark) 0%,#46362fe8 24%,#46362f66 43%,transparent 60%),linear-gradient(0deg,var(--editorial-dark),transparent 23%); pointer-events:none; }
  .editorial-home .home-opening .hero-content { position:relative; z-index:1; }
  .editorial-home .home-opening .benefits-grid { background:var(--benefits-surface); }
 }
@@ -357,7 +357,7 @@ body:has(.editorial-home) footer .footer-social img { filter:brightness(0) satur
 /* Mobile: dissolve a borda inferior do banner na cor do card, sem ampliar a foto. */
 @media(max-width:760px) {
  .editorial-home .home-opening .hero-image { background-size:100% auto; background-position:center top; }
- .editorial-home .home-opening .hero-image::after { background:linear-gradient(90deg,var(--editorial-dark) 0%,#30241fe8 24%,#30241f66 43%,transparent 60%),linear-gradient(to bottom,transparent 0,transparent 92vw,var(--editorial-dark) 124vw); }
+ .editorial-home .home-opening .hero-image::after { background:linear-gradient(90deg,var(--editorial-dark) 0%,#46362fe8 24%,#46362f66 43%,transparent 60%),linear-gradient(to bottom,transparent 0,transparent 92vw,var(--editorial-dark) 124vw); }
 }
 
 /* Mobile: fotografia do curso até a borda direita da viewport. */
@@ -408,7 +408,7 @@ body:has(.editorial-home) footer .footer-social img { filter:brightness(0) satur
     position: absolute;
     inset: 0;
     pointer-events: none;
-    background: linear-gradient(90deg, var(--editorial-dark) 0%, #493a32 30%, #30241fe8 44%, transparent 54%);
+    background: linear-gradient(90deg, var(--editorial-dark) 0%, #59463b 30%, #46362fe8 44%, transparent 54%);
   }
 }
 .editorial-home .results .comparison { background: var(--editorial-dark); }
@@ -448,3 +448,25 @@ body:has(.editorial-home) footer .footer-social img { filter:brightness(0) satur
 .editorial-home .home-opening .benefits-grid { background:var(--benefits-surface); color:var(--ink); }
 .editorial-home .benefits-grid :is(strong,span) { color:var(--ink); }
 .editorial-home .benefits-grid svg { color:#865b32; }
+
+/* Rodapé: grade compacta, sem margens herdadas das folhas antigas. */
+body:has(.editorial-home) footer { padding:10px 0; min-height:0; background:var(--header-background); }
+body:has(.editorial-home) footer .footer-inner { display:grid; grid-template-columns:auto 1fr 1fr auto; grid-template-areas:"signature location credit social"; align-items:center; justify-items:center; gap:8px 20px; padding:0; margin-block:0; min-height:0; }
+body:has(.editorial-home) footer .footer-signature { margin:0; padding:0; gap:0; justify-self:start; }
+body:has(.editorial-home) footer .luxury-footer-brand { display:block; width:132px; line-height:0; }
+body:has(.editorial-home) footer .luxury-brand-image { display:block; width:100%; height:auto; max-height:44px; object-fit:contain; }
+body:has(.editorial-home) footer .footer-location,body:has(.editorial-home) footer .footer-credit { margin:0; padding:0; border:0; line-height:1.4; font-size:12px; white-space:normal; text-align:center; }
+body:has(.editorial-home) footer .footer-credit { opacity:1; }
+body:has(.editorial-home) footer .footer-social { margin:0; padding:0; gap:5px; justify-self:end; }
+body:has(.editorial-home) footer .footer-social a { width:32px; height:32px; }
+@media(max-width:760px) {
+  body:has(.editorial-home) footer { padding:8px 0; }
+  body:has(.editorial-home) footer .footer-inner { grid-template-columns:minmax(0,1fr) minmax(0,1fr); grid-template-areas:"signature social" "location credit"; gap:4px 8px; }
+  body:has(.editorial-home) footer .footer-signature { justify-self:center; }
+  body:has(.editorial-home) footer .luxury-footer-brand { width:110px; }
+  body:has(.editorial-home) footer .luxury-brand-image { max-height:37px; }
+  body:has(.editorial-home) footer .footer-social { justify-self:center; }
+  body:has(.editorial-home) footer .footer-social a { width:32px; height:32px; }
+  body:has(.editorial-home) footer .footer-location,body:has(.editorial-home) footer .footer-credit { font-size:11px; }
+  body:has(.editorial-home) footer .footer-credit strong { display:block; }
+}
