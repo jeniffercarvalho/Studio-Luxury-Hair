@@ -1,6 +1,5 @@
 import type { Metadata } from "next";
-import { CalendarDays, Clock3 } from "lucide-react";
-import Link from "next/link";
+import { CalendarDays, Clock3, ShieldCheck } from "lucide-react";
 import { AgendaNotice, AgendaShell } from "@/components/agenda-shell";
 import { BookingWizard } from "@/components/booking-wizard";
 import { servicesForBooking, slotLabel, upcomingSlots } from "@/lib/agenda";
@@ -90,18 +89,10 @@ export default async function BookingPage({
           <p>
             Desenvolvido por <strong>SD Soluções Digitais</strong>
           </p>
-          <Link
-            className="booking-footer-brand"
-            href="/"
-            aria-label="Studio Luxury Hair, início"
-          >
-            <img
-              src="/images/studio-luxury-hair-logo-transparente.webp"
-              alt="Studio Luxury Hair"
-              width={1600}
-              height={533}
-            />
-          </Link>
+          <p className="booking-footer-brand" style={{ display: "flex", alignItems: "center", justifyContent: "center", gap: 6, margin: 0 }}>
+            <ShieldCheck size={17} aria-hidden="true" style={{ flexShrink: 0 }} />
+            <span>Conexão segura · HTTPS</span>
+          </p>
           <div className="booking-footer-links">
             <a
               className="booking-footer-social"
