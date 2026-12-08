@@ -658,3 +658,12 @@ body:has(.editorial-home) footer .footer-social { justify-self:end; margin:0; }
  .editorial-home .home-opening .hero-image::before { mask-image:linear-gradient(90deg,#000 0%,#000 30%,transparent 48%); -webkit-mask-image:linear-gradient(90deg,#000 0%,#000 30%,transparent 48%); }
  .editorial-home .home-opening .hero-image::after { background:linear-gradient(to bottom,transparent 0,transparent 92vw,#594136 124vw); }
 }
+
+/* Navegação clara, em continuidade com o rodapé. */
+body:has(.editorial-home) .site-header,
+body:has(.editorial-home) .mobile-menu-panel { background:var(--header-background); color:var(--ink); }
+body:has(.editorial-home) .site-header { border-bottom-color:#b69a7840; }
+body:has(.editorial-home) .site-header :is(.desktop-nav a,.header-contact,.mobile-menu,.mobile-menu-panel a) { color:var(--ink); }
+body:has(.editorial-home) .site-header .brand .luxury-brand-image { filter:none; }
+body:has(.editorial-home) .site-header .header-contact img { filter:brightness(0) saturate(100%) invert(25%) sepia(20%) saturate(700%) hue-rotate(335deg); }
+body:has(.editorial-home) .site-header :is(a,button):focus-visible { outline-color:var(--palette-wood); }
