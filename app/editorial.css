@@ -355,3 +355,10 @@ body:has(.editorial-home) footer .footer-social img { filter:brightness(0) satur
  .editorial-home .home-opening .hero-image { background-size:100% auto; background-position:center top; }
  .editorial-home .home-opening .hero-image::after { background:linear-gradient(90deg,var(--editorial-dark) 0%,#35231be8 24%,#35231b66 43%,transparent 60%),linear-gradient(to bottom,transparent 0,transparent 92vw,var(--editorial-dark) 124vw); }
 }
+
+/* Mobile: fotografia do curso até a borda direita da viewport. */
+@media (max-width:760px) {
+ .editorial-home .courses > .container { width:100%; max-width:none; margin-inline:0; padding-inline:16px 0; box-sizing:border-box; }
+ .editorial-home .courses > .container > :not(.course-photo-frame) { margin-right:16px; }
+ .editorial-home .courses .course-photo-frame { width:100%; max-width:none; margin:0; justify-self:stretch; box-sizing:border-box; }
+}
