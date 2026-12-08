@@ -274,3 +274,10 @@ body:has(.editorial-home) footer .footer-social img { filter:brightness(0) satur
 .editorial-home .contact .contact-copy h2 { color:#fff7ee; }
 .editorial-home .contact .contact-copy h2 em { color:var(--editorial-gold); }
 .editorial-home .contact .contact-copy p { color:#fff5e9; }
+
+/* Resultados sem indicadores visuais; curso alinhado à borda direita. */
+.editorial-home .results .carousel-dots,.editorial-home .results .carousel-dots:not(:focus-within) { display:none; }
+@media(min-width:761px) {
+ .editorial-home .courses > .container { width:100%; max-width:none; margin-inline:0; padding-left:clamp(24px,8vw,140px); padding-right:0; box-sizing:border-box; }
+ .editorial-home .courses .course-photo-frame { width:100%; max-width:none; margin:0; justify-self:stretch; }
+}
