@@ -4,10 +4,11 @@
  * Escopo local: as páginas de agendamento e administração permanecem intactas.
  */
 body:has(.editorial-home) {
-  --editorial-dark: #35231B;
+  --editorial-dark: var(--brown);
   --editorial-cream: #FFF3EC;
   --editorial-gold: #C99B58;
-  --editorial-ink: #35231B;
+  --editorial-ink: var(--ink);
+  --section-brown: var(--brown);
   --editorial-space: clamp(36px, 5vw, 70px);
   --editorial-radius: 10px;
   background: var(--editorial-cream);
@@ -31,7 +32,7 @@ body:has(.editorial-home) .site-header .header-contact { display:flex; width:aut
 body:has(.editorial-home) .header-contact img { filter: none; }
 /* 03 — abertura: curva única, fotografia independente do texto. */
 .editorial-home .home-opening { background: var(--editorial-cream); position:relative; }
-.editorial-home .home-opening .hero { height:auto; min-height:0; min-block-size:0; aspect-ratio:2043 / 770; background:#26130c; overflow:hidden; }
+.editorial-home .home-opening .hero { height:auto; min-height:0; min-block-size:0; aspect-ratio:2043 / 770; background:var(--editorial-dark); overflow:hidden; }
 .editorial-home .home-opening .hero::before,.editorial-home .home-opening .hero::after { display:none; }
 .editorial-home .hero-slides { inset:0; border:0; border-radius:0; overflow:hidden; }
 .editorial-home .home-opening .hero-image { background:var(--slide-image) center / 100% auto no-repeat; }
@@ -49,7 +50,7 @@ body:has(.editorial-home) .header-contact img { filter: none; }
 /* 04 — diferenciais integrados à abertura */
 .editorial-home .home-opening .benefits { background:transparent; padding:0; margin-top:-24px; position:relative; z-index:3; }
 .editorial-home .benefits::before,.editorial-home .benefits::after { display:none; }
-.editorial-home .benefits-grid { background:#493328; border:1px solid #c99a6260; border-radius:14px; box-shadow:0 12px 25px #40241531; color:#fff8ef; padding:20px 18px; gap:20px; }
+.editorial-home .benefits-grid { background:var(--editorial-dark); border:1px solid #c99a6260; border-radius:14px; box-shadow:0 12px 25px #40241531; color:#fff8ef; padding:20px 18px; gap:20px; }
 .editorial-home .benefits-grid svg { color:#efbc70; flex:none; width:30px;height:30px; }
 .editorial-home .benefits-grid strong,.editorial-home .benefits-grid span { color:#fff8ef; font-size:13px; }
 /* 05 — serviços: texto editorial ao lado de quatro cartões fotográficos. */
@@ -60,7 +61,7 @@ body:has(.editorial-home) .header-contact img { filter: none; }
 .editorial-home .services .carousel-track > * { width:calc((100% - 30px)/4); }
 .editorial-home .services .service-card { position:relative; background:var(--editorial-dark); color:#fff8ef; border:0; border-radius:var(--editorial-radius); overflow:hidden; padding:0; text-align:left; box-shadow:none; min-height:clamp(255px,24vw,365px); display:flex; flex-direction:column; justify-content:end; }
 .editorial-home .services .service-card .service-image { position:absolute; inset:0; height:100%; aspect-ratio:auto; border-radius:0; }
-.editorial-home .service-image::after { content:''; position:absolute; inset:0; background:linear-gradient(180deg,transparent 22%,#24140f20 44%,#24140ff5 90%); }
+.editorial-home .service-image::after { content:''; position:absolute; inset:0; background:linear-gradient(180deg,transparent 22%,#75482e20 44%,#75482ef5 90%); }
 .editorial-home .services .service-card h3,.editorial-home .services .service-card p { position:relative; z-index:1; color:#fff8ef; margin:0; padding:0 12px; max-width:none; min-block-size:0; }
 .editorial-home .services .service-card h3 { font-size:clamp(17px,1.6vw,24px); line-height:1.15; }
 .editorial-home .services .service-card p { font:400 12px/1.45 'DM Sans',sans-serif; margin:8px 0 15px; }
@@ -115,7 +116,7 @@ body:has(.editorial-home) footer { background:var(--editorial-dark); border-top:
  .editorial-home .home-opening .hero-copy > p { max-width:34ch; font-size:16px; }
  .editorial-home .hero-copy .button { min-height:44px; padding:10px 15px; font-size:12px; white-space:normal; }
  .editorial-home .hero-discover { margin-left:0; font-size:12px; }
- .editorial-home .hero-slide-controls { bottom:auto; top:auto; bottom:28px; left:4%; background:#241710b8; }
+ .editorial-home .hero-slide-controls { bottom:auto; top:auto; bottom:28px; left:4%; background:#75482eb8; }
  .editorial-home .benefits-grid { grid-template-columns:1fr 1fr; gap:14px 10px; padding:15px 12px; }
  .editorial-home .benefits-grid > div { gap:9px; justify-content:flex-start; }
  .editorial-home .benefits-grid svg { width:25px;height:25px; }
@@ -202,7 +203,7 @@ body:has(.editorial-home) footer .footer-social { justify-self:center; }
 /* 13 — abertura mobile em duas colunas, com a foto junto ao texto.
  * A imagem mantém proporção natural; apenas as laterais do cenário são recortadas. */
 @media (max-width:760px) {
- .editorial-home .home-opening .hero { display:block; position:relative; background:#26130c; min-height:0; }
+ .editorial-home .home-opening .hero { display:block; position:relative; background:var(--editorial-dark); min-height:0; }
  .editorial-home .hero-slides { position:absolute; inset:0 0 auto; width:100%; height:clamp(225px,63vw,440px); aspect-ratio:auto; }
  .editorial-home .home-opening .hero-image { background-size:auto 100%; background-position:60% top; }
  .editorial-home .home-opening .hero-content { position:relative; width:92%; padding:22px 0 48px; }
@@ -234,7 +235,7 @@ body:has(.editorial-home) footer .footer-social { justify-self:center; }
 /* 15 — banners verticais próprios para celular; sem zoom ou corte dos cabelos.
  * O carrossel usa as versões horizontais somente em telas maiores. */
 @media(max-width:600px) {
- .editorial-home .home-opening .hero { --mobile-banner-height:108vw; background:#26130c; }
+ .editorial-home .home-opening .hero { --mobile-banner-height:108vw; background:var(--editorial-dark); }
  .editorial-home .hero-slides { height:var(--mobile-banner-height); aspect-ratio:auto; }
  .editorial-home .home-opening .hero-image { background:var(--slide-portrait) center top / 100% auto no-repeat; }
  .editorial-home .home-opening .hero-content { padding:0; }
@@ -301,7 +302,7 @@ body:has(.editorial-home) footer .footer-social img { filter:brightness(0) satur
  .editorial-home .home-opening .hero { position:static; overflow:visible; background:transparent; }
  .editorial-home .home-opening .hero-slides { position:absolute; inset:0; width:100%; height:100%; z-index:-1; }
  .editorial-home .home-opening .hero-image { background-color:var(--editorial-dark); background-blend-mode:normal; }
- .editorial-home .home-opening .hero-image::after { content:""; display:block; position:absolute; inset:0; background:linear-gradient(90deg,var(--editorial-dark) 0%,#35231be8 24%,#35231b66 43%,transparent 60%),linear-gradient(0deg,var(--editorial-dark),transparent 23%); pointer-events:none; }
+ .editorial-home .home-opening .hero-image::after { content:""; display:block; position:absolute; inset:0; background:linear-gradient(90deg,var(--editorial-dark) 0%,#75482ee8 24%,#75482e66 43%,transparent 60%),linear-gradient(0deg,var(--editorial-dark),transparent 23%); pointer-events:none; }
  .editorial-home .home-opening .hero-content { position:relative; z-index:1; }
  .editorial-home .home-opening .benefits-grid { background:var(--editorial-dark); }
 }
@@ -353,7 +354,7 @@ body:has(.editorial-home) footer .footer-social img { filter:brightness(0) satur
 /* Mobile: dissolve a borda inferior do banner na cor do card, sem ampliar a foto. */
 @media(max-width:760px) {
  .editorial-home .home-opening .hero-image { background-size:100% auto; background-position:center top; }
- .editorial-home .home-opening .hero-image::after { background:linear-gradient(90deg,var(--editorial-dark) 0%,#35231be8 24%,#35231b66 43%,transparent 60%),linear-gradient(to bottom,transparent 0,transparent 92vw,var(--editorial-dark) 124vw); }
+ .editorial-home .home-opening .hero-image::after { background:linear-gradient(90deg,var(--editorial-dark) 0%,#75482ee8 24%,#75482e66 43%,transparent 60%),linear-gradient(to bottom,transparent 0,transparent 92vw,var(--editorial-dark) 124vw); }
 }
 
 /* Mobile: fotografia do curso até a borda direita da viewport. */
@@ -391,3 +392,51 @@ body:has(.editorial-home) footer .footer-social img { filter:brightness(0) satur
 /* Oculta indicadores de serviços em qualquer largura, inclusive estados de foco. */
 .editorial-home .services .image-carousel--services .carousel-dots,
 .editorial-home .services .image-carousel--services .carousel-dots:not(:focus-within) { display:none !important; }
+
+/* Paleta recuperada do histórico (97c5678): marrom #75482e.
+ * A fotografia mantém o enquadramento e a cor natural dos fios. */
+.editorial-home .home-opening .hero-image {
+  background-color: var(--editorial-dark);
+}
+@media (min-width: 761px) {
+  .editorial-home .home-opening .hero-image::after {
+    content: "";
+    display: block;
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    background: linear-gradient(90deg, var(--editorial-dark) 0%, #75482ee8 23%, #75482e99 36%, transparent 55%);
+  }
+}
+.editorial-home .results .comparison { background: var(--editorial-dark); }
+.editorial-home .results .comparison-label.before { background: var(--ink); }
+.editorial-home .contact { color: #fff7ee; }
+
+@media (max-width: 760px) {
+  .editorial-home .services .section-heading,
+  .editorial-home .courses .section-heading {
+    width: 100%;
+    max-width: 650px;
+    justify-self: center;
+    text-align: center;
+  }
+  .editorial-home .services .section-heading p,
+  .editorial-home .courses .section-heading p { margin-inline: auto; }
+  .editorial-home .services .services-cta {
+    width: 100%;
+    max-width: 100%;
+    margin-inline: auto;
+    justify-self: center;
+    text-align: center;
+    align-items: center;
+  }
+  .editorial-home .courses > .container > .section-heading,
+  .editorial-home .courses > .container > .courses-content {
+    width: calc(100% - 16px);
+    margin-inline: 0;
+    justify-self: start;
+  }
+  .editorial-home .courses .courses-content { justify-items: center; text-align: center; }
+  .editorial-home .courses .courses-techniques { width: max-content; max-width: 100%; margin-inline: auto; text-align: left; }
+  .editorial-home .courses .courses-content .button { justify-self: center; margin-inline: auto; }
+}
