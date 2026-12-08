@@ -1506,3 +1506,93 @@
 .agenda-public .booking-footer :is(p,strong,a) { color:var(--ink); }
 .booking-footer-brand img { filter:none; }
 .booking-footer-social img { filter:brightness(0) saturate(100%) invert(20%) sepia(20%) saturate(900%) hue-rotate(340deg); }
+
+
+ 
+/* Agendamento público: paleta compartilhada visualmente com a página inicial.
+   Escopo exclusivo desta rota; não interfere na agenda administrativa. */
+.agenda-public:has(.booking-main) {
+  --agenda-background: #F7F2EA;
+  --header-background: #F7F2EA;
+  --ink: #594136;
+  --muted: #594136;
+  --brown: #805033;
+  --section-brown: #805033;
+  --booking-cream: #F7F2EA;
+  --booking-beige: #E5D5C3;
+  --booking-caramel: #B69A78;
+  --booking-ivory: #FFF8EF;
+  --booking-gold: #FFE1A6;
+}
+body:has(.booking-main) { background: #F7F2EA; }
+.agenda-public:has(.booking-main) .agenda-nav {
+  background: var(--booking-cream);
+  border-color: #B69A7840;
+}
+.agenda-public .booking-nav-links [aria-current="page"] { border-color: var(--brown); }
+.agenda-public .booking-nav-contact { border-color: var(--booking-caramel); }
+.agenda-public .agenda-intro { color: var(--booking-ivory); }
+.agenda-public .agenda-intro :is(h1 em,.agenda-kicker,.booking-timezone svg) { color: var(--booking-gold); }
+.agenda-public .booking-gold-rule { background: var(--booking-gold); }
+.agenda-public .agenda-card {
+  background: var(--booking-cream);
+  border-color: #B69A7866;
+  box-shadow: 0 12px 40px #59413614;
+}
+.agenda-public .booking-reservation :is(h2,.booking-step-title) { color: var(--ink); font-weight: 600; }
+.agenda-public .booking-reservation .booking-choice strong { font-weight: 600; }
+.agenda-public :is(.agenda-card-heading svg,.booking-choice > svg,.booking-desktop-notice svg) { color: var(--brown); }
+.agenda-public .booking-steps li { color: var(--ink); }
+.agenda-public .booking-steps li + li::before { border-color: var(--booking-caramel); }
+.agenda-public .booking-steps li > span { background: var(--booking-cream); border-color: var(--booking-caramel); }
+.agenda-public .booking-steps li:is([aria-current],[data-done="true"]) > span { background: var(--brown); border-color: var(--brown); color: var(--booking-ivory); }
+.agenda-public .booking-steps li[aria-current] { font-weight: 700; }
+.agenda-public :is(.booking-choice,.booking-time) {
+  background: #FFF8EF;
+  border-color: var(--booking-caramel);
+  transition: background-color .2s, border-color .2s, box-shadow .2s;
+}
+.agenda-public :is(.booking-choice,.booking-time):has(:checked) {
+  background: var(--booking-beige);
+  border-color: var(--brown);
+  color: var(--ink);
+  box-shadow: inset 0 0 0 1px var(--brown);
+}
+.agenda-public .booking-choice:has(:checked) :is(small,svg) { color: var(--ink); }
+.agenda-public .booking-choice:has(:checked)::after { border-color: var(--brown); }
+.agenda-public .agenda-form :is(input,select) { background: #FFF8EF; border-color: var(--booking-caramel); color: var(--ink); }
+.agenda-public :is(.agenda-empty,.booking-desktop-notice,.agenda-notice:not(.agenda-success)) { background: var(--booking-beige); color: var(--ink); }
+.agenda-public .booking-actions .agenda-primary { background: var(--brown); color: var(--booking-ivory); border-color: var(--brown); border-radius: 999px; text-align: center; }
+.agenda-public .booking-actions .agenda-primary:hover:not(:disabled) { background: #633B28; }
+.agenda-public .agenda-outline { color: var(--brown); border-color: var(--brown); border-radius: 999px; }
+.agenda-public :is(a,button,input,select):focus-visible,
+.agenda-public :is(.booking-choice,.booking-time):has(:focus-visible) { outline-color: var(--brown); }
+.agenda-public .booking-footer { background: var(--booking-cream); border-color: #B69A7840; color: var(--ink); }
+.agenda-public .booking-footer::before { background: var(--booking-cream); }
+/* Fotografia existente, com degradê quente para leitura sem esconder o salão. */
+@media (min-width: 1024px) {
+  .agenda-public .agenda-booking { background: var(--booking-cream); }
+  .agenda-public .agenda-booking::before {
+    background-image: linear-gradient(270deg,#594136e6 0%,#805033b8 19%,#80503340 32%,transparent 43%,#F7F2EA70 53%,#F7F2EAF2 72%,#F7F2EA 100%),url("/images/agenda-salao-desktop.webp");
+    background-position: center, 42% 28%;
+    background-size: cover;
+  }
+  .agenda-public .booking-reservation .agenda-card { padding: clamp(24px,3vw,42px); }
+}
+@media (max-width: 760px) {
+  .agenda-public .agenda-intro { background: none; }
+  .agenda-public .agenda-intro::before {
+    background-image: linear-gradient(90deg,#594136ee 0%,#805033a8 40%,transparent 76%),url("/images/agenda-salao-mel.webp");
+    background-position: center,right top;
+    background-size: cover;
+  }
+  .agenda-public .booking-reservation .agenda-card { background: transparent; box-shadow: none; }
+  .agenda-public .booking-choice:has(:checked)::after { background: var(--brown); color: var(--booking-ivory); }
+  .agenda-public .booking-mobile-menu nav { background: var(--booking-cream); border-color: var(--booking-caramel); }
+}
+@media (hover:hover) {
+  .agenda-public :is(.booking-choice,.booking-time):hover { border-color: var(--brown); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .agenda-public :is(.booking-choice,.booking-time) { transition: none; }
+}
