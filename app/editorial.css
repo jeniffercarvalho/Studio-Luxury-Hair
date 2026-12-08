@@ -308,3 +308,21 @@ body:has(.editorial-home) footer .footer-social img { filter:brightness(0) satur
 @media (max-width:600px) {
  .editorial-home .home-opening .hero-image { background-size:cover; background-position:center; }
 }
+
+/* Mobile — composição fluida, centralizada no espaço disponível. */
+@media (max-width:760px) {
+ .editorial-home .home-opening { min-height:calc(100svh - 66px); justify-content:space-between; padding-bottom:clamp(12px,3vw,22px); }
+ .editorial-home .home-opening .hero { flex:1 0 auto; display:flex; align-items:stretch; justify-content:center; }
+ .editorial-home .home-opening .hero-content { display:flex; flex:1; align-items:center; height:auto; width:92%; margin-inline:auto; padding:clamp(24px,5svh,48px) 0; }
+ .editorial-home .hero-copy { min-height:0; padding:0; width:100%; justify-content:center; }
+ .editorial-home .hero .hero-kicker { width:47%; max-width:47%; font-size:clamp(9px,2.35vw,13px); line-height:1.45; }
+ .editorial-home .hero h1 { width:47%; max-width:47%; font-size:clamp(24px,7vw,48px); line-height:1.08; margin:12px 0 16px; letter-spacing:-.035em; }
+ .editorial-home .home-opening .hero-copy > p { width:45%; max-width:45%; min-height:0; font-size:clamp(13px,3.55vw,21px); line-height:1.48; margin:0; text-wrap:pretty; }
+ .editorial-home .hero-copy .button, .editorial-home .hero-discover { align-self:flex-start; max-width:46%; width:max-content; min-height:44px; font-size:clamp(11px,3vw,15px); line-height:1.25; padding:9px 10px; }
+ .editorial-home .hero-copy .button { margin-top:clamp(24px,6svh,64px); }
+ .editorial-home .hero-discover { margin:10px 0 0; }
+ .editorial-home .home-opening .benefits { margin-top:0; width:100%; }
+ .editorial-home .benefits-grid { width:92%; margin-inline:auto; box-sizing:border-box; }
+ .editorial-home .home-opening .hero-image { background-image:var(--slide-portrait,var(--slide-image)); background-size:cover; background-position:right center; }
+}
+@media(max-width:340px) { .editorial-home .hero h1 { font-size:22px; } .editorial-home .home-opening .hero-copy > p { font-size:12px; } .editorial-home .hero-copy .button,.editorial-home .hero-discover { max-width:48%; font-size:11px; } }
