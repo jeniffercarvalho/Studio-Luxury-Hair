@@ -1666,3 +1666,53 @@ body:has(.booking-main) { background: #F7F2EA; }
     box-shadow: 0 14px 48px #39251c40;
   }
 }
+
+/* Reserva editorial: hierarquia e legibilidade sem modificar o fluxo de dados. */
+.agenda-public:has(.booking-main) .agenda-intro h1 {
+  font-family: var(--heading-font); font-weight: 600; letter-spacing: -.035em; line-height: .98;
+  color: #FFF8EF; text-shadow: 0 2px 18px #30201570;
+}
+.agenda-public:has(.booking-main) .agenda-intro h1 em { font-style: italic; color: #FFE1A6; }
+.agenda-public:has(.booking-main) .agenda-intro .agenda-kicker { letter-spacing: .16em; font-weight: 600; color: #FFE1A6; }
+.agenda-public:has(.booking-main) .agenda-intro h1 + .booking-gold-rule + p { color: #FFF8EF; font-weight: 400; }
+.agenda-public:has(.booking-main) .booking-reservation .agenda-card h2 {
+  font-family: var(--heading-font); font-weight: 600; letter-spacing: -.025em; line-height: 1.05;
+}
+.agenda-public:has(.booking-main) .agenda-card-heading { align-items: center; gap: 10px; }
+.agenda-public:has(.booking-main) .booking-steps { border: 0; }
+.agenda-public:has(.booking-main) .booking-steps li { font-weight: 500; font-size: .78rem; }
+.agenda-public:has(.booking-main) .booking-steps li[aria-current] { color: #805033; font-weight: 700; }
+.agenda-public:has(.booking-main) .booking-steps li > span { font-weight: 600; }
+.agenda-public:has(.booking-main) .booking-step-title { font-size: 1.1rem; font-weight: 650; letter-spacing: -.015em; }
+.agenda-public:has(.booking-main) .booking-choice {
+  background: #F7F2EA; border-color: #B69A78; border-radius: 10px;
+}
+.agenda-public:has(.booking-main) .booking-choice:has(:checked) {
+  background: #E5D5C3; border-color: #805033; color: #594136; box-shadow: inset 0 0 0 1px #805033;
+}
+.agenda-public:has(.booking-main) .booking-choice:has(:checked) :is(strong,small,svg) { color: #594136; }
+.agenda-public:has(.booking-main) .booking-choice:has(:checked)::after { border-color: #805033; }
+.agenda-public:has(.booking-main) .booking-choice strong { font-weight: 700; letter-spacing: -.01em; }
+.agenda-public:has(.booking-main) .booking-choice small { color: #594136; }
+.agenda-public:has(.booking-main) .booking-actions .agenda-primary { min-height: 44px; padding-inline: 24px; font-weight: 700; }
+.agenda-public:has(.booking-main) .booking-desktop-notice { border-left: 2px solid #B69A78; background: #F7F2EA; }
+.agenda-public:has(.booking-main) .booking-footer-brand { font-size: .78rem; font-weight: 500; }
+@media (min-width: 761px) {
+  .agenda-public:has(.booking-main) .agenda-intro h1 { font-size: clamp(2.8rem,5vw,4.9rem); }
+  .agenda-public:has(.booking-main) .agenda-intro h1 + .booking-gold-rule + p { font-size: clamp(1rem,1.25vw,1.15rem); max-width: 35ch; }
+  .agenda-public:has(.booking-main) .booking-reservation { width: min(calc(100% - 40px),640px); margin-inline: auto; align-self: center; }
+  .agenda-public:has(.booking-main) .booking-reservation .agenda-card { padding: clamp(22px,3vw,38px); border-radius: 18px; }
+  .agenda-public:has(.booking-main) .booking-reservation .agenda-card h2 { font-size: clamp(1.9rem,3vw,2.6rem); }
+  .agenda-public:has(.booking-main) .booking-service-grid { gap: 10px; }
+  .agenda-public:has(.booking-main) .booking-choice { min-height: 84px; padding: 12px 30px 12px 12px; }
+  .agenda-public:has(.booking-main) .booking-actions .agenda-primary { min-width: 140px; }
+}
+@media (max-width: 760px) {
+  .agenda-public:has(.booking-main) .agenda-intro h1 { font-size: clamp(1.5rem,7vw,2.35rem); }
+  .agenda-public:has(.booking-main) .booking-choice:has(:checked)::after { background: #805033; color: #FFF8EF; }
+  .agenda-public:has(.booking-main) .booking-footer-brand { font-size: .6875rem; justify-self: start; }
+  .agenda-public:has(.booking-main) .booking-choice strong { font-size: clamp(.8rem,3.4vw,1rem); }
+}
+@media (max-width: 760px) and (max-height: 680px) {
+  .agenda-public:has(.booking-main) .agenda-intro h1 { font-size: clamp(1.3rem,6vw,1.85rem); }
+}
