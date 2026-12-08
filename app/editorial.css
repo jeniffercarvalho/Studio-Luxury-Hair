@@ -4,11 +4,14 @@
  * Escopo local: as páginas de agendamento e administração permanecem intactas.
  */
 body:has(.editorial-home) {
-  --editorial-dark: var(--brown);
-  --editorial-cream: #FFF3EC;
-  --editorial-gold: #C99B58;
+  --editorial-dark: #30241F;
+  --editorial-cream: #F6F0E8;
+  --editorial-gold: #D9BF89;
   --editorial-ink: var(--ink);
-  --section-brown: var(--brown);
+  --section-brown: var(--editorial-dark);
+  --header-background: #F6F0E8;
+  --ink: #30241F;
+  --benefits-surface: #D8C5B2;
   --editorial-space: clamp(36px, 5vw, 70px);
   --editorial-radius: 10px;
   background: var(--editorial-cream);
@@ -22,8 +25,8 @@ body:has(.editorial-home) {
 .editorial-home .section-heading h2 { display: block; margin: 10px 0 14px; font-size: clamp(29px, 3.4vw, 49px); }
 .editorial-home .section-heading h2::before,.editorial-home .section-heading h2::after { display:none; }
 .editorial-home .section-heading p { margin: 0; font: 400 15px/1.65 'DM Sans', sans-serif; }
-.editorial-home .button { min-height: 44px; border-radius: 999px; padding: 10px 19px; font-size: 13px; font-weight: 700; color: #28180e; border: 1px solid #daa65b; background: linear-gradient(145deg,#f2d8ae,#c99b58); }
-.editorial-home .button:hover { background: #e5bc83; color:#28180e; }
+.editorial-home .button { min-height: 44px; border-radius: 999px; padding: 10px 19px; font-size: 13px; font-weight: 700; color: #28180e; border: 1px solid #daa65b; background: linear-gradient(145deg,#ead6ac,#d9bf89); }
+.editorial-home .button:hover { background: #e5cfa3; color:#28180e; }
 /* 02 — navegação */
 body:has(.editorial-home) .site-header { background: var(--header-background); color: var(--ink); height: 76px; border-bottom: 1px solid #a47c453d; }
 body:has(.editorial-home) .brand .luxury-brand-image { mix-blend-mode: normal; filter: none; width: clamp(145px,17vw,205px); }
@@ -50,9 +53,9 @@ body:has(.editorial-home) .header-contact img { filter: none; }
 /* 04 — diferenciais integrados à abertura */
 .editorial-home .home-opening .benefits { background:transparent; padding:0; margin-top:-24px; position:relative; z-index:3; }
 .editorial-home .benefits::before,.editorial-home .benefits::after { display:none; }
-.editorial-home .benefits-grid { background:var(--editorial-dark); border:1px solid #c99a6260; border-radius:14px; box-shadow:0 12px 25px #40241531; color:#fff8ef; padding:20px 18px; gap:20px; }
-.editorial-home .benefits-grid svg { color:#efbc70; flex:none; width:30px;height:30px; }
-.editorial-home .benefits-grid strong,.editorial-home .benefits-grid span { color:#fff8ef; font-size:13px; }
+.editorial-home .benefits-grid { background:var(--benefits-surface); border:1px solid #b99c7e60; border-radius:14px; box-shadow:0 12px 25px #30241f25; color:var(--ink); padding:20px 18px; gap:20px; }
+.editorial-home .benefits-grid svg { color:#865b32; flex:none; width:30px;height:30px; }
+.editorial-home .benefits-grid strong,.editorial-home .benefits-grid span { color:var(--ink); font-size:13px; }
 /* 05 — serviços: texto editorial ao lado de quatro cartões fotográficos. */
 .editorial-home .services { padding: var(--editorial-space) 0; background:var(--editorial-cream); }
 .editorial-home .services > .container { display:grid; grid-template-columns:minmax(0, .78fr) minmax(0, 2.2fr); gap:24px; align-items:center; }
@@ -61,7 +64,7 @@ body:has(.editorial-home) .header-contact img { filter: none; }
 .editorial-home .services .carousel-track > * { width:calc((100% - 30px)/4); }
 .editorial-home .services .service-card { position:relative; background:var(--editorial-dark); color:#fff8ef; border:0; border-radius:var(--editorial-radius); overflow:hidden; padding:0; text-align:left; box-shadow:none; min-height:clamp(255px,24vw,365px); display:flex; flex-direction:column; justify-content:end; }
 .editorial-home .services .service-card .service-image { position:absolute; inset:0; height:100%; aspect-ratio:auto; border-radius:0; }
-.editorial-home .service-image::after { content:''; position:absolute; inset:0; background:linear-gradient(180deg,transparent 22%,#75482e20 44%,#75482ef5 90%); }
+.editorial-home .service-image::after { content:''; position:absolute; inset:0; background:linear-gradient(180deg,transparent 22%,#30241f20 44%,#30241ff5 90%); }
 .editorial-home .services .service-card h3,.editorial-home .services .service-card p { position:relative; z-index:1; color:#fff8ef; margin:0; padding:0 12px; max-width:none; min-block-size:0; }
 .editorial-home .services .service-card h3 { font-size:clamp(17px,1.6vw,24px); line-height:1.15; }
 .editorial-home .services .service-card p { font:400 12px/1.45 'DM Sans',sans-serif; margin:8px 0 15px; }
@@ -116,7 +119,7 @@ body:has(.editorial-home) footer { background:var(--editorial-dark); border-top:
  .editorial-home .home-opening .hero-copy > p { max-width:34ch; font-size:16px; }
  .editorial-home .hero-copy .button { min-height:44px; padding:10px 15px; font-size:12px; white-space:normal; }
  .editorial-home .hero-discover { margin-left:0; font-size:12px; }
- .editorial-home .hero-slide-controls { bottom:auto; top:auto; bottom:28px; left:4%; background:#75482eb8; }
+ .editorial-home .hero-slide-controls { bottom:auto; top:auto; bottom:28px; left:4%; background:#30241fb8; }
  .editorial-home .benefits-grid { grid-template-columns:1fr 1fr; gap:14px 10px; padding:15px 12px; }
  .editorial-home .benefits-grid > div { gap:9px; justify-content:flex-start; }
  .editorial-home .benefits-grid svg { width:25px;height:25px; }
@@ -302,9 +305,9 @@ body:has(.editorial-home) footer .footer-social img { filter:brightness(0) satur
  .editorial-home .home-opening .hero { position:static; overflow:visible; background:transparent; }
  .editorial-home .home-opening .hero-slides { position:absolute; inset:0; width:100%; height:100%; z-index:-1; }
  .editorial-home .home-opening .hero-image { background-color:var(--editorial-dark); background-blend-mode:normal; }
- .editorial-home .home-opening .hero-image::after { content:""; display:block; position:absolute; inset:0; background:linear-gradient(90deg,var(--editorial-dark) 0%,#75482ee8 24%,#75482e66 43%,transparent 60%),linear-gradient(0deg,var(--editorial-dark),transparent 23%); pointer-events:none; }
+ .editorial-home .home-opening .hero-image::after { content:""; display:block; position:absolute; inset:0; background:linear-gradient(90deg,var(--editorial-dark) 0%,#30241fe8 24%,#30241f66 43%,transparent 60%),linear-gradient(0deg,var(--editorial-dark),transparent 23%); pointer-events:none; }
  .editorial-home .home-opening .hero-content { position:relative; z-index:1; }
- .editorial-home .home-opening .benefits-grid { background:var(--editorial-dark); }
+ .editorial-home .home-opening .benefits-grid { background:var(--benefits-surface); }
 }
 @media (max-width:600px) {
  .editorial-home .home-opening .hero-image { background-size:cover; background-position:center; }
@@ -354,7 +357,7 @@ body:has(.editorial-home) footer .footer-social img { filter:brightness(0) satur
 /* Mobile: dissolve a borda inferior do banner na cor do card, sem ampliar a foto. */
 @media(max-width:760px) {
  .editorial-home .home-opening .hero-image { background-size:100% auto; background-position:center top; }
- .editorial-home .home-opening .hero-image::after { background:linear-gradient(90deg,var(--editorial-dark) 0%,#75482ee8 24%,#75482e66 43%,transparent 60%),linear-gradient(to bottom,transparent 0,transparent 92vw,var(--editorial-dark) 124vw); }
+ .editorial-home .home-opening .hero-image::after { background:linear-gradient(90deg,var(--editorial-dark) 0%,#30241fe8 24%,#30241f66 43%,transparent 60%),linear-gradient(to bottom,transparent 0,transparent 92vw,var(--editorial-dark) 124vw); }
 }
 
 /* Mobile: fotografia do curso até a borda direita da viewport. */
@@ -393,7 +396,7 @@ body:has(.editorial-home) footer .footer-social img { filter:brightness(0) satur
 .editorial-home .services .image-carousel--services .carousel-dots,
 .editorial-home .services .image-carousel--services .carousel-dots:not(:focus-within) { display:none !important; }
 
-/* Paleta recuperada do histórico (97c5678): marrom #75482e.
+/* Paleta café neutro e champanhe aprovada no esboço.
  * A fotografia mantém o enquadramento e a cor natural dos fios. */
 .editorial-home .home-opening .hero-image {
   background-color: var(--editorial-dark);
@@ -405,7 +408,7 @@ body:has(.editorial-home) footer .footer-social img { filter:brightness(0) satur
     position: absolute;
     inset: 0;
     pointer-events: none;
-    background: linear-gradient(90deg, var(--editorial-dark) 0%, #75482ee8 23%, #75482e99 36%, transparent 55%);
+    background: linear-gradient(90deg, var(--editorial-dark) 0%, #493a32 30%, #30241fe8 44%, transparent 54%);
   }
 }
 .editorial-home .results .comparison { background: var(--editorial-dark); }
@@ -440,3 +443,8 @@ body:has(.editorial-home) footer .footer-social img { filter:brightness(0) satur
   .editorial-home .courses .courses-techniques { width: max-content; max-width: 100%; margin-inline: auto; text-align: left; }
   .editorial-home .courses .courses-content .button { justify-self: center; margin-inline: auto; }
 }
+
+/* Benefícios claros: contraste e divisórias discretas em qualquer largura. */
+.editorial-home .home-opening .benefits-grid { background:var(--benefits-surface); color:var(--ink); }
+.editorial-home .benefits-grid :is(strong,span) { color:var(--ink); }
+.editorial-home .benefits-grid svg { color:#865b32; }
