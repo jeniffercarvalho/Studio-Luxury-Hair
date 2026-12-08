@@ -589,3 +589,10 @@ body:has(.editorial-home) :is(a,button):focus-visible { outline:2px solid var(--
    background:linear-gradient(90deg,rgba(53,37,31,.32) 0%,rgba(53,37,31,.24) 31%,transparent 50%),linear-gradient(to bottom,transparent 0,transparent 92vw,#594136 124vw);
  }
 }
+
+/* Navegação: chocolate profundo e divisória dourada discreta. */
+body:has(.editorial-home) .site-header,
+body:has(.editorial-home) .mobile-menu-panel { background:#35251F; color:#FFF8EF; }
+body:has(.editorial-home) .site-header { border-bottom-color:#E6C28A40; }
+body:has(.editorial-home) .site-header :is(.desktop-nav a,.header-contact,.mobile-menu,.mobile-menu-panel a) { color:#FFF8EF; }
+body:has(.editorial-home) .site-header :is(a,button):focus-visible { outline-color:#E6C28A; }
