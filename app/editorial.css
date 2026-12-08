@@ -4,10 +4,10 @@
  * Escopo local: as páginas de agendamento e administração permanecem intactas.
  */
 body:has(.editorial-home) {
-  --editorial-dark: #241710;
-  --editorial-cream: #f5eee5;
-  --editorial-gold: #efbc70;
-  --editorial-ink: #302018;
+  --editorial-dark: #35231B;
+  --editorial-cream: #FFF3EC;
+  --editorial-gold: #C99B58;
+  --editorial-ink: #35231B;
   --editorial-space: clamp(36px, 5vw, 70px);
   --editorial-radius: 10px;
   background: var(--editorial-cream);
@@ -21,8 +21,8 @@ body:has(.editorial-home) {
 .editorial-home .section-heading h2 { display: block; margin: 10px 0 14px; font-size: clamp(29px, 3.4vw, 49px); }
 .editorial-home .section-heading h2::before,.editorial-home .section-heading h2::after { display:none; }
 .editorial-home .section-heading p { margin: 0; font: 400 15px/1.65 'DM Sans', sans-serif; }
-.editorial-home .button { min-height: 44px; border-radius: 999px; padding: 10px 19px; font-size: 13px; font-weight: 700; color: #28180e; border: 1px solid #daa65b; background: linear-gradient(145deg,#ffe1a8,#dca04d); }
-.editorial-home .button:hover { background: #f6c97e; color:#28180e; }
+.editorial-home .button { min-height: 44px; border-radius: 999px; padding: 10px 19px; font-size: 13px; font-weight: 700; color: #28180e; border: 1px solid #daa65b; background: linear-gradient(145deg,#f2d8ae,#c99b58); }
+.editorial-home .button:hover { background: #e5bc83; color:#28180e; }
 /* 02 — navegação */
 body:has(.editorial-home) .site-header { background: var(--header-background); color: var(--ink); height: 76px; border-bottom: 1px solid #a47c453d; }
 body:has(.editorial-home) .brand .luxury-brand-image { mix-blend-mode: normal; filter: none; width: clamp(145px,17vw,205px); }
@@ -49,7 +49,7 @@ body:has(.editorial-home) .header-contact img { filter: none; }
 /* 04 — diferenciais integrados à abertura */
 .editorial-home .home-opening .benefits { background:transparent; padding:0; margin-top:-24px; position:relative; z-index:3; }
 .editorial-home .benefits::before,.editorial-home .benefits::after { display:none; }
-.editorial-home .benefits-grid { background:linear-gradient(120deg,#4c3528,#37271e); border:1px solid #c99a6260; border-radius:14px; box-shadow:0 12px 25px #40241531; color:#fff8ef; padding:20px 18px; gap:20px; }
+.editorial-home .benefits-grid { background:#493328; border:1px solid #c99a6260; border-radius:14px; box-shadow:0 12px 25px #40241531; color:#fff8ef; padding:20px 18px; gap:20px; }
 .editorial-home .benefits-grid svg { color:#efbc70; flex:none; width:30px;height:30px; }
 .editorial-home .benefits-grid strong,.editorial-home .benefits-grid span { color:#fff8ef; font-size:13px; }
 /* 05 — serviços: texto editorial ao lado de quatro cartões fotográficos. */
@@ -58,7 +58,7 @@ body:has(.editorial-home) .header-contact img { filter: none; }
 .editorial-home .services .image-carousel--services { width:100%; max-width:none; margin:0; min-width:0; }
 .editorial-home .services .carousel-track { gap:10px; padding:2px 0 6px; }
 .editorial-home .services .carousel-track > * { width:calc((100% - 30px)/4); }
-.editorial-home .services .service-card { position:relative; background:#2a1b12; color:#fff8ef; border:0; border-radius:var(--editorial-radius); overflow:hidden; padding:0; text-align:left; box-shadow:none; min-height:clamp(255px,24vw,365px); display:flex; flex-direction:column; justify-content:end; }
+.editorial-home .services .service-card { position:relative; background:var(--editorial-dark); color:#fff8ef; border:0; border-radius:var(--editorial-radius); overflow:hidden; padding:0; text-align:left; box-shadow:none; min-height:clamp(255px,24vw,365px); display:flex; flex-direction:column; justify-content:end; }
 .editorial-home .services .service-card .service-image { position:absolute; inset:0; height:100%; aspect-ratio:auto; border-radius:0; }
 .editorial-home .service-image::after { content:''; position:absolute; inset:0; background:linear-gradient(180deg,transparent 22%,#24140f20 44%,#24140ff5 90%); }
 .editorial-home .services .service-card h3,.editorial-home .services .service-card p { position:relative; z-index:1; color:#fff8ef; margin:0; padding:0 12px; max-width:none; min-block-size:0; }
@@ -68,7 +68,7 @@ body:has(.editorial-home) .header-contact img { filter: none; }
 .editorial-home .services .services-cta { grid-column:1/-1; margin:0; padding:0; border:0; }
 .editorial-home .services .services-cta .button { min-height:44px; padding:9px 16px; font-size:12px; }
 /* 06 — comparativos e controles sempre visíveis. */
-.editorial-home .results { padding:var(--editorial-space) 0; background:radial-gradient(ellipse at 0 100%,#4d3021,#241710 72%); }
+.editorial-home .results { padding:var(--editorial-space) 0; background:var(--editorial-dark); }
 .editorial-home .results::before { background:none; }
 .editorial-home .results-layout { max-width:none; grid-template-columns:minmax(0,1.25fr) minmax(0,1fr); gap:clamp(24px,5vw,70px); }
 .editorial-home .results .image-carousel--results { grid-area:1/1; padding:0; width:100%; max-width:none; }
@@ -93,7 +93,7 @@ body:has(.editorial-home) .header-contact img { filter: none; }
 .editorial-home .contact .contact-copy h2 { font-size:clamp(32px,4vw,49px); }
 .editorial-home .contact-copy p { color:#e5d4c6; }
 .editorial-home .contact-form { border-radius:var(--editorial-radius); }
-body:has(.editorial-home) footer { background:#21150f; border-top:1px solid #d8a45d55; padding:15px 0; }
+body:has(.editorial-home) footer { background:var(--editorial-dark); border-top:1px solid #d8a45d55; padding:15px 0; }
 /* 09 — responsividade: sem altura de tela forçada ou conteúdo cortado. */
 @media(max-width:1000px) {
  .editorial-home .services > .container { grid-template-columns:1fr; gap:18px; }
@@ -105,7 +105,7 @@ body:has(.editorial-home) footer { background:#21150f; border-top:1px solid #d8a
  body:has(.editorial-home) .site-header .header-contact { margin-left:auto; padding:8px 12px; min-height:44px; }
  body:has(.editorial-home) .header-contact span { display:none; }
  body:has(.editorial-home) .site-header .mobile-menu { color:var(--ink); margin-left:0; }
- body:has(.editorial-home) .mobile-menu-panel { background:#2a1b13; color:#fff5eb; }
+ body:has(.editorial-home) .mobile-menu-panel { background:var(--header-background); color:var(--ink); }
  .editorial-home .home-opening .hero { display:flex; flex-direction:column; min-block-size:0; min-height:0; aspect-ratio:auto; }
  .editorial-home .hero-slides { position:relative; inset:auto; height:auto; aspect-ratio:2043 / 770; border:0; border-radius:0; }
  .editorial-home .home-opening .hero-image { background-position:center; }
@@ -148,7 +148,7 @@ body:has(.editorial-home) footer { background:#21150f; border-top:1px solid #d8a
  * Os controles ficam disponíveis ao navegar pelo teclado, sem poluir a apresentação. */
 .editorial-home .hero-slide-controls:not(:focus-within) { opacity:0; pointer-events:none; }
 .editorial-home .services .service-card .service-image img { width:100%; height:100%; object-fit:contain; object-position:center top; }
-.editorial-home .services .service-card .service-image { background:#2a1b12; }
+.editorial-home .services .service-card .service-image { background:var(--editorial-dark); }
 .editorial-home .results .comparison { aspect-ratio:2 / 1; }
 .editorial-home .results .comparison img { width:100%; height:100%; object-fit:contain; }
 
@@ -177,7 +177,7 @@ body:has(.editorial-home) footer { background:#21150f; border-top:1px solid #d8a
 .editorial-home .courses-techniques svg { flex:none; color:#a77b33; }
 .editorial-home .courses-content { gap:18px; }
 .editorial-home .course-photo { height:clamp(200px,20vw,320px); object-fit:cover; border:0; border-radius:60px 0 0 10px; clip-path:polygon(14% 0,100% 0,100% 100%,0 100%); }
-.editorial-home .contact { position:relative; isolation:isolate; overflow:hidden; padding:48px 0 28px; background:radial-gradient(ellipse at 50% 0,#53301e,#28170f 75%); }
+.editorial-home .contact { position:relative; isolation:isolate; overflow:hidden; padding:48px 0 28px; background:var(--editorial-dark); }
 .editorial-home .contact::before,.editorial-home .contact::after { content:""; position:absolute; pointer-events:none; z-index:-1; width:46%; height:160px; border-top:1px solid #e0ac65aa; border-radius:50%; bottom:-65px; transform:rotate(18deg); left:-12%; box-shadow:0 -8px 24px -15px #efbc70; }
 .editorial-home .contact::after { left:auto; right:-12%; transform:rotate(-20deg); }
 .editorial-home .contact .editorial-contact-cta { display:flex; flex-direction:column; align-items:center; gap:16px; text-align:center; max-width:1000px; }
