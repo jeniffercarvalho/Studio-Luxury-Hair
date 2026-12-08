@@ -850,5 +850,5 @@ body:has(.editorial-home) { --editorial-dark:#805033; --section-brown:#805033; }
 .floating-whatsapp svg { width:29px; height:29px; }
 .floating-whatsapp:focus-visible { outline:3px solid #EFC784; outline-offset:3px; }
 @media (hover:hover) { .floating-whatsapp:hover { background:#106c3b; transform:translateY(-2px); } }
-@media (max-width:760px) { .floating-whatsapp { width:48px; height:48px; right:max(12px,env(safe-area-inset-right)); bottom:calc(64px + env(safe-area-inset-bottom)); } .floating-whatsapp svg { width:26px; height:26px; } }
+@media (max-width:760px) { .floating-whatsapp { display:none; } }
 @media (prefers-reduced-motion:reduce) { .floating-whatsapp { transition:none; } .floating-whatsapp:hover { transform:none; } }
