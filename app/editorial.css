@@ -788,3 +788,40 @@ body:has(.editorial-home) { --editorial-dark:#805033; --section-brown:#805033; }
  .editorial-home .services .carousel-track > * { width:100%; flex:0 0 100%; scroll-snap-align:start; }
  .editorial-home .services .services-autoplay-toggle { display:grid; place-items:center; position:absolute; left:0; top:50%; transform:translateY(-50%); width:44px; height:44px; background:transparent; border:0; color:#805033; }
 }
+
+/* Desktop — refinamento editorial, sem afetar mobile ou outras rotas. */
+@media (min-width: 761px) {
+ .editorial-home :is(h1,h2,h3) { font-family:'Playfair Display',Georgia,serif; font-weight:500; letter-spacing:-.035em; }
+ .editorial-home .hero h1 { font-size:clamp(36px,4.5vw,76px); line-height:1.04; text-wrap:balance; }
+ .editorial-home .hero h1 em { font-style:italic; }
+ .editorial-home .hero .hero-kicker,.editorial-home .eyebrow { font-size:11px; letter-spacing:.18em; font-weight:700; }
+ .editorial-home .home-opening .hero-copy > p { font-size:clamp(14px,1.2vw,19px); line-height:1.6; }
+ .editorial-home .hero-copy .button,.editorial-home .hero-discover { min-height:44px; padding:10px 18px; font-size:13px; font-weight:600; }
+ .editorial-home .benefits-grid { padding:18px 24px; gap:16px; box-shadow:0 8px 20px #59413626; }
+ .editorial-home .benefits-grid strong { font-weight:700; }
+ .editorial-home .benefits-grid span { line-height:1.45; }
+ .editorial-home :is(.services,.results,.courses,.contact) { padding-block:clamp(34px,4vw,64px); }
+ .editorial-home :is(.section-heading,.results-copy,.contact-copy) h2 { font-size:clamp(30px,3.1vw,48px); line-height:1.12; text-wrap:balance; margin-block:10px 14px; }
+ .editorial-home :is(.section-heading,.results-copy,.contact-copy) p { font-size:clamp(14px,1.1vw,16px); line-height:1.65; }
+ .editorial-home .services .carousel-track { gap:12px; }
+ .editorial-home .services .carousel-track > * { width:calc((100% - 36px)/4); }
+ .editorial-home .services .service-card { border-radius:10px; background:#805033; }
+ .editorial-home .services .service-card h3 { font-size:clamp(15px,1.3vw,19px); font-weight:500; line-height:1.2; padding:14px 12px 0; min-height:0; }
+ .editorial-home .services .service-card p { font-size:12px; line-height:1.55; padding:0 12px; margin:7px 0 15px; }
+ .editorial-home .services .services-cta { align-items:center; gap:12px; }
+ .editorial-home .services .services-cta .button { font-size:12px; padding:8px 15px; min-height:40px; }
+ .editorial-home .results .comparison { box-shadow:0 10px 28px #39251c40; }
+ .editorial-home .courses-techniques li { font-size:14px; line-height:1.5; }
+ .editorial-home .courses-content { gap:16px; }
+ .editorial-home .contact .editorial-contact-cta { gap:14px; }
+ body:has(.editorial-home) .desktop-nav a { font-size:14px; font-weight:500; }
+ body:has(.editorial-home) footer .footer-credit { font-size:12px; line-height:1.4; }
+}
+@media (min-width:1001px) {
+ .editorial-home .services > .container { gap:20px 30px; }
+ .editorial-home .results-layout { gap:clamp(36px,5vw,72px); }
+}
+@media (min-width:761px) and (max-width:1050px) {
+ .editorial-home .hero-copy .button,.editorial-home .hero-discover { padding-inline:12px; font-size:11px; }
+ .editorial-home .benefits-grid { padding:12px; gap:10px; }
+}
