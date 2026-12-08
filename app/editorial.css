@@ -555,3 +555,37 @@ body:has(.editorial-home) {
 body:has(.editorial-home) footer .footer-social img { filter:brightness(0) saturate(100%) invert(25%) sepia(20%) saturate(700%) hue-rotate(335deg); }
 body:has(.editorial-home) :is(a,button):focus-visible { outline:2px solid var(--palette-wood); outline-offset:3px; }
 .editorial-home :is(.home-opening,.results,.contact) :is(a,button):focus-visible { outline-color:var(--palette-cream); }
+
+
+/* Banner: composição fotográfica à esquerda, sem alterar os slides originais. */
+.editorial-home .home-opening .hero-image::before {
+  content:"";
+  display:block;
+  position:absolute;
+  inset:0;
+  pointer-events:none;
+  background:linear-gradient(90deg,rgba(53,37,31,.82),rgba(53,37,31,.70)),url("/images/course-salon-panoramico.webp") left center / auto 100% no-repeat;
+  background-size:cover,auto 100%;
+  mask-image:linear-gradient(90deg,#000 0%,#000 28%,transparent 48%);
+  -webkit-mask-image:linear-gradient(90deg,#000 0%,#000 28%,transparent 48%);
+}
+.editorial-home .home-opening .hero-image::after {
+  background:linear-gradient(90deg,rgba(53,37,31,.38) 0%,rgba(53,37,31,.29) 28%,rgba(53,37,31,.12) 40%,transparent 51%);
+}
+.editorial-home .hero h1 { color:#fff8ef; text-shadow:0 2px 16px #35251f80; }
+.editorial-home .hero h1 em { color:#e6c28a; }
+.editorial-home .hero .hero-kicker { color:#f5dfbc; }
+.editorial-home .home-opening .hero-copy > p { color:#fff8ef; text-shadow:0 1px 6px #35251f; }
+.editorial-home .hero-copy .button { background:linear-gradient(145deg,#f4dca6,#d8ac64); color:#35251f; border-color:#e6c28a; }
+.editorial-home .hero-copy .button:hover { background:#f4dca6; color:#35251f; }
+.editorial-home .hero-discover { color:#fff8ef; border-color:#e6c28a; background:#35251f38; }
+@media(max-width:760px) {
+ .editorial-home .home-opening .hero-image::before {
+   background-position:left center;
+   mask-image:linear-gradient(90deg,#000 0%,#000 30%,transparent 48%);
+   -webkit-mask-image:linear-gradient(90deg,#000 0%,#000 30%,transparent 48%);
+ }
+ .editorial-home .home-opening .hero-image::after {
+   background:linear-gradient(90deg,rgba(53,37,31,.32) 0%,rgba(53,37,31,.24) 31%,transparent 50%),linear-gradient(to bottom,transparent 0,transparent 92vw,#594136 124vw);
+ }
+}
