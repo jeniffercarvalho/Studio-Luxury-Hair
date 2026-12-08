@@ -337,3 +337,8 @@ body:has(.editorial-home) footer .footer-social img { filter:brightness(0) satur
  .editorial-home .hero-copy .button { margin-top:clamp(18px,4svh,40px); }
  .editorial-home .hero-discover { margin-top:8px; }
 }
+
+/* Mobile: encaixar toda a largura do banner, sem recorte lateral pelo cover. */
+@media(max-width:760px) {
+ .editorial-home .home-opening .hero-image { background-size:100% auto; background-position:center center; background-repeat:no-repeat; background-color:var(--editorial-dark); }
+}
