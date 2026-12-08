@@ -329,7 +329,7 @@ body:has(.editorial-home) footer .footer-social img { filter:brightness(0) satur
 
 /* Mobile: preservar a área de leitura à esquerda da curva incorporada ao banner. */
 @media(max-width:760px) {
- .editorial-home .home-opening .hero-image { background-position:left center; }
+ .editorial-home .home-opening .hero-image { background-position:25% center; }
  .editorial-home .hero .hero-kicker { white-space:normal; width:43%; max-width:43%; }
  .editorial-home .hero h1 { width:43%; max-width:43%; font-size:clamp(22px,6.5vw,44px); }
  .editorial-home .home-opening .hero-copy > p { width:42%; max-width:42%; }
