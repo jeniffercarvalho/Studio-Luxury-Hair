@@ -373,3 +373,13 @@ body:has(.editorial-home) footer .footer-social img { filter:brightness(0) satur
  body:has(.editorial-home) footer .footer-credit { margin:0; padding:0; font-size:10px; }
  body:has(.editorial-home) footer .footer-bottom { margin:0; padding:0; }
 }
+
+/* Mobile: centralização editorial e carrossel sem setas. */
+@media (max-width:760px) {
+ .editorial-home .services .image-carousel--services .carousel-controls { display:none; }
+ .editorial-home .services .section-heading,.editorial-home .services .services-cta,.editorial-home .results-copy { text-align:center; justify-items:center; align-items:center; }
+ .editorial-home .services .services-cta { display:flex; flex-direction:column; justify-content:center; gap:10px; }
+ .editorial-home .results-copy { display:flex; flex-direction:column; }
+ .editorial-home .results-copy :is(h2,p,.eyebrow) { text-align:center; margin-inline:auto; }
+ .editorial-home .results-copy .results-contact,.editorial-home .services .services-cta .button { align-self:center; margin-inline:auto; }
+}
