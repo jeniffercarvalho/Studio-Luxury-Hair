@@ -682,3 +682,9 @@ body:has(.editorial-home) .site-header :is(a,button):focus-visible { outline-col
  .editorial-home .home-opening .hero-image::before { mask-image:linear-gradient(90deg,#000 0%,#000 30%,transparent 48%); -webkit-mask-image:linear-gradient(90deg,#000 0%,#000 30%,transparent 48%); }
  .editorial-home .home-opening .hero-image::after { background:linear-gradient(to bottom,transparent 0,transparent 92vw,#805033 124vw); }
 }
+
+/* Uniformiza apenas as superfícies marrons com o castanho quente da abertura. */
+body:has(.editorial-home) { --editorial-dark:#805033; --section-brown:#805033; }
+.editorial-home :is(.results,.contact) { background:radial-gradient(ellipse at 24% 55%,#98603d 0%,#805033 48%,#633b28 100%); }
+.editorial-home .services .service-image::after { background:linear-gradient(180deg,transparent 22%,#80503320 44%,#633b28f5 90%); }
+.editorial-home .results .comparison-label.before { background:#633b28; }
