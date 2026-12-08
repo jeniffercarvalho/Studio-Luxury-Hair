@@ -281,3 +281,16 @@ body:has(.editorial-home) footer .footer-social img { filter:brightness(0) satur
  .editorial-home .courses > .container { width:100%; max-width:none; margin-inline:0; padding-left:clamp(24px,8vw,140px); padding-right:0; box-sizing:border-box; }
  .editorial-home .courses .course-photo-frame { width:100%; max-width:none; margin:0; justify-self:stretch; }
 }
+
+/* Mobile: distribui a primeira dobra sem faixa vazia abaixo dos diferenciais. */
+@media (max-width:760px) {
+ .editorial-home .home-opening { padding-bottom:clamp(12px,3vw,20px); }
+ .editorial-home .home-opening .hero { flex:1 0 auto; }
+ .editorial-home .home-opening .benefits { flex:none; }
+}
+@media (max-width:600px) {
+ .editorial-home .home-opening .hero-slides { height:100%; }
+ .editorial-home .home-opening .hero-image { background-size:cover; background-position:center top; }
+ .editorial-home .home-opening .hero-content { height:100%; }
+ .editorial-home .home-opening .hero-copy { padding-top:clamp(24px,9vw,58px); }
+}
