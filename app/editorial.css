@@ -362,3 +362,14 @@ body:has(.editorial-home) footer .footer-social img { filter:brightness(0) satur
  .editorial-home .courses > .container > :not(.course-photo-frame) { margin-right:16px; }
  .editorial-home .courses .course-photo-frame { width:100%; max-width:none; margin:0; justify-self:stretch; box-sizing:border-box; }
 }
+
+/* Rodapé mobile compacto, mantendo identidade clara. */
+@media (max-width:760px) {
+ body:has(.editorial-home) footer { padding:12px 0 10px; }
+ body:has(.editorial-home) footer .footer-inner { row-gap:8px; padding-block:0; }
+ body:has(.editorial-home) footer .luxury-brand-image { width:120px; height:auto; max-height:40px; object-fit:contain; }
+ body:has(.editorial-home) footer .footer-location { padding:0; margin:0; font-size:12px; }
+ body:has(.editorial-home) footer .footer-social { margin:0; padding:0; gap:12px; }
+ body:has(.editorial-home) footer .footer-credit { margin:0; padding:0; font-size:10px; }
+ body:has(.editorial-home) footer .footer-bottom { margin:0; padding:0; }
+}
