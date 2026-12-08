@@ -3,7 +3,7 @@ import Link from 'next/link'
 import { developerInstagramUrl } from '@/lib/site'
 import { HeroCarousel } from '@/components/hero-carousel'
 import { whatsappLink } from '@/lib/whatsapp'
-import { ArrowDown, ArrowRight, CalendarDays, Gem, Heart, MessageCircle, CircleCheck, GraduationCap, MapPin } from 'lucide-react'
+import { ArrowDown, ArrowRight, CalendarDays, Gem, Heart, MessageCircle, CircleCheck, GraduationCap } from 'lucide-react'
 import { Header } from '@/components/site-header'
 import { SectionReveal } from '@/components/section-reveal'
 import { ImageCarousel } from '@/components/image-carousel'
@@ -329,7 +329,7 @@ export default function Page() {
               />
             </a>
           </div>
-          <p className="footer-location"><MapPin size={19} aria-hidden="true" /> Nova Iguaçu – RJ</p>
+
           <p className="footer-credit">
             Desenvolvido por{' '}
             <strong>
