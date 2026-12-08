@@ -57,11 +57,10 @@ export default async function BookingPage({
             <span className="booking-gold-rule" aria-hidden="true" />
             <p>
               <span className="booking-desktop-copy">
-                Escolha o serviço e reserve um horário para cuidar do seu
-                cabelo.
+                Escolha sua técnica e reserve um momento dedicado à beleza dos seus fios.
               </span>
               <span className="booking-mobile-copy">
-                Escolha seu serviço e reserve um horário.
+                Escolha sua técnica e reserve seu horário.
               </span>
             </p>
             <p className="booking-timezone">
