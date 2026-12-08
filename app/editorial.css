@@ -718,3 +718,14 @@ body:has(.editorial-home) { --editorial-dark:#805033; --section-brown:#805033; }
 .editorial-home .courses .courses-content .button { background:#805033; color:#FFF8EF; border-color:#805033; }
 .editorial-home .services .services-cta .button:hover,
 .editorial-home .courses .courses-content .button:hover { background:#633B28; color:#FFF8EF; border-color:#633B28; }
+
+/* Centralização do texto dos dois CTAs da abertura no mobile. */
+@media(max-width:760px) {
+ .editorial-home .hero-copy .button,
+ .editorial-home .hero-copy .hero-discover {
+  text-align:center;
+  justify-content:center;
+  align-items:center;
+ }
+ .editorial-home .hero-copy :is(.button,.hero-discover) > :is(span,strong) { text-align:center; }
+}
