@@ -387,3 +387,7 @@ body:has(.editorial-home) footer .footer-social img { filter:brightness(0) satur
 @media (max-width:760px) {
  .editorial-home .services .image-carousel--services .carousel-dots { display:none; }
 }
+
+/* Oculta indicadores de serviços em qualquer largura, inclusive estados de foco. */
+.editorial-home .services .image-carousel--services .carousel-dots,
+.editorial-home .services .image-carousel--services .carousel-dots:not(:focus-within) { display:none !important; }
