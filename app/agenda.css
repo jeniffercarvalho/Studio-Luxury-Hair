@@ -1641,3 +1641,28 @@ body:has(.booking-main) { background: #F7F2EA; }
   }
   .agenda-public:has(.booking-main) .booking-footer::before { content: none; }
 }
+
+/* Desktop: uma fotografia contínua atrás de ambas as colunas, sem emenda central. */
+@media (min-width: 761px) {
+  .agenda-public:has(.booking-main) .agenda-booking {
+    position: relative;
+    isolation: isolate;
+    background: #594136;
+  }
+  .agenda-public:has(.booking-main) .agenda-booking::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    transform: none;
+    background: linear-gradient(90deg, #594136c9 0%, #59413665 32%, #59413620 58%, #59413655 100%),
+      url("/images/course-salon-panoramico.webp") center center / cover no-repeat;
+    pointer-events: none;
+  }
+  .agenda-public:has(.booking-main) .agenda-intro::before { content: none; }
+  .agenda-public:has(.booking-main) .booking-reservation { background: transparent; }
+  .agenda-public:has(.booking-main) .booking-reservation .agenda-card {
+    background: #FFF8EF;
+    box-shadow: 0 14px 48px #39251c40;
+  }
+}
