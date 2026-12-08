@@ -342,3 +342,10 @@ body:has(.editorial-home) footer .footer-social img { filter:brightness(0) satur
 @media(max-width:760px) {
  .editorial-home .home-opening .hero-image { background-size:100% auto; background-position:center center; background-repeat:no-repeat; background-color:var(--editorial-dark); }
 }
+
+/* Mobile: pequeno aumento tipográfico, sem alterar o enquadramento ou os botões. */
+@media(max-width:760px) {
+ .editorial-home .hero h1 { font-size:clamp(23px,6.85vw,46px); }
+ .editorial-home .home-opening .hero-copy > p { font-size:clamp(13px,3.75vw,22px); }
+}
+@media(max-width:340px) { .editorial-home .hero h1 { font-size:23px; } .editorial-home .home-opening .hero-copy > p { font-size:12.5px; } }
