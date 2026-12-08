@@ -829,3 +829,18 @@ body:has(.editorial-home) { --editorial-dark:#805033; --section-brown:#805033; }
  .editorial-home .benefits-grid { padding:12px; gap:10px; }
  .editorial-home .services .service-card h3,.editorial-home .services .service-card p { padding-inline:10px; }
 }
+
+/* Cursos — composição desktop compacta, mantendo a foto panorâmica até a borda. */
+@media (min-width:761px) {
+ .editorial-home .courses > .container {
+  grid-template-columns:minmax(0, min(27%, 340px)) minmax(0, min(22%, 220px)) minmax(0, 1fr);
+  column-gap:clamp(16px, 1.8vw, 28px);
+  align-items:center;
+  padding-left:clamp(24px, 8vw, 140px);
+ }
+ .editorial-home .courses .section-heading { margin:0; align-self:center; }
+ .editorial-home .courses-content { align-self:center; justify-self:start; width:100%; display:grid; gap:14px; }
+ .editorial-home .courses .section-heading p { max-width:32ch; }
+ .editorial-home .courses .courses-content .button { max-width:100%; gap:8px; padding-inline:14px; }
+ .editorial-home .courses .courses-techniques { gap:9px; }
+}
