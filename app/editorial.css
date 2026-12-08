@@ -263,3 +263,9 @@ body:has(.editorial-home) footer .footer-social { justify-self:center; }
  .editorial-home .home-opening .hero { flex:none; }
  .editorial-home .home-opening .benefits { flex:none; }
 }
+
+/* Rodapé claro: mesma identidade da navegação. */
+body:has(.editorial-home) footer { background:var(--header-background); color:var(--ink); }
+body:has(.editorial-home) footer :is(p,a,.footer-location,.footer-credit,.footer-bottom,.footer-social) { color:var(--ink); }
+body:has(.editorial-home) footer .luxury-brand-image { filter:none; mix-blend-mode:normal; }
+body:has(.editorial-home) footer .footer-social img { filter:brightness(0) saturate(100%) invert(20%) sepia(20%) saturate(900%) hue-rotate(340deg); }
