@@ -599,8 +599,16 @@ body:has(.editorial-home) .site-header :is(a,button):focus-visible { outline-col
 
 /* Rodapé: centralização dos elementos no mobile, mantendo altura compacta. */
 @media(max-width:760px) {
- body:has(.editorial-home) footer .footer-inner { grid-template-columns:1fr; grid-template-areas:"signature" "social" "credit"; justify-items:center; text-align:center; gap:4px; }
+ body:has(.editorial-home) footer .footer-inner { grid-template-columns:minmax(0,1fr) minmax(0,1fr); grid-template-areas:"signature social" "credit credit"; justify-items:center; text-align:center; gap:2px 8px; }
  body:has(.editorial-home) footer :is(.footer-signature,.footer-social,.footer-credit) { justify-self:center; text-align:center; margin-inline:auto; }
  body:has(.editorial-home) footer .footer-social { justify-content:center; }
 }
 body:has(.editorial-home) footer .footer-credit { justify-self:center; text-align:center; }
+
+@media(max-width:760px) {
+ body:has(.editorial-home) footer { padding:5px 0; }
+ body:has(.editorial-home) footer .luxury-brand-image { max-height:30px; }
+ body:has(.editorial-home) footer .footer-social a { width:30px; height:30px; }
+ body:has(.editorial-home) footer .footer-credit strong { display:inline; }
+ body:has(.editorial-home) footer .footer-credit { line-height:1.3; }
+}
