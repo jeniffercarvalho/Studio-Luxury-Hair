@@ -451,7 +451,7 @@ body:has(.editorial-home) footer .footer-social img { filter:brightness(0) satur
 
 /* Rodapé: grade compacta, sem margens herdadas das folhas antigas. */
 body:has(.editorial-home) footer { padding:10px 0; min-height:0; background:var(--header-background); }
-body:has(.editorial-home) footer .footer-inner { display:grid; grid-template-columns:auto 1fr 1fr auto; grid-template-areas:"signature location credit social"; align-items:center; justify-items:center; gap:8px 20px; padding:0; margin-block:0; min-height:0; }
+body:has(.editorial-home) footer .footer-inner { display:grid; grid-template-columns:1fr 1fr 1fr; grid-template-areas:"signature credit social"; align-items:center; justify-items:center; gap:8px 20px; padding:0; margin-block:0; min-height:0; }
 body:has(.editorial-home) footer .footer-signature { margin:0; padding:0; gap:0; justify-self:start; }
 body:has(.editorial-home) footer .luxury-footer-brand { display:block; width:132px; line-height:0; }
 body:has(.editorial-home) footer .luxury-brand-image { display:block; width:100%; height:auto; max-height:44px; object-fit:contain; }
@@ -461,7 +461,7 @@ body:has(.editorial-home) footer .footer-social { margin:0; padding:0; gap:5px; 
 body:has(.editorial-home) footer .footer-social a { width:32px; height:32px; }
 @media(max-width:760px) {
   body:has(.editorial-home) footer { padding:8px 0; }
-  body:has(.editorial-home) footer .footer-inner { grid-template-columns:minmax(0,1fr) minmax(0,1fr); grid-template-areas:"signature social" "location credit"; gap:4px 8px; }
+  body:has(.editorial-home) footer .footer-inner { grid-template-columns:minmax(0,1fr) minmax(0,1fr); grid-template-areas:"signature social" "credit credit"; gap:4px 8px; }
   body:has(.editorial-home) footer .footer-signature { justify-self:center; }
   body:has(.editorial-home) footer .luxury-footer-brand { width:110px; }
   body:has(.editorial-home) footer .luxury-brand-image { max-height:37px; }
