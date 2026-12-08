@@ -701,3 +701,20 @@ body:has(.editorial-home) { --editorial-dark:#805033; --section-brown:#805033; }
 .editorial-home .results-copy :is(em,.eyebrow),
 .editorial-home .contact :is(h2 em,.eyebrow),
 .editorial-home .benefits-grid svg { color:#FFE1A6; }
+
+/* CTAs em champanhe acetinado, harmonizados com castanho e marfim. */
+.editorial-home .button,
+.editorial-home .hero-copy .button {
+ background:linear-gradient(145deg,#F7E4C4,#E6BD83);
+ color:#50301F; border-color:#E6BD83;
+}
+.editorial-home .button:hover,
+.editorial-home .hero-copy .button:hover { background:#F9E9CF; color:#50301F; border-color:#F9E9CF; }
+.editorial-home .results .results-contact,
+.editorial-home .hero-discover { background:transparent; color:#FFF8EF; border-color:#F0D4A5; }
+.editorial-home .results .results-contact:hover,
+.editorial-home .hero-discover:hover { background:#F0D4A5; color:#50301F; }
+.editorial-home .services .services-cta .button,
+.editorial-home .courses .courses-content .button { background:#805033; color:#FFF8EF; border-color:#805033; }
+.editorial-home .services .services-cta .button:hover,
+.editorial-home .courses .courses-content .button:hover { background:#633B28; color:#FFF8EF; border-color:#633B28; }
