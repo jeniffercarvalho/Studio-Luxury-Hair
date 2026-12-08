@@ -688,3 +688,16 @@ body:has(.editorial-home) { --editorial-dark:#805033; --section-brown:#805033; }
 .editorial-home :is(.results,.contact) { background:radial-gradient(ellipse at 24% 55%,#98603d 0%,#805033 48%,#633b28 100%); }
 .editorial-home .services .service-image::after { background:linear-gradient(180deg,transparent 22%,#80503320 44%,#633b28f5 90%); }
 .editorial-home .results .comparison-label.before { background:#633b28; }
+
+/* Contraste tipográfico nas superfícies castanhas. */
+.editorial-home .hero h1,
+.editorial-home .home-opening .hero-copy > p,
+.editorial-home .results-copy :is(h2,p),
+.editorial-home .contact .contact-copy :is(h2,p),
+.editorial-home .benefits-grid :is(strong,span),
+.editorial-home .services .service-card :is(h3,p) { color:#FFF8EF; }
+.editorial-home .hero h1 em,
+.editorial-home .hero .hero-kicker,
+.editorial-home .results-copy :is(em,.eyebrow),
+.editorial-home .contact :is(h2 em,.eyebrow),
+.editorial-home .benefits-grid svg { color:#FFE1A6; }
