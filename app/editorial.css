@@ -639,3 +639,22 @@ body:has(.editorial-home) footer .footer-social { justify-self:end; margin:0; }
   }
  }
 }
+
+/* Hero — acabamento chocolate e ouro, sem segunda fotografia. */
+.editorial-home .home-opening .hero-image::before {
+ content:""; display:block; position:absolute; inset:0; pointer-events:none;
+ background:radial-gradient(ellipse at 24% 55%,#68432f 0%,#493025 48%,#35251f 100%);
+ mask-image:linear-gradient(90deg,#000 0%,#000 34%,transparent 49%);
+ -webkit-mask-image:linear-gradient(90deg,#000 0%,#000 34%,transparent 49%);
+}
+.editorial-home .home-opening .hero-image::after {
+ background:linear-gradient(90deg,#35251f44 0%,transparent 45%);
+}
+.editorial-home .hero h1 { color:#fff8ef; text-shadow:none; }
+.editorial-home .hero h1 em { color:#e6c28a; }
+.editorial-home .hero-copy .button { background:linear-gradient(160deg,#f9e1a5,#d4af37); color:#35251f; }
+.editorial-home .home-opening .benefits-grid { background:linear-gradient(110deg,#35251f,#594136,#35251f); border-color:#d4af3780; }
+@media(max-width:760px) {
+ .editorial-home .home-opening .hero-image::before { mask-image:linear-gradient(90deg,#000 0%,#000 30%,transparent 48%); -webkit-mask-image:linear-gradient(90deg,#000 0%,#000 30%,transparent 48%); }
+ .editorial-home .home-opening .hero-image::after { background:linear-gradient(to bottom,transparent 0,transparent 92vw,#594136 124vw); }
+}
