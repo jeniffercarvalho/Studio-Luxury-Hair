@@ -269,3 +269,8 @@ body:has(.editorial-home) footer { background:var(--header-background); color:va
 body:has(.editorial-home) footer :is(p,a,.footer-location,.footer-credit,.footer-bottom,.footer-social) { color:var(--ink); }
 body:has(.editorial-home) footer .luxury-brand-image { filter:none; mix-blend-mode:normal; }
 body:has(.editorial-home) footer .footer-social img { filter:brightness(0) saturate(100%) invert(20%) sepia(20%) saturate(900%) hue-rotate(340deg); }
+
+/* Contraste do CTA final: replica a tipografia da seção de resultados. */
+.editorial-home .contact .contact-copy h2 { color:#fff7ee; }
+.editorial-home .contact .contact-copy h2 em { color:var(--editorial-gold); }
+.editorial-home .contact .contact-copy p { color:#fff5e9; }
