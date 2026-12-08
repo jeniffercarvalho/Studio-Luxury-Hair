@@ -383,3 +383,7 @@ body:has(.editorial-home) footer .footer-social img { filter:brightness(0) satur
  .editorial-home .results-copy :is(h2,p,.eyebrow) { text-align:center; margin-inline:auto; }
  .editorial-home .results-copy .results-contact,.editorial-home .services .services-cta .button { align-self:center; margin-inline:auto; }
 }
+
+@media (max-width:760px) {
+ .editorial-home .services .image-carousel--services .carousel-dots { display:none; }
+}
