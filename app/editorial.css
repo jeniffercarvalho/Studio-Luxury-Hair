@@ -470,3 +470,27 @@ body:has(.editorial-home) footer .footer-social a { width:32px; height:32px; }
   body:has(.editorial-home) footer .footer-location,body:has(.editorial-home) footer .footer-credit { font-size:11px; }
   body:has(.editorial-home) footer .footer-credit strong { display:block; }
 }
+
+/* Desktop: abertura ocupa a primeira dobra, incluindo o card de diferenciais. */
+@media (min-width:761px) {
+  .editorial-home .home-opening {
+    min-height:calc(100vh - 76px);
+    min-height:calc(100svh - 76px);
+    display:grid;
+    grid-template-rows:minmax(auto,1fr) auto;
+    box-sizing:border-box;
+    padding-bottom:16px;
+  }
+  .editorial-home .home-opening .hero {
+    aspect-ratio:auto;
+    min-height:0;
+    min-block-size:0;
+    height:auto;
+    grid-template-rows:1fr;
+  }
+  .editorial-home .home-opening .hero-image {
+    background-size:cover;
+    background-position:right center;
+  }
+  .editorial-home .home-opening .hero-content { height:auto; }
+}
