@@ -340,7 +340,7 @@ body:has(.editorial-home) footer .footer-social img { filter:brightness(0) satur
 
 /* Mobile: encaixar toda a largura do banner, sem recorte lateral pelo cover. */
 @media(max-width:760px) {
- .editorial-home .home-opening .hero-image { background-size:100% auto; background-position:center center; background-repeat:no-repeat; background-color:var(--editorial-dark); }
+ .editorial-home .home-opening .hero-image { background-size:100% auto; background-position:center top; background-repeat:no-repeat; background-color:var(--editorial-dark); }
 }
 
 /* Mobile: pequeno aumento tipográfico, sem alterar o enquadramento ou os botões. */
