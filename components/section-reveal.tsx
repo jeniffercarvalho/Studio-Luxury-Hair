@@ -33,7 +33,7 @@ export function SectionReveal() {
     if (!('IntersectionObserver' in window) || !('animate' in Element.prototype)) return
     const motion = window.matchMedia('(prefers-reduced-motion: reduce)')
     const mobile = window.matchMedia('(max-width: 760px)')
-    const groups = [
+    const desktopGroups = [
       ['.benefits-grid', 0, -1],
       ['#servicos > .container', 0, 1],
       ['#resultados .image-carousel--results', -1, 0],
@@ -42,6 +42,15 @@ export function SectionReveal() {
       ['#contato > .container', 0, -1],
       ['.footer-inner', 0, 0],
     ] as const
+    const mobileGroups = [
+      ['.benefits-grid', 0, -1],
+      ['#servicos .section-heading', 0, 1],
+      ['#resultados .results-copy', 0, -1],
+      ['#cursos > .container', 0, 1],
+      ['#contato > .container', 0, -1],
+      ['.footer-inner', 0, 0],
+    ] as const
+    const groups = mobile.matches ? mobileGroups : desktopGroups
     const directions = new Map<Element, readonly [number, number]>()
     for (const [selector, x, y] of groups) {
       document.querySelectorAll(selector).forEach(el => directions.set(el, [x, y]))
@@ -54,11 +63,11 @@ export function SectionReveal() {
         observer.unobserve(entry.target)
         seen.add(entry.target)
         const [x, y] = directions.get(entry.target) ?? [0, 0]
-        const distance = 18
+        const distance = mobile.matches ? 14 : 18
         const animation = entry.target.animate([
-          { opacity: mobile.matches ? .55 : .82, transform: `translate(${x * distance}px, ${y * distance}px)` },
+          { opacity: mobile.matches ? .78 : .82, transform: `translate(${x * distance}px, ${y * distance}px)` },
           { opacity: 1, transform: 'translate(0, 0)' },
-        ], { duration: 650, easing: 'cubic-bezier(.22, 1, .36, 1)' })
+        ], { duration: mobile.matches ? 1050 : 650, easing: mobile.matches ? 'ease-in-out' : 'cubic-bezier(.22, 1, .36, 1)' })
         active.add(animation)
         const clear = () => { active.delete(animation) }
         animation.onfinish = clear
