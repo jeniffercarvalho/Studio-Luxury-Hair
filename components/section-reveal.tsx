@@ -54,17 +54,17 @@ export function SectionReveal() {
         observer.unobserve(entry.target)
         seen.add(entry.target)
         const [x, y] = directions.get(entry.target) ?? [0, 0]
-        const distance = mobile.matches ? 8 : 18
+        const distance = 18
         const animation = entry.target.animate([
-          { opacity: .82, transform: `translate(${x * distance}px, ${y * distance}px)` },
+          { opacity: mobile.matches ? .55 : .82, transform: `translate(${x * distance}px, ${y * distance}px)` },
           { opacity: 1, transform: 'translate(0, 0)' },
-        ], { duration: mobile.matches ? 500 : 650, easing: 'cubic-bezier(.22, 1, .36, 1)' })
+        ], { duration: 650, easing: 'cubic-bezier(.22, 1, .36, 1)' })
         active.add(animation)
         const clear = () => { active.delete(animation) }
         animation.onfinish = clear
         animation.oncancel = clear
       }
-    }, { threshold: .08 })
+    }, { threshold: .08, rootMargin: '0px 0px -8% 0px' })
     const syncMotion = () => {
       observer.disconnect()
       if (motion.matches) active.forEach(animation => animation.cancel())
